@@ -1,0 +1,23 @@
+# Minecraft Network LATAM
+
+Fundación de ingeniería para una network comercial de Minecraft dirigida inicialmente a Chile, con Java y Bedrock y Survival RPG como experiencia principal. El alcance inicial contempla progresión, economía, misiones, primera mazmorra y actividades sociales básicas; la expansión de modalidades depende de validar retención y operación.
+
+## Estado
+
+Planificación y fundación documental. No hay servidor, infraestructura ni compatibilidades de plugins verificadas en este repositorio. El brief describe objetivos y decisiones de partida; no constituye validación técnica.
+
+## Empezar por aquí
+
+1. [Instrucciones para agentes](AGENTS.md)
+2. [Índice documental](docs/README.md)
+3. [Brief maestro](docs/PRODUCT_BRIEF.md)
+4. [Borrador SAD](docs/architecture/SAD.md)
+5. [Registro de decisiones](docs/adr/DECISIONS.md)
+6. [Roadmap de ingeniería](docs/backlog/ROADMAP.md)
+7. [Riesgos y supuestos](docs/security/RISKS_AND_ASSUMPTIONS.md)
+
+El Metamarco normativo se encuentra fuera de este repositorio, en `../docs/METAMARCO_TRABAJO_PROJECT_LEADER.md`; es de solo lectura para este proyecto.
+
+## Estado de validación
+
+Stack, versiones, licencias, compatibilidad Java/Bedrock, capacidad OCI, costos y controles operativos requieren verificación antes de implementar o desplegar. No se han creado artefactos de infraestructura ni código de servidor.

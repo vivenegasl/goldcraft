@@ -1,0 +1,935 @@
+# PROYECTO MINECRAFT NETWORK LATAM
+## Brief maestro de producto y negocio
+
+**Versión:** 0.2  
+**Estado:** Planificación estratégica  
+**Mercado inicial:** Chile  
+**Expansión:** México y posteriormente Latinoamérica  
+**Plataformas:** Minecraft Java + Bedrock  
+**Dispositivos:** PC, Android e iOS  
+**Modalidad principal:** Survival RPG con elementos MMORPG  
+**Infraestructura inicial:** Oracle Cloud Infrastructure  
+**Modelo comercial:** Network de Minecraft con monetización cosmética y comunidad.
+
+---
+
+# 1. VISIÓN DEL PROYECTO
+
+Construir una network de Minecraft orientada al mercado latinoamericano, que combine un mundo Survival RPG persistente con minijuegos, eventos, experiencias sociales y contenido cooperativo.
+
+No queremos competir únicamente por tener más modalidades que otros servidores.
+
+Queremos construir una comunidad reconocible, con una experiencia principal diferenciada y diferentes formas de participar.
+
+El producto tendrá una estructura de tres niveles:
+
+1. **Adquisición:** minijuegos, eventos, actividades sociales y experiencias rápidas.
+2. **Retención:** Survival RPG, progresión, mazmorras, economía y gremios.
+3. **Monetización:** membresías, cosméticos, personalización y productos digitales.
+
+La idea es que una persona pueda entrar inicialmente para jugar una partida rápida con sus amigos y terminar interesándose por nuestro mundo Survival RPG.
+
+La network debe funcionar como un ecosistema, no como un conjunto de servidores desconectados.
+
+# 2. MODELO DE NEGOCIO
+
+## 2.1. Propuesta de valor
+
+Un ecosistema de Minecraft accesible desde PC y dispositivos móviles, donde los jugadores pueden:
+
+- Construir y sobrevivir en un mundo persistente.
+- Desarrollar personajes mediante habilidades y progresión RPG.
+- Explorar zonas y descubrir secretos.
+- Participar en mazmorras y derrotar jefes.
+- Comerciar y desarrollar una economía.
+- Formar grupos y gremios.
+- Competir en minijuegos.
+- Participar en eventos.
+- Personalizar su identidad dentro de la comunidad.
+
+## 2.2. Público objetivo
+
+Público principal: jugadores hispanohablantes de aproximadamente 16 a 28 años.
+
+Segmentos comerciales:
+
+- Jugadores de Survival y RPG.
+- Jugadores de PvP y minijuegos.
+- Grupos de amigos.
+- Jugadores de Minecraft Bedrock móvil.
+- Jugadores que buscan comunidades estables.
+- Creadores pequeños y medianos de contenido Minecraft.
+
+Se distinguirá entre usuarios, jugadores activos y compradores. No se asumirá que todos los jugadores tienen capacidad o intención de gastar dinero.
+
+## 2.3. Mercados
+
+### Chile: lanzamiento
+
+Ventajas:
+- Participación directa del fundador.
+- Mayor facilidad para construir la comunidad inicial.
+- Posibilidad de organizar betas y actividades.
+- Concentración de esfuerzos comerciales.
+
+### México: expansión
+
+Se incorporará después de validar el producto en Chile.
+
+La expansión debe aprovechar la misma cuenta, mundo principal, economía y comunidad.
+
+No se abrirá una segunda infraestructura regional de juego hasta que los datos de latencia y concurrencia lo justifiquen.
+
+---
+
+# 3. ARQUITECTURA DE MODALIDADES
+
+La network tendrá tres grandes categorías.
+
+## 3.1. Modalidad principal: Survival RPG
+
+Será el producto central y la principal diferenciación de marca.
+
+Características:
+
+- Mundo persistente.
+- Construcción y supervivencia.
+- Protección de terrenos.
+- Economía.
+- Habilidades.
+- Progresión.
+- Equipamiento personalizado.
+- Misiones.
+- NPC.
+- Criaturas y jefes.
+- Mazmorras.
+- Grupos y gremios.
+- Eventos del mundo.
+
+El objetivo es que los jugadores desarrollen una relación prolongada con su personaje y con el mundo.
+
+## 3.2. Minijuegos
+
+Los minijuegos serán el principal complemento para adquisición y actividad social.
+
+Su función no será sustituir el Survival RPG, sino proporcionar experiencias más rápidas y accesibles.
+
+Categorías que se evaluarán:
+
+### Minijuegos competitivos
+
+- BedWars.
+- SkyWars.
+- Duels.
+- Spleef.
+- Parkour competitivo.
+- PvP por equipos.
+
+### Minijuegos casuales
+
+- Hide and Seek.
+- Murder Mystery.
+- Build Battle.
+- Juegos de supervivencia por rondas.
+- Carreras y desafíos.
+- Party Games.
+
+### Actividades sociales
+
+- Parkour permanente.
+- Concursos de construcción.
+- Eventos comunitarios.
+- Torneos.
+- Actividades temporales.
+- Competiciones entre gremios.
+
+No se implementarán todas estas modalidades.
+
+La selección definitiva dependerá de demanda, diferenciación, costo de desarrollo, concurrencia y compatibilidad Java/Bedrock.
+
+## 3.3. Eventos y temporadas
+
+Los eventos conectarán las modalidades.
+
+Ejemplos:
+
+- Torneos de minijuegos.
+- Eventos de jefes.
+- Festivales de temporada.
+- Competiciones de gremios.
+- Desafíos de construcción.
+- Eventos de exploración.
+- Recompensas por participación.
+
+Los eventos serán una herramienta recurrente de reactivación de jugadores.
+
+---
+
+# 4. ESTRATEGIA DE LANZAMIENTO
+
+No queremos retrasar el lanzamiento por intentar construir una network gigantesca.
+
+La estrategia será progresiva.
+
+## Fase A: lanzamiento inicial
+
+Contenido:
+
+- Lobby.
+- Survival RPG.
+- Primera zona de aventura.
+- Habilidades.
+- Economía.
+- NPC y misiones.
+- Primera mazmorra.
+- Un parkour social o actividad rápida.
+- Eventos programados.
+
+El parkour y las actividades sociales son una forma económica de ofrecer algo adicional sin desarrollar un minijuego complejo.
+
+No lanzaremos una colección de modalidades competitivas incompletas.
+
+## Fase B: consolidación
+
+Cuando el Survival tenga jugadores recurrentes y una operación estable:
+
+- Primer minijuego competitivo.
+- Sistema de grupos.
+- Torneos.
+- Eventos recurrentes.
+- Sistema de cosméticos.
+- Mayor variedad de actividades sociales.
+
+El primer minijuego deberá elegirse mediante datos de demanda y pruebas con nuestra comunidad.
+
+BedWars, Duels y Hide and Seek serán candidatos iniciales, no decisiones definitivas.
+
+## Fase C: network ampliada
+
+Después de demostrar retención y capacidad operativa:
+
+- Segunda y tercera modalidad competitiva.
+- Sistema de temporadas.
+- Clasificaciones.
+- Matchmaking.
+- Eventos especiales.
+- Nuevas mazmorras.
+- Gremios avanzados.
+- Nuevos mundos.
+
+## Criterio de paso entre fases
+
+No se abrirán nuevas modalidades solo porque estén terminadas técnicamente.
+
+Antes de ampliar se comprobará:
+
+- Retención del Survival.
+- Actividad diaria.
+- Concurrencia.
+- Estabilidad.
+- Participación comunitaria.
+- Capacidad de moderación.
+- Ingresos y costos operativos.
+
+---
+
+# 5. FUNNEL DE ADQUISICIÓN Y CONVERSIÓN
+
+El servidor debe permitir que un jugador nuevo se convierta en miembro recurrente de la comunidad.
+
+Flujo previsto:
+
+**Descubrimiento**
+- TikTok.
+- YouTube Shorts.
+- Creadores.
+- Directorios.
+- Recomendaciones.
+
+↓
+
+**Primera conexión**
+- Lobby atractivo.
+- Tutorial breve.
+- Acceso sencillo.
+- Actividad inmediata.
+
+↓
+
+**Primera experiencia**
+- Minijuego.
+- Parkour.
+- Evento.
+- Supervivencia.
+
+↓
+
+**Vinculación comunitaria**
+- Discord.
+- Amigos.
+- Grupos.
+- Eventos.
+- Identidad del servidor.
+
+↓
+
+**Retención**
+- Survival RPG.
+- Progresión.
+- Mazmorras.
+- Gremios.
+- Economía.
+
+↓
+
+**Monetización**
+- Cosméticos.
+- Membresías.
+- Personalización.
+- Pases de temporada.
+
+La monetización no debe interrumpir la experiencia inicial ni obligar a comprar para progresar.
+
+---
+
+# 6. SISTEMAS DEL SURVIVAL RPG
+
+## 6.1. Survival
+
+- Mundo persistente.
+- Construcción.
+- Exploración.
+- Recolección.
+- Agricultura.
+- Pesca.
+- Minería.
+- Protección.
+- Homes y warps.
+- Economía.
+
+## 6.2. Progresión
+
+AuraSkills será el sistema principal de habilidades.
+
+Categorías:
+
+- Minería.
+- Combate.
+- Defensa.
+- Agricultura.
+- Pesca.
+- Tala.
+- Especializaciones futuras.
+
+RPGCore coordinará progresión global y desbloqueos.
+
+Las clases tradicionales todavía requieren diseño.
+
+## 6.3. Objetos
+
+Nexo será el proveedor principal.
+
+- Armas.
+- Armaduras.
+- Herramientas.
+- Consumibles.
+- Materiales.
+- Objetos especiales.
+- Coleccionables.
+- Cosméticos.
+
+## 6.4. Enemigos y jefes
+
+MythicMobs gestionará:
+
+- Criaturas.
+- Habilidades.
+- Ataques.
+- Jefes.
+- Fases.
+- Botines.
+
+## 6.5. Misiones
+
+BetonQuest gestionará misiones y narrativa.
+
+Citizens gestionará NPC.
+
+Se incluirán misiones principales, secundarias, diarias, semanales y de exploración.
+
+## 6.6. Economía
+
+- Moneda principal.
+- Tiendas de jugadores.
+- Comerciantes.
+- Materiales de fabricación.
+- Recompensas.
+- Mercado de objetos.
+
+EssentialsX y QuickShop-Hikari serán los componentes iniciales.
+
+## 6.7. Social
+
+- Amigos.
+- Grupos.
+- Gremios.
+- Chat.
+- Eventos.
+- Comercio.
+- Expediciones.
+
+RPGCore será responsable de las funcionalidades propias.
+
+---
+
+# 7. MAZMORRAS
+
+Las mazmorras serán un pilar central del producto.
+
+Su objetivo es ofrecer contenido cooperativo estructurado y dar propósito a la progresión.
+
+## Primera mazmorra: Ruinas Antiguas
+
+Contenido objetivo:
+
+- Tres zonas explorables.
+- Cuatro tipos de enemigos.
+- Dos encuentros especiales.
+- Un jefe con tres fases.
+- Dos acertijos.
+- Recompensas.
+- Equipamiento exclusivo.
+- Misiones relacionadas.
+
+## Futuras mazmorras
+
+1. Nido de las Profundidades.
+2. Fortaleza Maldita.
+3. Mazmorras Legendarias.
+
+## Arquitectura
+
+Primera etapa: mazmorra pública y controlada.
+
+Etapa posterior: instancias privadas por grupo.
+
+Grupos iniciales de uno a cuatro jugadores.
+
+Se priorizará el botín individual y la compatibilidad con controles móviles.
+
+---
+
+# 8. CROSSPLAY JAVA + BEDROCK
+
+El mundo será único y compartido.
+
+Componentes:
+
+- Paper.
+- Geyser.
+- Floodgate.
+
+Se admitirán clientes Java y Bedrock, incluyendo Windows, Android e iOS.
+
+## Pipeline de recursos
+
+Nexo será el proveedor principal de objetos personalizados.
+
+Scaffolding y ScaffoldingExtension serán la integración principal evaluada para la conversión de recursos Bedrock.
+
+Geyser Rainbow formará parte del pipeline complementario de conversión.
+
+Flujo:
+
+1. Creación de recursos Java.
+2. Preparación de paquetes.
+3. Conversión.
+4. Generación de mappings.
+5. Validación.
+6. Distribución mediante Geyser.
+
+No se generarán mappings duplicados.
+
+## Reglas de diseño
+
+- Interfaces táctiles.
+- Combate comprensible.
+- Mecánicas accesibles.
+- Objetos visualmente reconocibles.
+- Inventarios probados.
+- Compatibilidad de entidades.
+- Sin depender exclusivamente de funciones Java.
+
+El PvP competitivo se validará especialmente por diferencias de controles y latencia.
+
+---
+
+# 9. MINIJUEGOS: ARQUITECTURA TÉCNICA
+
+No todos los minijuegos deben ejecutarse en el mismo proceso que el Survival.
+
+La arquitectura evolucionará progresivamente.
+
+## Etapa inicial
+
+Un único servidor Paper con:
+
+- Lobby sencillo.
+- Survival RPG.
+- Actividades sociales básicas.
+
+## Etapa de expansión
+
+Se incorporará Velocity como proxy.
+
+Arquitectura:
+
+Velocity
+├── Lobby
+├── Survival RPG
+├── Minigames
+│   ├── BedWars
+│   ├── Duels
+│   └── Party Games
+└── Servicios compartidos
+
+Los servidores podrán ejecutarse en procesos independientes.
+
+Esto permitirá:
+
+- Separar cargas.
+- Reiniciar modalidades.
+- Escalar minijuegos individualmente.
+- Administrar matchmaking.
+- Mantener el Survival aislado de las partidas.
+
+Los jugadores compartirán identidad y comunidad, pero cada modalidad tendrá su propio estado de juego.
+
+La economía y progresión entre modalidades se diseñarán cuidadosamente para evitar exploits.
+
+---
+
+# 10. STACK TECNOLÓGICO
+
+## Infraestructura
+
+- Oracle Cloud Infrastructure.
+- Ubuntu Server.
+- Java runtime compatible.
+- Paper.
+- Geyser.
+- Floodgate.
+- PostgreSQL.
+- spark.
+- Backups externos.
+
+## Plugins principales
+
+| Componente | Responsabilidad |
+|---|---|
+| Paper | Motor |
+| Geyser | Crossplay |
+| Floodgate | Autenticación Bedrock |
+| LuckPerms | Permisos |
+| EssentialsX | Herramientas y economía |
+| VaultUnlocked | Integración |
+| GriefPrevention | Protección |
+| spark | Rendimiento |
+| AuraSkills | Habilidades |
+| MythicMobs | Enemigos y jefes |
+| Citizens | NPC |
+| BetonQuest | Misiones |
+| Nexo | Objetos |
+| Scaffolding | Integración Bedrock |
+| QuickShop-Hikari | Tiendas |
+| RPGCore | Sistemas propios |
+
+Geyser Rainbow se utilizará en el proceso de conversión de recursos.
+
+## RPGCore
+
+Plugin propio en Java.
+
+Módulos:
+
+- Character.
+- Progression.
+- Party.
+- Guilds.
+- Dungeons.
+- Events.
+- Integration.
+- BedrockUX.
+- Analytics.
+
+## Minijuegos
+
+Los plugins concretos se elegirán al entrar en la fase de expansión.
+
+No se instalará una colección de plugins de minijuegos sin antes decidir qué modalidades aportan valor comercial.
+
+---
+
+# 11. MONETIZACIÓN
+
+Modelo comercial basado en compras voluntarias.
+
+## Membresías
+
+- Rangos sociales.
+- Etiquetas.
+- Personalización.
+- Cosméticos.
+- Comodidades no competitivas.
+
+## Cosméticos
+
+- Partículas.
+- Mascotas visuales.
+- Títulos.
+- Efectos.
+- Animaciones.
+- Decoraciones.
+- Apariencias.
+
+## Pases de temporada
+
+Recompensas por jugar, participar en eventos y completar desafíos.
+
+## Minijuegos
+
+Oportunidades de monetización:
+
+- Cosméticos de lobby.
+- Celebraciones de victoria.
+- Efectos de eliminación.
+- Emotes.
+- Animaciones.
+- Estadísticas visuales.
+- Personalización de perfiles.
+
+## Survival RPG
+
+- Cosméticos de personaje.
+- Efectos visuales.
+- Decoraciones.
+- Mascotas cosméticas.
+- Títulos.
+- Personalización de hogares.
+
+## Reglas
+
+No venderemos poder competitivo.
+
+No venderemos ventajas que rompan la economía.
+
+No obligaremos a comprar para progresar.
+
+Las compras deberán respetar las reglas comerciales vigentes de Minecraft y la normativa aplicable en los mercados objetivo.
+
+---
+
+# 12. ESTRATEGIA DE MARKETING
+
+## Canales
+
+- TikTok.
+- YouTube Shorts.
+- Discord.
+- Creadores pequeños.
+- Directorios.
+- Comunidades Minecraft.
+- Referidos.
+
+## Contenido
+
+Survival:
+- Construcciones.
+- Progresión.
+- Exploración.
+- Objetos especiales.
+
+Mazmorras:
+- Jefes.
+- Momentos cooperativos.
+- Secretos.
+- Recompensas.
+
+Minijuegos:
+- Partidas.
+- Torneos.
+- Desafíos.
+- Momentos divertidos.
+
+Eventos:
+- Fechas especiales.
+- Competiciones.
+- Recompensas.
+- Actividades comunitarias.
+
+La estrategia de contenido debe mostrar gameplay real y no prometer modalidades que todavía no existen.
+
+---
+
+# 13. MÉTRICAS DE NEGOCIO
+
+## Adquisición
+
+- Nuevos jugadores.
+- Fuente de adquisición.
+- Conversiones de visitas a conexiones.
+- Invitaciones y referidos.
+
+## Actividad
+
+- DAU.
+- WAU.
+- MAU.
+- Concurrencia máxima.
+- Horas jugadas.
+- Participación por modalidad.
+
+## Retención
+
+- D1.
+- D7.
+- D30.
+- Retorno por modalidad.
+- Actividad de grupos.
+- Participación en eventos.
+
+## Monetización
+
+- Conversión a compradores.
+- Ingreso promedio por comprador.
+- ARPPU.
+- Ingreso recurrente.
+- Distribución de compras.
+- Costos de procesamiento.
+- Ingresos netos.
+
+## Salud de la network
+
+- TPS.
+- MSPT.
+- Latencia.
+- Errores.
+- Disponibilidad.
+- Reportes de usuarios.
+- Incidentes de seguridad.
+
+No confundiremos cuentas registradas con jugadores simultáneos.
+
+---
+
+# 14. INFRAESTRUCTURA Y ESCALABILIDAD
+
+## Primera etapa
+
+Oracle Cloud Infrastructure.
+
+Región candidata: Chile Central.
+
+Configuración inicial a evaluar:
+
+- Ampere A1.
+- 2 OCPU.
+- 12 GB RAM.
+- Ubuntu.
+- Paper.
+- Geyser.
+- Floodgate.
+- PostgreSQL.
+
+La disponibilidad de recursos Always Free no está garantizada.
+
+Se realizará una prueba de carga antes de establecer la capacidad comercial.
+
+## Expansión
+
+Cuando sea necesario:
+
+- Velocity.
+- Lobby independiente.
+- Survival independiente.
+- Backend de minijuegos.
+- PostgreSQL compartido o servicios de persistencia.
+- Backups externos.
+- Observabilidad centralizada.
+
+No se desplegarán dos nodos regionales de juego para intentar garantizar 40 ms a Chile y México. La arquitectura debe priorizar la coherencia de un mundo autoritativo y medir las latencias reales.
+
+---
+
+# 15. SEGURIDAD Y OPERACIONES
+
+- Firewall restrictivo.
+- SSH mediante llaves.
+- Permisos mínimos.
+- Backups automáticos.
+- Pruebas de restauración.
+- Logs.
+- Monitoreo.
+- Anticheat evaluado.
+- Protección contra duplicación.
+- Moderación.
+- Procedimientos de rollback.
+- Pruebas de actualizaciones.
+
+Las configuraciones se mantendrán versionadas en Git.
+
+Los cambios se probarán primero en staging.
+
+---
+
+# 16. ROADMAP
+
+## Fase 0 — Fundación
+
+- Oracle.
+- Paper.
+- Geyser.
+- Floodgate.
+- LuckPerms.
+- spark.
+- Backups.
+- Git.
+
+## Fase 1 — Crossplay
+
+- Nexo.
+- Scaffolding.
+- Rainbow.
+- Objetos personalizados.
+- Pruebas Java/Bedrock.
+
+## Fase 2 — Survival RPG
+
+- AuraSkills.
+- MythicMobs.
+- RPGCore.
+- Primera zona.
+- Equipamiento.
+- Progresión.
+
+## Fase 3 — Narrativa y economía
+
+- Citizens.
+- BetonQuest.
+- EssentialsX.
+- QuickShop-Hikari.
+- Protección.
+- Tutorial.
+
+## Fase 4 — Mazmorras
+
+- Ruinas Antiguas.
+- Enemigos.
+- Jefe.
+- Recompensas.
+- Expediciones.
+
+## Fase 5 — Beta cerrada
+
+- Pruebas Java.
+- Pruebas Bedrock.
+- Android.
+- iOS.
+- Rendimiento.
+- Economía.
+- Persistencia.
+
+## Fase 6 — Lanzamiento
+
+- Lobby.
+- Survival RPG.
+- Primera mazmorra.
+- Actividad social básica.
+- Discord.
+- Web.
+- Moderación.
+- Métricas.
+
+## Fase 7 — Consolidación
+
+- Eventos recurrentes.
+- Comunidad.
+- Cosméticos.
+- Retención.
+- Optimización.
+- Validación comercial.
+
+## Fase 8 — Primeros minijuegos
+
+- Selección de modalidad.
+- Backend independiente.
+- Integración con Velocity.
+- Pruebas de concurrencia.
+- Matchmaking.
+- Cosméticos.
+- Torneos.
+
+## Fase 9 — Network ampliada
+
+- Nuevos minijuegos.
+- Gremios avanzados.
+- Nuevas mazmorras.
+- Temporadas.
+- Expansión mexicana.
+- Escalabilidad.
+
+---
+
+# 17. CRITERIOS PARA INCORPORAR NUEVAS MODALIDADES
+
+Cada modalidad nueva debe responder a una necesidad concreta.
+
+Preguntas obligatorias:
+
+1. ¿Atrae un segmento nuevo de jugadores?
+2. ¿Aumenta la retención?
+3. ¿Permite jugar con amigos?
+4. ¿Es viable con Java y Bedrock?
+5. ¿Tiene suficiente demanda?
+6. ¿Tiene potencial de monetización no pay-to-win?
+7. ¿Podemos mantenerla sin descuidar el Survival?
+8. ¿Justifica sus costos de infraestructura y desarrollo?
+
+Si no aporta valor suficiente, no se desarrolla.
+
+---
+
+# 18. PRINCIPIOS FUNDAMENTALES
+
+1. El Survival RPG es el producto central.
+2. Los minijuegos son una herramienta de adquisición y retención.
+3. Los eventos conectan todas las modalidades.
+4. No desarrollar todo antes del lanzamiento.
+5. No dividir la comunidad innecesariamente.
+6. No sacrificar estabilidad por cantidad de funcionalidades.
+7. Un único responsable por sistema.
+8. Crossplay real desde el diseño.
+9. Monetización justa.
+10. Medir antes de escalar.
+11. Priorizar retención sobre registros.
+12. Desarrollar una marca, no solamente un servidor.
+
+---
+
+# 19. VISIÓN FINAL
+
+Queremos construir una network de Minecraft reconocible en Latinoamérica.
+
+Un lugar donde un jugador pueda entrar por una partida rápida, quedarse por sus amigos, desarrollar un personaje, explorar un mundo, participar en una mazmorra y formar parte de una comunidad.
+
+El Survival RPG será nuestra identidad.
+
+Los minijuegos serán una puerta de entrada.
+
+Los eventos serán un mecanismo de actividad recurrente.
+
+La comunidad será el principal activo comercial.
+
+La tecnología permitirá crecer sin reconstruir el producto cada vez que incorporemos una modalidad.
+
+**La prioridad no es lanzar la network más grande posible. Es construir una primera experiencia suficientemente buena para que los jugadores quieran regresar, invitar amigos y formar parte de ella.**
