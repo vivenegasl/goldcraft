@@ -2,7 +2,7 @@
 
 ## Alcance y fuentes de verdad
 - Trabaja exclusivamente dentro de este repositorio (`minecraft/`). El Metamarco está en `../docs/METAMARCO_TRABAJO_PROJECT_LEADER.md`: puedes leerlo, pero no modificarlo. No inspecciones ni uses otros proyectos.
-- Jerarquía: Metamarco para ingeniería y gobernanza; `docs/PRODUCT_BRIEF.md` (actualmente `../minecraft/docs/PRODUCT_BRIEF.md`) para producto; documentación oficial para verificar tecnología; ADRs para decisiones arquitectónicas específicas; código/configuración para el comportamiento implementado.
+- Jerarquía: Metamarco para ingeniería y gobernanza; `docs/PRODUCT_BRIEF.md` para producto; documentación oficial para verificar tecnología; ADRs para decisiones arquitectónicas específicas; código/configuración para el comportamiento implementado.
 - El brief canónico está en `docs/PRODUCT_BRIEF.md`. No lo muevas ni sobrescribas sin una solicitud expresa.
 - Separa hechos, requisitos del brief, hipótesis, propuestas y validaciones. Si las fuentes discrepan, documenta el conflicto y propone resolución; no elijas silenciosamente.
 
@@ -32,4 +32,3 @@
 - No declares compatibilidad porque algo compile ni por una afirmación sin fuente. Registra lo probado, entorno y resultado.
 - DoD: cambio dentro del alcance; criterios aceptados satisfechos; pruebas pertinentes ejecutadas y resultados registrados; análisis de seguridad/dependencias apropiado; documentación y ADR actualizados; sin secretos; revisión de cambios completa. Si una condición no aplica o no se pudo ejecutar, decláralo, no la simules.
 - No hagas commits, pushes ni despliegues sin autorización explícita.
-

@@ -6,6 +6,10 @@ Fundación de ingeniería para una network comercial de Minecraft dirigida inici
 
 Planificación y fundación documental. No hay servidor, infraestructura ni compatibilidades de plugins verificadas en este repositorio. El brief describe objetivos y decisiones de partida; no constituye validación técnica.
 
+## Estado de fase
+
+Fase 0 (fundación documental) está completada. La auditoría de cierre está en [FOUNDATION_AUDIT.md](docs/FOUNDATION_AUDIT.md). El descubrimiento del MVP de fase 1 se encuentra en preparación documental; las prioridades y metas están propuestas para revisión.
+
 ## Empezar por aquí
 
 1. [Instrucciones para agentes](AGENTS.md)
