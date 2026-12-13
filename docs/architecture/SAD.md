@@ -11,7 +11,7 @@ Documentar una primera arquitectura mínima para una experiencia Survival RPG co
 - **Proceso Paper:** autoridad inicial del juego y punto de integración de plugins.
 - **Servicios externos/componentes:** autenticación/conversión Bedrock, persistencia propia PostgreSQL y proveedor de recursos; contratos y topología exactos pendientes.
 
-Contextos candidatos, aún sin límites aprobados: mundo Survival/protección; progresión y personajes; economía/tiendas; contenido (misiones, NPC, criaturas, mazmorras); identidad/permisos; integración crossplay y recursos; operaciones/observabilidad. RPGCore debe coordinar solo el dominio propio y adaptadores, evitando duplicar capacidades de plugins.
+Contextos candidatos, aún sin límites aprobados: mundo Survival/protección; progresión y personajes; economía/tiendas; contenido (misiones, NPC, criaturas, mazmorras); identidad/permisos; integración crossplay y recursos; operaciones/observabilidad. El [documento de dominio de fase 1](../product/DOMAIN_AND_MVP.md) desarrolla estos límites como hipótesis para revisión. RPGCore debe coordinar solo el dominio propio y adaptadores, evitando duplicar capacidades de plugins.
 
 ## C4 nivel 1 — contexto
 ```mermaid

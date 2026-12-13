@@ -8,7 +8,7 @@ Planificación y fundación documental. No hay servidor, infraestructura ni comp
 
 ## Estado de fase
 
-Fase 0 (fundación documental) está completada. La auditoría de cierre está en [FOUNDATION_AUDIT.md](docs/FOUNDATION_AUDIT.md). El descubrimiento del MVP de fase 1 se encuentra en preparación documental; las prioridades y metas están propuestas para revisión.
+Fase 0 (fundación documental) está completada. La auditoría de cierre está en [FOUNDATION_AUDIT.md](docs/FOUNDATION_AUDIT.md). Los entregables de fase 1 están preparados para revisión; las prioridades y metas siguen propuestas. Ver [dominio y alcance](docs/product/DOMAIN_AND_MVP.md), [backlog](docs/backlog/MVP.md) y [métricas](docs/product/MVP_SUCCESS_METRICS.md).
 
 ## Empezar por aquí
 

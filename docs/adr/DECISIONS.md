@@ -12,11 +12,23 @@ Este índice evita atribuir evidencia técnica a decisiones de producto. Las dec
 | Infraestructura | OCI; Chile Central candidata; A1 2 OCPU/12 GB por evaluar, Always Free no garantizado | Brief §14 |
 | Topología | Un proceso Paper inicial; Velocity y separación solo ante necesidad demostrable | Brief §§9, 14 |
 
+## Dirección aceptada por el propietario
+| Tema | Decisión | Estado |
+|---|---|---|
+| Descubrimiento MVP | Conservar el alcance de lanzamiento del brief y priorizarlo con MoSCoW | Aceptada como método; prioridades concretas pendientes |
+| Métricas MVP | Definir métricas y presentar umbrales candidatos para aprobación | Aceptada como método; umbrales pendientes |
+
 ## Propuesta inicial
 | Tema | Propuesta | Estado |
 |---|---|---|
-| Documentación | Mantener brief actual en `docs/PRODUCT_BRIEF.md`; crear índice, SAD, backlog de ingeniería y matriz de riesgos | Preparada para revisión |
+| Fundación documental | Mantener brief, índice, SAD inicial, roadmap y riesgos/supuestos en el repositorio | Completada; auditoría en `docs/FOUNDATION_AUDIT.md` |
 | Arquitectura | C4 mínimo como hipótesis de partida descrita en SAD | Pendiente de validación |
+
+## Propuestas de fase 1 pendientes de aprobación
+- Clasificación MoSCoW de historias de lanzamiento en `docs/backlog/MVP.md`.
+- Umbrales y condiciones de medición en `docs/product/MVP_SUCCESS_METRICS.md`.
+- Parkour como primera actividad social y evento programado como Should; confirmar equivalencia/alcance.
+- Identidad canónica y vinculación Java/Bedrock; propiedad de moneda/recompensas; party y reglas de abandono/reintento de mazmorra.
 
 ## Pendiente de validación técnica
 - Versiones exactas de Minecraft, Paper, Java y plugins; compatibilidad mutua y con Bedrock.
