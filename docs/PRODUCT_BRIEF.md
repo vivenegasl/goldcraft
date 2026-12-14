@@ -1,7 +1,7 @@
 # PROYECTO MINECRAFT NETWORK LATAM
 ## Brief maestro de producto y negocio
 
-**Versión:** 0.5
+**Versión:** 0.6
 **Estado:** Planificación estratégica  
 **Mercado inicial:** Chile  
 **Expansión:** México y posteriormente Latinoamérica  
@@ -10,6 +10,8 @@
 **Modalidad principal:** Survival RPG con elementos MMORPG  
 **Infraestructura inicial:** Oracle Cloud Infrastructure  
 **Modelo comercial:** Network de Minecraft con monetización cosmética y comunidad.
+
+**Revisión 0.6 (2026-12-14):** amplía la propuesta de rangos, cosméticos, pase de temporada y colaboraciones con creadores; registra el conflicto entre permitir Java sin licencia oficial y las Usage Guidelines de Minecraft. AuthMe puede ofrecer `/register` y `/login`, pero no se selecciona ni se instala: faltan resolver política de acceso y compatibilidad exacta con Paper 26.3. Ver [monetización y colaboraciones](product/MONETIZATION_AND_CREATOR_PROGRAM.md) y [opciones de acceso](security/PLAYER_AUTHENTICATION_OPTIONS.md).
 
 **Revisión 0.5 (2026-12-14):** actualiza la línea base documental a Paper 26.3/Java 25 y reduce el stack inicial a las capacidades indispensables. RPGSkills queda como candidato preferido para validar como posible sustituto de AuraSkills + MythicMobs; se mantienen por separado NPC/misiones narrativas y protección de parcelas mientras su cobertura y compatibilidad no se demuestren. El detalle, solapamientos y riesgos están en el [stack esencial](architecture/ESSENTIAL_PLUGIN_STACK_2026-12-14.md). No se instalaron ni probaron plugins.
 
@@ -539,15 +541,11 @@ No se instalará una colección de plugins de minijuegos sin antes decidir qué 
 
 # 11. MONETIZACIÓN
 
-Modelo comercial basado en compras voluntarias.
+Modelo comercial basado en compras voluntarias. La entrada al mundo y la aventura principal no deben depender de comprar una membresía, pase o servicio fuera de Minecraft. La selección de productos, precios, calendario y plataforma de pago sigue pendiente.
 
-## Membresías
+## Rangos de apoyo y membresías
 
-- Rangos sociales.
-- Etiquetas.
-- Personalización.
-- Cosméticos.
-- Comodidades no competitivas.
+Pueden ofrecer un rango social visible, etiqueta, personalización, cosméticos y comodidades no competitivas. Un rango comprado no entrega permisos de construcción, moderación, administración, economía ventajosa o progresión acelerada.
 
 ## Cosméticos
 
@@ -561,7 +559,7 @@ Modelo comercial basado en compras voluntarias.
 
 ## Pases de temporada
 
-Recompensas por jugar, participar en eventos y completar desafíos.
+Propuesta de pase de temporada o pase de batalla con desafíos por jugar, participar en eventos y completar objetivos. Se evaluará una ruta gratuita y otra premium opcional; las recompensas de pago serán cosméticas. La historia principal, el poder y la economía no se bloquearán detrás de un pago. Precio, duración, caducidad, sistema de puntos y premios se decidirán antes de implementarlo.
 
 ## Minijuegos
 
@@ -592,7 +590,9 @@ No venderemos ventajas que rompan la economía.
 
 No obligaremos a comprar para progresar.
 
-Las compras deberán respetar las reglas comerciales vigentes de Minecraft y la normativa aplicable en los mercados objetivo.
+Los objetos visuales no imitarán capas oficiales de Minecraft. Si se usa moneda virtual, no tendrá valor externo, retiro ni transferencia a otros servidores. Se informarán precios y contenido antes de comprar y se mantendrá historial de compras.
+
+Las compras deberán respetar las [reglas comerciales vigentes de Minecraft](https://www.minecraft.net/en-us/usage-guidelines) y la normativa aplicable en los mercados objetivo. La propuesta completa, rangos, roles y asuntos abiertos están en [monetización y colaboraciones](product/MONETIZATION_AND_CREATOR_PROGRAM.md); no se ha elegido tienda ni plugin para vender o entregar estos productos.
 
 ---
 
@@ -604,9 +604,16 @@ Las compras deberán respetar las reglas comerciales vigentes de Minecraft y la 
 - YouTube Shorts.
 - Discord.
 - Creadores pequeños.
+- Colaboraciones con YouTubers y streamers.
 - Directorios.
 - Comunidades Minecraft.
 - Referidos.
+
+## Colaboración con creadores
+
+Se propone invitar a creadores de Minecraft cuyo público encaje con Goldcraft. Durante una colaboración acordada, pueden recibir un rol visual de **Creador Goldcraft**, cosméticos o acceso pactado a eventos. Ese rol no concede comandos de staff ni poder en el Survival. Un código o enlace de campaña podría medir visitas, primeras conexiones y retorno, con recolección mínima de datos.
+
+No se han decidido pagos, comisiones, requisitos de audiencia ni duración. Cualquier promoción debe declarar claramente el patrocinio, pago, producto gratuito u otra relación y cumplir las reglas aplicables a público de todas las edades. Ver [programa de creadores](product/MONETIZATION_AND_CREATOR_PROGRAM.md).
 
 ## Contenido
 
@@ -809,12 +816,14 @@ Los cambios se probarán primero en staging.
 - Web.
 - Moderación.
 - Métricas.
+- Piloto de colaboraciones con creadores, con rol visual y divulgación del patrocinio; sin permisos administrativos.
 
 ## Fase 7 — Consolidación
 
 - Eventos recurrentes.
 - Comunidad.
-- Cosméticos.
+- Membresías/rangos visuales y cosméticos, después de validar experiencia y reglas de compra.
+- Programa de creadores y medición de campañas.
 - Retención.
 - Optimización.
 - Validación comercial.
@@ -834,6 +843,7 @@ Los cambios se probarán primero en staging.
 - Nuevos minijuegos.
 - Gremios avanzados.
 - Nuevas mazmorras.
+- Pase de temporada/batalla, si el equipo puede sostener desafíos, recompensas y soporte recurrentes.
 - Temporadas.
 - Expansión mexicana.
 - Escalabilidad.

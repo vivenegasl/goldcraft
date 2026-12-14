@@ -1,6 +1,6 @@
 # Registro de decisiones conocidas y pendientes
 
-El brief v0.5 mantiene la visión y alcance de producto. Las decisiones de planificación aprobadas se registran aquí y en ADRs individuales. El soporte declarado por proveedores no equivale a validación integrada.
+El brief v0.6 mantiene la visión y alcance de producto. Las decisiones de planificación aprobadas se registran aquí y en ADRs individuales. El soporte declarado por proveedores no equivale a validación integrada.
 
 ## Aceptadas por el propietario
 
@@ -9,7 +9,7 @@ El brief v0.5 mantiene la visión y alcance de producto. Las decisiones de plani
 | Mercado | Chile primero; expansión a México condicionada a validación | Brief §§1–2 |
 | Experiencia | Survival RPG central; minijuegos completos después de validar | Brief §§3–4, 7 |
 | Crossplay | Mundo y progresión compartidos Java/Bedrock | Brief §§1, 8; comportamiento pendiente de validar |
-| Monetización | Cosmética y membresías sin pay-to-win | Brief §11; revisión comercial/legal pendiente |
+| Monetización | Compras voluntarias sin pay-to-win: rangos de apoyo, cosméticos y pase de temporada; colaboración con creadores como canal de adquisición | Brief §§11–12; detalle de precio, temporada, beneficios, pagos a creadores y tienda pendiente; [propuesta de monetización](../product/MONETIZATION_AND_CREATOR_PROGRAM.md) |
 | Topología | Un proceso Paper inicial; Velocity y separación solo ante necesidad demostrable | Brief §§9, 14 |
 | Alcance MVP | Conservar el alcance de lanzamiento del brief y priorizar con MoSCoW | [Backlog MVP](../backlog/MVP.md); aprobado el 2026-12-13 |
 | Métricas MVP | Aprobar los umbrales propuestos como baseline de evaluación beta, sin tratarlos como benchmarks ni capacidad prometida | [Métricas](../product/MVP_SUCCESS_METRICS.md); aprobado el 2026-12-13 |
@@ -17,7 +17,7 @@ El brief v0.5 mantiene la visión y alcance de producto. Las decisiones de plani
 | Versión de juego | Objetivo documental Minecraft Java/Paper 26.3 y Java 25; alinea Geyser y backend y reduce capas | [ADR-004](ADR-004-baseline-y-stack-esencial-26-3.md), supersede ADR-002; artefactos y combinación sin probar |
 | Scaffolding | Usarlo solo si hay alternativa sin costo; priorizar opciones gratuitas y reservar desarrollo propio como último recurso | [ADR-003](ADR-003-pipeline-recursos-sin-costo.md) |
 | Fase 2 | Investigación documental únicamente; instalar plugins y probar clientes en fase 4, en staging OCI | Aprobado por el propietario; documentación cerrada |
-| Flujo de acceso | Mantener el ingreso normal fluido, sin registro/contraseña propia si no existe una necesidad aprobada; el enlace Java/Bedrock sería optativo y simple, mediante comandos conocidos | Preferencia del propietario; 2026-12-14. La elección de autenticación y vínculo sigue pendiente |
+| Acceso Java/Bedrock | Preservar el ingreso sencillo; Geyser/Floodgate cubre Bedrock sin cuenta Java cuando el usuario tiene una copia Bedrock válida | `online-mode=true` y autenticación propia siguen sin implementarse. Ver [opciones de acceso](../security/PLAYER_AUTHENTICATION_OPTIONS.md) |
 
 ## Completadas
 
@@ -31,6 +31,7 @@ El brief v0.5 mantiene la visión y alcance de producto. Las decisiones de plani
 - Party; muerte, reintento, desconexión y abandono de la mazmorra.
 - Alcance final de la actividad social, calendario de eventos y recompensas.
 - Plataformas/dispositivos y muestra mínima para la beta.
+- Confirmar si se mantiene la intención de admitir clientes Java sin licencia oficial pese al conflicto con las Usage Guidelines; no convertirla en requisito aprobado ni activarla mientras no se resuelva. AuthMe `/register` no evita este conflicto.
 
 ## Pendiente de resolución técnica
 
@@ -52,8 +53,10 @@ El brief v0.5 mantiene la visión y alcance de producto. Las decisiones de plani
 | Privacidad y menores | Minimizar datos, no pedir fecha de nacimiento por defecto, usar datos sintéticos en staging y revisar legalmente antes de beta pública; asumir que podrían participar menores hasta aprobar política | Pendiente de política, inventario real y revisión legal; [datos y privacidad](../security/DATA_AND_PRIVACY.md) |
 | Presupuesto OCI | Preferir Always Free si la cuenta califica/capacidad existe; USD 40/mes como tope provisional propuesto para staging incluyendo servicios adicionales | No aprobado; no crear recursos pagados antes de aprobación; [plan de staging](../ops/OCI_STAGING_PLAN.md) |
 | Continuidad | RPO ≤24 h y RTO ≤8 h como metas candidatas sujetas a costo y restauración medida | No aprobadas ni demostradas; [preparación operativa](../ops/OPERATIONS_READINESS.md) |
+| Rangos, cosméticos, pase y creadores | Proponer rangos visuales de apoyo, cosméticos, pase de temporada con recompensas cosméticas y rol visual para creadores colaboradores; permisos de staff separados | Dirección solicitada por el propietario; mecánica, beneficios, precio, duración, pagos y plugin pendientes; [propuesta de monetización](../product/MONETIZATION_AND_CREATOR_PROGRAM.md) |
+| Java sin licencia oficial | El propietario quiere permitir clientes Java sin cuenta/licencia oficial y pregunta por AuthMe `/register` | Pendiente y bloqueado por conflicto con la sección “Servers and hosting” de las [Minecraft Usage Guidelines](https://www.minecraft.net/en-us/usage-guidelines), que limita acceso a usuarios con una copia genuina pagada; revisar antes de aprobar. Detalle: [opciones de acceso](../security/PLAYER_AUTHENTICATION_OPTIONS.md) |
 
-Estas propuestas no sustituyen decisiones registradas como aceptadas. Las incertidumbres de tenancy, costos, privacidad, edad, backup y compatibilidad constituyen puertas de entrada de fase 4.
+Estas propuestas no sustituyen decisiones registradas como aceptadas. Las incertidumbres de tenancy, costos, privacidad, edad, backup, compatibilidad y política de acceso constituyen puertas de entrada de fase 4.
 
 ## ADRs individuales
 

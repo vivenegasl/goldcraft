@@ -6,7 +6,7 @@ Goldcraft es el proyecto de una comunidad de Minecraft con un mundo **Survival R
 
 > **Estado actual:** estamos diseñando y comprobando el proyecto. Todavía no hay un servidor Goldcraft abierto para jugar.
 
-**Ir a:** [La aventura](#la-aventura) · [Tu experiencia](#tu-experiencia) · [Plugins](#plugins) · [Estado del proyecto](#estado-del-proyecto) · [Documentos](#documentos)
+**Ir a:** [La aventura](#la-aventura) · [Tu experiencia](#tu-experiencia) · [Apoyo y comunidad](#apoyo-y-comunidad) · [Acceso y registro](#acceso-y-registro) · [Plugins](#plugins) · [Estado](#estado-del-proyecto) · [Documentos](#documentos)
 
 ## La aventura
 
@@ -37,13 +37,37 @@ El primer lanzamiento se centrará en **una aventura completa y cuidada**: lobby
 
 Los minijuegos completos, como BedWars o SkyWars, varios mundos, los gremios avanzados y una network grande quedan para etapas posteriores. Primero queremos comprobar que la aventura principal es entretenida, estable y funciona bien para ambas ediciones.
 
+## Apoyo y comunidad
+
+La idea es que Goldcraft se financie con compras opcionales y colaboraciones, sin cobrar por ganar:
+
+| Forma | Qué significa |
+|---|---|
+| **Rango de apoyo o membresía** | Un título o etiqueta visible y beneficios de personalización. No da poderes de staff ni ventajas competitivas. |
+| **Cosméticos** | Partículas, efectos, mascotas visuales, títulos, animaciones y decoración. |
+| **Pase de temporada o de batalla** | Desafíos y recompensas por jugar y participar en eventos. Se propone una ruta gratuita y una premium opcional con recompensas cosméticas; precios y duración siguen pendientes. |
+| **Colaboraciones con YouTubers y streamers** | Los creadores invitados podrían recibir el rol visual **Creador Goldcraft**, cosméticos y participación en eventos acordados. El rol no da permisos administrativos. |
+
+Un **rango de comunidad** es distinto de un rol de trabajo como moderación o administración. Los permisos del equipo se asignarán aparte y según su responsabilidad. No se ha elegido todavía la tienda ni el plugin para vender productos o entregar pases. Los creadores deberán indicar claramente si la colaboración incluye pago, patrocinio o regalos. Consulta la [propuesta de rangos, monetización y creadores](docs/product/MONETIZATION_AND_CREATOR_PROGRAM.md).
+
 ## Cómo tomaremos decisiones
 
 - **Una sola experiencia compartida:** Java y Bedrock deberían encontrarse en el mismo mundo y compartir el progreso previsto.
-- **Inicio simple:** no queremos pedir una contraseña nueva para entrar. Si hace falta vincular cuentas, buscamos que sea algo opcional y fácil de hacer con comandos conocidos.
+- **Inicio simple:** una persona con Bedrock comprado no necesita comprar Java para entrar: Geyser + Floodgate es la ruta prevista. El vínculo de progreso entre ediciones, si hace falta, debería ser opcional y fácil de usar.
 - **Progresión entretenida:** RPGSkills es el candidato que queremos probar primero para habilidades, equipo y criaturas; sus misiones aún deben evaluarse para ver si permiten crear las historias de Goldcraft.
 - **Pocos complementos, bien elegidos:** usaremos herramientas existentes antes de crear sistemas propios. El desarrollo a medida será el último recurso y solo para conectar piezas cuando sea necesario.
-- **Sin ventajas por pagar:** los ingresos se plantean mediante cosméticos y membresías, no por vender poder dentro del juego. Los detalles comerciales y legales aún requieren revisión.
+- **Sin ventajas por pagar:** rangos, pase y cosméticos no deberían vender poder, progreso acelerado ni ventaja sobre otros jugadores. Detalles comerciales y legales aún requieren revisión.
+
+## Acceso y registro
+
+**Sí, AuthMeReloaded puede configurar los comandos usuales `/register` y `/login`.** También ofrece recordar la sesión, así que no siempre hay que escribir la contraseña al volver.
+
+Pero hay dos casos distintos:
+
+- **Tiene Bedrock comprado, pero no Java:** Geyser + Floodgate permite entrar sin tener una licencia Java. No hace falta poner una contraseña de Goldcraft para autenticar una cuenta Java.
+- **No tiene ninguna copia oficial de Minecraft:** AuthMe puede proteger un servidor que haya desactivado la verificación oficial de cuentas Java. Eso abre riesgos de suplantación y la guía oficial de Minecraft dice que solo se debe dar acceso a usuarios con una copia genuina pagada. Por eso esta opción no está aprobada para Goldcraft.
+
+Además, la versión de AuthMe 6.0.1 del servidor de referencia aparece publicada hasta Minecraft 26.2, no 26.3. No podemos dar por confirmada su compatibilidad con nuestra versión. Lee el análisis de [acceso y autenticación](docs/security/PLAYER_AUTHENTICATION_OPTIONS.md) antes de elegir una ruta.
 
 ## Plugins
 
@@ -53,10 +77,12 @@ Estamos comparando herramientas ya existentes para cubrir distintas tareas. **No
 |---|---|---|
 | Servidor y mundo | Paper 26.3 con Java 25 | Arranque y funcionamiento del conjunto real. |
 | Entrada desde Bedrock | Geyser y Floodgate | Conexión, cuentas y experiencia en móvil. |
+| Grupos y permisos | LuckPerms | Mantener rangos de comunidad separados de permisos de staff. No procesa compras. |
 | Comandos y economía básica | EssentialsX | Que sea el único dueño del saldo y no duplique recompensas. |
 | Habilidades, equipo y criaturas | RPGSkills | Que cubra lo que queremos, sus misiones, el pack de recursos y el juego en Bedrock. |
 | Terrenos protegidos | GriefPrevention3D | Seguridad, permisos y persistencia. |
 | Misiones narrativas propias | Citizens y BetonQuest, si hicieran falta | Encontrar una opción adecuada para Paper 26.3; hay diferencias entre versiones estables y de desarrollo. |
+| Registro con contraseña | AuthMeReloaded, solo si se aprueba la ruta | Su necesidad, conflicto con la política de Minecraft y compatibilidad con 26.3. No está instalado ni elegido. |
 
 La comparación completa, los plugins que se solapan y las razones para dejar otros para después están en la [propuesta de stack esencial](docs/architecture/ESSENTIAL_PLUGIN_STACK_2026-12-14.md). La [revisión de la lista de plugins del servidor de referencia](docs/architecture/FRIEND_SERVER_PLUGIN_REVIEW_2026-12-14.md) también explica cuáles podrían servir y cuáles repiten funciones.
 
@@ -92,7 +118,9 @@ Los resultados se revisarán por separado para Java y Bedrock cuando la cantidad
 2. [Qué vivirá el jugador y cómo se organiza el mundo](docs/product/DOMAIN_AND_MVP.md)
 3. [La lista de funciones del primer lanzamiento](docs/backlog/MVP.md)
 4. [Las etapas y lo que falta para avanzar](docs/backlog/ROADMAP.md)
-5. [Los plugins considerados y sus límites](docs/architecture/ESSENTIAL_PLUGIN_STACK_2026-12-14.md)
-6. [Índice de toda la documentación](docs/README.md)
+5. [Rangos, cosméticos, pases y colaboraciones](docs/product/MONETIZATION_AND_CREATOR_PROGRAM.md)
+6. [Opciones de acceso y registro](docs/security/PLAYER_AUTHENTICATION_OPTIONS.md)
+7. [Los plugins considerados y sus límites](docs/architecture/ESSENTIAL_PLUGIN_STACK_2026-12-14.md)
+8. [Índice de toda la documentación](docs/README.md)
 
 El [registro de decisiones](docs/adr/DECISIONS.md), los [riesgos](docs/security/RISKS_AND_ASSUMPTIONS.md), la [privacidad](docs/security/DATA_AND_PRIVACY.md) y los [planes de operación y pruebas](docs/ops/OCI_STAGING_PLAN.md) contienen detalles para cuando quieras profundizar.
