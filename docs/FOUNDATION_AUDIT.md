@@ -40,3 +40,7 @@
 ## Criterio de cierre de fase 0
 
 La fundación documental está publicada, el repositorio es independiente y limpio, las fuentes y límites del proyecto están enlazados, y los vacíos se han registrado sin inventar decisiones técnicas. **Fase 0: completada.** La fase 1 comienza como trabajo de descubrimiento documental; sus prioridades y métricas permanecen propuestas hasta aprobación del propietario.
+
+### Actualización posterior — 2026-12-13
+
+El propietario aprobó el modelo de dominio, las prioridades MoSCoW y el baseline de métricas. **Fase 1 está completada**; el estado vigente y el plan de fases siguientes se mantienen en [ROADMAP.md](backlog/ROADMAP.md). Esta actualización no cambia el inventario ni el estado técnico observado al cierre de fase 0.

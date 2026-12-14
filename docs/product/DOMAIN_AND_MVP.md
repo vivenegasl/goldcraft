@@ -1,13 +1,13 @@
-# Dominio y alcance de lanzamiento — borrador de fase 1
+# Dominio y alcance de lanzamiento — fase 1
 
-**Estado:** propuesta para revisión del propietario. No es especificación técnica ni aprobación de plugins.
-**Fuentes:** brief maestro v0.2 y Metamarco. El brief se conserva en `docs/PRODUCT_BRIEF.md`.
+**Estado:** aprobado como modelo de producto y planificación el 2026-12-13. No es especificación técnica ni aprobación de compatibilidad de plugins.
+**Fuentes:** brief maestro v0.3 y Metamarco. El brief canónico permanece en `docs/PRODUCT_BRIEF.md`.
 
 ## Problema y resultado buscado
 
 Un jugador de Chile debe poder entrar desde Java o Bedrock, comprender rápidamente cómo empezar, desarrollar un personaje en un Survival RPG persistente y encontrar motivos cooperativos y sociales para regresar. La experiencia requiere progresión y economía comprensibles, contenido inicial (misiones y una mazmorra) y operación segura. La network no debe exigir compras para avanzar ni vender poder competitivo.
 
-El alcance de lanzamiento se preserva conforme al brief. El orden MoSCoW del backlog es una propuesta inicial: se debe aprobar antes de tratarlo como compromiso.
+Se conserva el alcance de lanzamiento descrito en el brief. El propietario aprobó el backlog MoSCoW y los umbrales candidatos como objetivos iniciales de evaluación beta; no son benchmarks, resultados medidos ni garantía de capacidad.
 
 ## Actores
 
@@ -36,7 +36,7 @@ El alcance de lanzamiento se preserva conforme al brief. El orden MoSCoW del bac
 | Economía | Reglas para obtener, transferir y gastar moneda/objetos; integridad transaccional pendiente de diseño |
 | Crossplay | Participación de clientes Java y Bedrock en el mismo mundo y experiencia compartida |
 | Plugin de terceros | Componente externo que aporta capacidades; su compatibilidad y responsabilidad deben verificarse |
-| RPGCore | Plugin propio propuesto para reglas de dominio e integración que no cubran los componentes adoptados |
+| RPGCore | Plugin propio, limitado a adaptar e integrar plugins existentes y orquestar sus flujos; no implementará reglas ni funciones de juego propias |
 
 ## Contextos candidatos y límites propuestos
 
@@ -46,11 +46,11 @@ Estos límites son hipótesis para descubrimiento; no equivalen a módulos de so
 |---|---|---|
 | Identidad y acceso | Identificar sesión, permisos y relación con progreso | Paper, Geyser/Floodgate y LuckPerms candidatos. No vincular cuentas por nombre visible. Política de cuenta canónica pendiente. |
 | Mundo y protección | Construcción, interacción, supervivencia y protección de terrenos | Paper y GriefPrevention candidatos. Definir autoridad sobre estado de mundo y límites de protección. |
-| Personaje y progresión | Habilidades, desbloqueos y estado de personaje | AuraSkills para habilidades; RPGCore para reglas propias. Evitar duplicar XP/habilidades. |
+| Personaje y progresión | Habilidades, desbloqueos y estado de personaje | AuraSkills candidato para habilidades. RPGCore solo puede integrar flujos existentes; no poseerá ni implementará progresión propia. |
 | Narrativa y misiones | NPC, objetivos, estados y recompensas de misión | Citizens/BetonQuest candidatos; contrato de recompensa con progresión/economía pendiente. |
-| Mazmorras y encuentros | Entrada, objetivos cooperativos, jefes y recompensa | MythicMobs y componentes Paper candidatos; gestión de party/instancias aún no decidida. |
+| Mazmorras y encuentros | Entrada, objetivos cooperativos, jefes y recompensa | MythicMobs candidato para criaturas y jefes; evaluar MythicDungeons como plugin dedicado para objetivos e instancias. La elección se mantiene pendiente de validación. |
 | Economía e intercambio | Moneda, compra/venta y consistencia de transacciones | EssentialsX, VaultUnlocked y QuickShop-Hikari candidatos; definir dueño de balance, idempotencia y auditoría. |
-| Experiencia crossplay y recursos | Acceso Bedrock y presentación equivalente de UI/objetos | Geyser/Floodgate, Nexo, Scaffolding/Extension y Geyser Rainbow nombrados en el brief; compatibilidad y pipeline sin validar. |
+| Experiencia crossplay y recursos | Acceso Bedrock y presentación equivalente de UI/objetos | Geyser/Floodgate y Nexo son candidatos. Scaffolding/Extension se evaluará solo si no tiene costo; primero se buscarán opciones gratuitas como Rainbow y el mapeo manual. Desarrollo propio será último recurso. Compatibilidad y pipeline sin validar. |
 | Comunidad y eventos | Actividad social, eventos y convivencia | Parkour/actividad básica inicial; sistemas avanzados de grupos/gremios fuera del primer lanzamiento. |
 | Operación y moderación | Permisos, respuesta a abuso, backups y salud del servicio | LuckPerms/spark/OCI son candidatos; controles, SLOs y responsabilidades por definir. |
 
@@ -71,7 +71,10 @@ Estos límites son hipótesis para descubrimiento; no equivalen a módulos de so
 
 ## Decisiones y asuntos pendientes
 
-- **Aceptado por el propietario:** conservar todo el alcance de lanzamiento del brief y priorizarlo con MoSCoW; métricas y umbrales se proponen para revisión.
-- **Propuesta:** las prioridades del backlog de esta fase se mantienen como borrador hasta aprobación.
+- **Aceptado por el propietario:** conservar el alcance de lanzamiento del brief y las prioridades MoSCoW del backlog.
+- **Aceptado por el propietario:** usar los umbrales métricos propuestos como baseline inicial para evaluar la beta, sujeto a definición de muestra, clientes, privacidad y ventana operativa.
+- **Aceptado por el propietario:** RPGCore solo coordina e integra plugins existentes; no se desarrollarán funciones de juego propias en él.
+- **Aceptado por el propietario:** Scaffolding/Extension solo se considerarán sin costo; alternativas gratuitas primero y desarrollo propio como último recurso.
+- **Aceptado por el propietario:** objetivo Minecraft Java/Paper 26.3, pendiente de verificar cada artefacto y la combinación integrada.
 - **Pendiente de definición:** identidad canónica y vinculación Java/Bedrock; qué progreso es compartido a nivel de cuenta/personaje; propiedad de moneda y recompensas; método de party; reglas de muerte/reintento/abandono de mazmorra; reglas de protección y permisos; alcance exacto de la actividad social.
-- **Pendiente técnico:** versiones, licencias, compatibilidad, capacidad y pipeline de recursos, a investigar en fases posteriores.
+- **Pendiente técnico:** versión exacta de cada plugin, licencias, compatibilidad integrada, capacidad y pipeline de recursos; se documentan en fase 2. No se han instalado ni probado plugins.

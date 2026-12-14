@@ -1,7 +1,7 @@
 # PROYECTO MINECRAFT NETWORK LATAM
 ## Brief maestro de producto y negocio
 
-**Versión:** 0.2  
+**Versión:** 0.3
 **Estado:** Planificación estratégica  
 **Mercado inicial:** Chile  
 **Expansión:** México y posteriormente Latinoamérica  
@@ -10,6 +10,8 @@
 **Modalidad principal:** Survival RPG con elementos MMORPG  
 **Infraestructura inicial:** Oracle Cloud Infrastructure  
 **Modelo comercial:** Network de Minecraft con monetización cosmética y comunidad.
+
+**Revisión 0.3 (2026-12-13):** incorpora la decisión del propietario de limitar RPGCore a coordinación e integración entre plugins existentes, y la política de usar únicamente alternativas gratuitas para Scaffolding/ScaffoldingExtension, con desarrollo propio como último recurso. El objetivo Java/Paper es Minecraft 26.3, pendiente de validar la combinación completa.
 
 ---
 
@@ -321,7 +323,7 @@ Categorías:
 - Tala.
 - Especializaciones futuras.
 
-RPGCore coordinará progresión global y desbloqueos.
+RPGCore solo coordinará la integración entre plugins y orquestará sus flujos existentes. No implementará habilidades, progreso, desbloqueos ni otras funciones de juego propias.
 
 Las clases tradicionales todavía requieren diseño.
 
@@ -378,7 +380,7 @@ EssentialsX y QuickShop-Hikari serán los componentes iniciales.
 - Comercio.
 - Expediciones.
 
-RPGCore será responsable de las funcionalidades propias.
+Los sistemas sociales y de contenido se cubrirán con plugins existentes cuando se aprueben. RPGCore no incorporará funcionalidades de juego propias.
 
 ---
 
@@ -435,7 +437,7 @@ Se admitirán clientes Java y Bedrock, incluyendo Windows, Android e iOS.
 
 Nexo será el proveedor principal de objetos personalizados.
 
-Scaffolding y ScaffoldingExtension serán la integración principal evaluada para la conversión de recursos Bedrock.
+Scaffolding y ScaffoldingExtension solo se considerarán si existe una opción sin costo. Se priorizarán alternativas gratuitas; el desarrollo propio será el último recurso y requerirá justificar que las alternativas no cubren el alcance.
 
 Geyser Rainbow formará parte del pipeline complementario de conversión.
 
@@ -540,27 +542,17 @@ La economía y progresión entre modalidades se diseñarán cuidadosamente para 
 | Citizens | NPC |
 | BetonQuest | Misiones |
 | Nexo | Objetos |
-| Scaffolding | Integración Bedrock |
+| Scaffolding | Integración Bedrock, solo si hay una alternativa sin costo |
 | QuickShop-Hikari | Tiendas |
-| RPGCore | Sistemas propios |
+| RPGCore | Coordinación e integración entre plugins existentes, sin funciones de juego propias |
 
 Geyser Rainbow se utilizará en el proceso de conversión de recursos.
 
 ## RPGCore
 
-Plugin propio en Java.
+Plugin propio en Java, limitado a adaptadores e integración entre los plugins elegidos.
 
-Módulos:
-
-- Character.
-- Progression.
-- Party.
-- Guilds.
-- Dungeons.
-- Events.
-- Integration.
-- BedrockUX.
-- Analytics.
+RPGCore no será propietario de personajes, habilidades, economía, misiones, NPC, grupos, gremios, mazmorras, eventos, interfaz Bedrock ni analítica de juego. No duplicará capacidades existentes ni añadirá funciones de juego. Toda integración futura deberá tener un contrato y un motivo documentado; la compatibilidad de APIs está pendiente de investigación y prueba.
 
 ## Minijuegos
 

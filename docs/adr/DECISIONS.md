@@ -1,41 +1,45 @@
 # Registro de decisiones conocidas y pendientes
 
-Este índice evita atribuir evidencia técnica a decisiones de producto. Las decisiones de partida reflejan el brief v0.2; no equivalen a compatibilidad probada.
+El brief v0.3 mantiene la visión de producto. Las decisiones de planificación aprobadas se registran aquí y en ADRs individuales. El soporte declarado por proveedores no equivale a validación integrada.
 
-## Aceptada en el brief (intención de producto/planificación)
-| Tema | Decisión de partida | Fuente |
+## Aceptadas por el propietario
+
+| Tema | Decisión | Estado / referencia |
 |---|---|---|
 | Mercado | Chile primero; expansión a México condicionada a validación | Brief §§1–2 |
-| Experiencia | Survival RPG central; mazmorras pilar; minijuegos completos después de validar | Brief §§3–4, 7 |
-| Crossplay | Mundo y progresión compartidos Java/Bedrock | Brief §§1, 8 |
-| Monetización | Cosmética y membresías sin pay-to-win | Brief §11 |
-| Infraestructura | OCI; Chile Central candidata; A1 2 OCPU/12 GB por evaluar, Always Free no garantizado | Brief §14 |
+| Experiencia | Survival RPG central; minijuegos completos después de validar | Brief §§3–4, 7 |
+| Crossplay | Mundo y progresión compartidos Java/Bedrock | Brief §§1, 8; comportamiento pendiente de validar |
+| Monetización | Cosmética y membresías sin pay-to-win | Brief §11; revisión comercial/legal pendiente |
 | Topología | Un proceso Paper inicial; Velocity y separación solo ante necesidad demostrable | Brief §§9, 14 |
+| Alcance MVP | Conservar el alcance de lanzamiento del brief y priorizar con MoSCoW | [Backlog MVP](../backlog/MVP.md); aprobado el 2026-12-13 |
+| Métricas MVP | Aprobar los umbrales propuestos como baseline de evaluación beta, sin tratarlos como benchmarks ni capacidad prometida | [Métricas](../product/MVP_SUCCESS_METRICS.md); aprobado el 2026-12-13 |
+| RPGCore | Capa de orquestación e integración entre plugins; no añade funciones de juego ni duplica capacidades | [ADR-001](ADR-001-rpgcore-orquestacion.md) |
+| Versión de juego | Objetivo Minecraft Java/Paper 26.3; candidato de servidor Paper 26.3 Build #277 consultado el 2026-12-13 | [ADR-002](ADR-002-minecraft-26-3.md); combinación sin probar |
+| Scaffolding | Usarlo solo si hay alternativa sin costo; priorizar opciones gratuitas y reservar desarrollo propio como último recurso | Decisión de producto; el análisis técnico se documenta en fase 2 |
+| Fase 2 | Investigación documental únicamente; instalar plugins y probar clientes en fase 4, en staging OCI | Roadmap; aprobado por el propietario |
 
-## Dirección aceptada por el propietario
-| Tema | Decisión | Estado |
-|---|---|---|
-| Descubrimiento MVP | Conservar el alcance de lanzamiento del brief y priorizarlo con MoSCoW | Aceptada como método; prioridades concretas pendientes |
-| Métricas MVP | Definir métricas y presentar umbrales candidatos para aprobación | Aceptada como método; umbrales pendientes |
+## Completadas
 
-## Propuesta inicial
-| Tema | Propuesta | Estado |
-|---|---|---|
-| Fundación documental | Mantener brief, índice, SAD inicial, roadmap y riesgos/supuestos en el repositorio | Completada; auditoría en `docs/FOUNDATION_AUDIT.md` |
-| Arquitectura | C4 mínimo como hipótesis de partida descrita en SAD | Pendiente de validación |
+- Fase 0: fundación documental y auditoría de cierre, en [FOUNDATION_AUDIT.md](../FOUNDATION_AUDIT.md).
+- Fase 1: modelo de dominio, backlog con 12 historias y 24 escenarios Gherkin, prioridades MoSCoW y baseline de métricas aprobados.
 
-## Propuestas de fase 1 pendientes de aprobación
-- Clasificación MoSCoW de historias de lanzamiento en `docs/backlog/MVP.md`.
-- Umbrales y condiciones de medición en `docs/product/MVP_SUCCESS_METRICS.md`.
-- Parkour como primera actividad social y evento programado como Should; confirmar equivalencia/alcance.
-- Identidad canónica y vinculación Java/Bedrock; propiedad de moneda/recompensas; party y reglas de abandono/reintento de mazmorra.
+## Pendiente de definición de producto antes de fase 4
 
-## Pendiente de validación técnica
-- Versiones exactas de Minecraft, Paper, Java y plugins; compatibilidad mutua y con Bedrock.
-- Disponibilidad, costos y capacidad de OCI en Chile Central; sizing mediante pruebas.
-- Pipeline Nexo/Scaffolding/ScaffoldingExtension/Geyser Rainbow y mappings.
-- Modelo de identidad, persistencia propia, transacciones/auditoría económica y recuperación.
-- Diseño de mazmorras públicas y criterio para instancias privadas.
+- Identidad canónica y vínculo de cuentas Java/Bedrock; qué progreso se comparte por identidad/personaje.
+- Propietario del balance, moneda y recompensas; reglas de transferencia, idempotencia y auditoría.
+- Party; muerte, reintento, desconexión y abandono de la mazmorra.
+- Alcance final de la actividad social, calendario de eventos y recompensas.
+- Plataformas/dispositivos y muestra mínima para la beta.
+
+## Pendiente de resolución técnica
+
+- Artefactos estables para misiones y economía que declaren soporte para 26.3; fase 2 registrará candidatos y vacíos.
+- Compatibilidad integrada Paper/plugins/Geyser, licencia y costo finales, dependencias y política de actualizaciones.
+- Alternativa gratuita de conversión Bedrock; contrato y límite de datos/API para integraciones de RPGCore.
+- Costos, cuotas y capacidad de OCI; recuperación, monitoreo y pruebas de restauración.
+- Modelo de datos, amenazas, seguridad, privacidad, persistencia y contratos de plugin.
 
 ## ADRs individuales
-Aún no se han registrado ADRs numerados. Crear ADR cuando exista una decisión arquitectónica concreta con alternativas y consecuencias verificadas; seguir estructura Nygard (título, estado, contexto, decisión, consecuencias positivas y negativas/mitigaciones). No formalizar componentes del brief como decisiones técnicas probadas.
+
+- [ADR-001 — RPGCore como orquestador](ADR-001-rpgcore-orquestacion.md)
+- [ADR-002 — Minecraft Java/Paper 26.3](ADR-002-minecraft-26-3.md)

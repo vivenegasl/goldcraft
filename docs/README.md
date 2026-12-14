@@ -2,22 +2,22 @@
 
 ## Estado de la fundación
 - [Auditoría de cierre de fase 0](FOUNDATION_AUDIT.md): inventario, Git, vacíos y riesgos iniciales.
-- Fase 0 está completada. Fase 1 está preparada para revisión del propietario; sus prioridades y métricas siguen siendo propuestas.
+- Fases 0 y 1 están completadas. El backlog MoSCoW y el baseline de métricas para beta fueron aprobados el 2026-12-13. La fase 2 se limita a investigación documental; no hay pruebas de instalación ni compatibilidad integrada.
 
 ## Fuentes
-- [Brief maestro](PRODUCT_BRIEF.md): visión y requisitos de producto. Planificación estratégica, versión 0.2.
+- [Brief maestro](PRODUCT_BRIEF.md): visión y requisitos de producto. Planificación estratégica, versión 0.3.
 - Metamarco normativo: `../../docs/METAMARCO_TRABAJO_PROJECT_LEADER.md`, fuera del repositorio y de solo lectura.
 
 ## Producto y descubrimiento
 - [Dominio y alcance del MVP](product/DOMAIN_AND_MVP.md): actores, glosario, contextos y límites propuestos.
-- [Métricas de éxito](product/MVP_SUCCESS_METRICS.md): definiciones y umbrales candidatos pendientes de aprobación.
+- [Métricas de éxito](product/MVP_SUCCESS_METRICS.md): definiciones y umbrales aprobados para evaluación beta; no son benchmarks ni garantías de capacidad.
 
 ## Arquitectura
 - [SAD inicial](architecture/SAD.md): límites y C4 propuestos, todavía sin contratos técnicos validados.
 
 ## Gobernanza y backlog
 - [Registro de decisiones y pendientes](adr/DECISIONS.md).
-- [Backlog MVP](backlog/MVP.md): historias Gherkin con prioridades propuestas.
+- [Backlog MVP](backlog/MVP.md): historias Gherkin y prioridades MoSCoW aprobadas para planificación.
 - [Roadmap de ingeniería](backlog/ROADMAP.md).
 - [Riesgos y supuestos](security/RISKS_AND_ASSUMPTIONS.md).
 

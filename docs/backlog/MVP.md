@@ -1,6 +1,6 @@
-# Backlog de lanzamiento MVP — propuesta
+# Backlog de lanzamiento MVP
 
-**Estado:** borrador para aprobación. La prioridad MoSCoW no es compromiso aceptado hasta revisión del propietario.
+**Estado:** aprobado para planificación por el propietario el 2026-12-13. Las prioridades MoSCoW ordenan el alcance inicial; cada historia aún requiere resolver sus dependencias y cumplir DoR antes de implementación.
 **Trazabilidad:** [brief maestro](../PRODUCT_BRIEF.md), [dominio y alcance](../product/DOMAIN_AND_MVP.md), [roadmap](ROADMAP.md).
 
 ## Convenciones
@@ -10,12 +10,12 @@
 - **Could:** valor adicional sin bloquear la primera versión.
 - **Won’t (este lanzamiento):** explícitamente diferido; no significa que nunca se hará.
 - Dependencias e integraciones reflejan candidatos del brief, no compatibilidades probadas.
-- Criterios Gherkin son objetivos de aceptación propuestos. Identidad Java/Bedrock, recompensas y operaciones requieren definición antes de implementación.
+- Los criterios Gherkin son objetivos de aceptación aprobados para el backlog. Identidad Java/Bedrock, recompensas y operación requieren definición antes de implementar las historias afectadas.
 
 ## Épica E1 — Acceso y experiencia inicial
 
 ### US-001 — Entrar al mundo compartido desde Java y Bedrock
-**Prioridad:** Must (propuesta). **Actor:** jugador Java o Bedrock.
+**Prioridad:** Must. **Actor:** jugador Java o Bedrock.
 **Resultado:** conectar a la misma experiencia y compartir el mundo autoritativo.
 **Criterios:** el recorrido de conexión está disponible en clientes acordados; la sesión se identifica de forma segura; un fallo de conexión no altera el progreso.
 **Dependencias:** decisión de identidad/cuenta; versiones y compatibilidad de Paper/Geyser/Floodgate por verificar.
@@ -37,7 +37,7 @@ Feature: Acceso crossplay
 ```
 
 ### US-002 — Orientarse desde el lobby y comenzar Survival
-**Prioridad:** Must (propuesta). **Actor:** jugador nuevo.
+**Prioridad:** Must. **Actor:** jugador nuevo.
 **Resultado:** comprender cómo iniciar y llegar a la primera zona sin ayuda externa.
 **Criterios:** el punto de entrada comunica las opciones disponibles; la orientación conduce a Survival y no promete modalidades inexistentes.
 **Dependencias:** US-001, mapa/textos del lobby y zona inicial.
@@ -61,7 +61,7 @@ Feature: Primera sesión
 ## Épica E2 — Survival, mundo y progresión
 
 ### US-003 — Sobrevivir, construir y proteger terrenos
-**Prioridad:** Must (propuesta). **Actor:** jugador recurrente.
+**Prioridad:** Must. **Actor:** jugador recurrente.
 **Resultado:** desarrollar una base en el mundo persistente con límites de protección comprensibles.
 **Criterios:** cambios permitidos persisten al reconectar; una persona no autorizada no altera una parcela protegida.
 **Dependencias:** mundo persistente, definición de parcelas y permisos; GriefPrevention candidato.
@@ -83,7 +83,7 @@ Feature: Mundo Survival protegido
 ```
 
 ### US-004 — Explorar la primera zona de aventura
-**Prioridad:** Must (propuesta). **Actor:** jugador nuevo o recurrente.
+**Prioridad:** Must. **Actor:** jugador nuevo o recurrente.
 **Resultado:** recorrer una zona inicial con objetivos que enseñan la experiencia RPG.
 **Criterios:** la zona puede descubrirse desde el flujo inicial; al menos una ruta/objetivo se completa sin depender de contenido futuro.
 **Dependencias:** US-002, diseño de zona y narrativa.
@@ -105,10 +105,10 @@ Feature: Primera zona
 ```
 
 ### US-005 — Desarrollar habilidades mediante el juego
-**Prioridad:** Must (propuesta). **Actor:** jugador Survival.
+**Prioridad:** Must. **Actor:** jugador Survival.
 **Resultado:** mejorar habilidades mediante actividades y ver el progreso obtenido.
 **Criterios:** actividad elegible actualiza progreso conforme a reglas visibles; el jugador puede consultar sus habilidades; el pago no es requisito de progreso.
-**Dependencias:** decisión de reglas de progresión; AuraSkills candidato y RPGCore para desbloqueos propios.
+**Dependencias:** decisión de reglas de progresión; AuraSkills candidato. RPGCore solo coordinará integraciones y no implementará desbloqueos propios.
 **Riesgos:** recompensa duplicada, exploit de eventos repetidos y diferencias de control Java/Bedrock.
 
 ```gherkin
@@ -129,7 +129,7 @@ Feature: Progresión de habilidades
 ## Épica E3 — Misiones, economía y contenido cooperativo
 
 ### US-006 — Aceptar y completar misiones mediante NPC
-**Prioridad:** Must (propuesta). **Actor:** jugador Survival.
+**Prioridad:** Must. **Actor:** jugador Survival.
 **Resultado:** recibir objetivos narrativos y recompensas entendibles.
 **Criterios:** el jugador puede aceptar, consultar y completar al menos una misión inicial; una misión completada no vuelve a pagar su recompensa si se repite la entrega.
 **Dependencias:** diseño de misión; Citizens y BetonQuest candidatos; reglas de recompensa compartidas con progresión/economía.
@@ -151,7 +151,7 @@ Feature: Misiones iniciales
 ```
 
 ### US-007 — Usar la economía sin transacciones parciales
-**Prioridad:** Must (propuesta). **Actor:** jugador que compra o vende.
+**Prioridad:** Must. **Actor:** jugador que compra o vende.
 **Resultado:** intercambiar moneda y bienes con reglas visibles.
 **Criterios:** compra válida actualiza pago y bienes como una sola operación lógica; fondos insuficientes o conflicto no deja débito/recompensa parcial.
 **Dependencias:** definición de moneda, propiedad del balance, registro/auditoría; EssentialsX, VaultUnlocked y QuickShop-Hikari candidatos.
@@ -174,10 +174,10 @@ Feature: Intercambio económico
 ```
 
 ### US-008 — Completar la primera mazmorra cooperativa
-**Prioridad:** Must (propuesta). **Actor:** grupo de 1–4 jugadores.
+**Prioridad:** Must. **Actor:** grupo de 1–4 jugadores.
 **Resultado:** explorar Ruinas Antiguas, resolver encuentros y derrotar al jefe.
 **Criterios:** el recorrido contempla las tres zonas, cuatro tipos de enemigos, dos encuentros especiales, dos acertijos y un jefe de tres fases descritos en el brief; las recompensas respetan reglas individuales acordadas.
-**Dependencias:** contenido, party, estado de encuentro, reglas de caída/reintento y recompensa; MythicMobs/NPC/objetos candidatos.
+**Dependencias:** contenido, gestión de grupo, estado de encuentro y reglas de caída/reintento y recompensa; MythicMobs, MythicDungeons y componentes de NPC/objetos son candidatos documentales.
 **Riesgos:** exploits de botín, bloqueo del encuentro por desconexión y UX táctil en combate/acertijos.
 
 ```gherkin
@@ -198,7 +198,7 @@ Feature: Ruinas Antiguas
 ## Épica E4 — Comunidad y operación segura
 
 ### US-009 — Participar en una actividad social básica
-**Prioridad:** Must (propuesta). **Actor:** jugador nuevo o recurrente.
+**Prioridad:** Must. **Actor:** jugador nuevo o recurrente.
 **Resultado:** compartir una actividad breve en el lobby sin competir por poder económico.
 **Criterios:** existe un parkour social permanente o actividad breve equivalente; su recompensa, si la hay, no rompe progresión/economía.
 **Dependencias:** diseño del lobby y regla de recompensa.
@@ -220,7 +220,7 @@ Feature: Actividad social básica
 ```
 
 ### US-010 — Moderar con privilegios mínimos y trazabilidad
-**Prioridad:** Must (propuesta). **Actor:** moderador autorizado.
+**Prioridad:** Must. **Actor:** moderador autorizado.
 **Resultado:** responder a abuso sin conceder privilegios generales ni acciones anónimas.
 **Criterios:** solo roles autorizados aplican acciones definidas; cada acción administrativa queda asociada a actor, objetivo, fecha y motivo según política.
 **Dependencias:** política de moderación, roles LuckPerms candidato y almacenamiento de auditoría por definir.
@@ -242,7 +242,7 @@ Feature: Moderación auditable
 ```
 
 ### US-011 — Operar un evento programado
-**Prioridad:** Should (propuesta). **Actor:** operador/comunidad.
+**Prioridad:** Should. **Actor:** operador/comunidad.
 **Resultado:** convocar y cerrar un evento de comunidad con horario y reglas comunicadas.
 **Criterios:** el evento publicado tiene inicio, fin y participación definidos; un cierre no altera progreso/economía fuera de las reglas anunciadas.
 **Dependencias:** calendario operativo y mecanismo de evento por decidir; el brief lo contempla como actividad de lanzamiento.
@@ -270,10 +270,10 @@ Feature: Evento comunitario
 
 ## DoR / DoD
 
-Aplican la DoR y DoD comunes de [ROADMAP.md](ROADMAP.md). Ninguna historia pasa a implementación hasta resolver sus dependencias que afectan identidad, recompensas, permisos o seguridad. Prioridades y criterios siguen sujetos a aprobación del propietario.
+Aplican la DoR y DoD comunes de [ROADMAP.md](ROADMAP.md). Ninguna historia pasa a implementación hasta resolver sus dependencias que afectan identidad, recompensas, permisos o seguridad. Las prioridades y criterios quedan aceptados como baseline de planificación y pueden revisarse mediante decisión registrada.
 
 ### US-012 — Recuperar mundo y progreso desde una copia validada
-**Prioridad:** Must (propuesta, gate previo a beta/producción). **Actor:** operador.
+**Prioridad:** Must (gate previo a beta/producción). **Actor:** operador.
 **Resultado:** recuperar estado de juego y datos propios de forma consistente después de una pérdida o corrupción.
 **Criterios:** existe procedimiento versionado; una restauración de prueba en entorno no productivo verifica mundo y progreso; una fuente dañada no se declara recuperada ni sobrescribe una fuente válida.
 **Dependencias:** identificar datos/archivos a respaldar, retención, RPO/RTO, ubicación protegida y orden de recuperación; OCI aún no evaluado.
