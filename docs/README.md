@@ -5,7 +5,7 @@
 - Fases 0–2 están cerradas en alcance aprobado. El diseño documental de fase 3 quedó preparado el 2026-12-13; sus propuestas y puertas pendientes están en el [roadmap](backlog/ROADMAP.md). Fase 4 aún no inicia: no hay infraestructura, instalación, prueba Java/Bedrock ni restauración ensayada.
 
 ## Fuentes
-- [Brief maestro](PRODUCT_BRIEF.md): visión y requisitos de producto. Planificación estratégica, versión 0.4; línea base Java/Paper 26.1.2.
+- [Brief maestro](PRODUCT_BRIEF.md): visión y requisitos de producto. Planificación estratégica, versión 0.5; línea base Java/Paper 26.3.
 - Metamarco normativo: `../../docs/METAMARCO_TRABAJO_PROJECT_LEADER.md`, fuera del repositorio y de solo lectura.
 
 ## Producto y descubrimiento
@@ -14,8 +14,9 @@
 
 ## Arquitectura
 - [SAD inicial](architecture/SAD.md): límites y C4 propuestos, todavía sin contratos técnicos validados.
-- [Matriz documental de compatibilidad](architecture/PLUGIN_COMPATIBILITY_2026-12-13.md): versiones, soporte declarado, licencias, costos y límites consultados; ninguna combinación instalada ni probada.
+- [Matriz histórica de compatibilidad 26.1.2](architecture/PLUGIN_COMPATIBILITY_2026-12-13.md): versiones, soporte declarado, licencias, costos y límites consultados al definir esa baseline; consultar el stack esencial para la selección vigente.
 - [Revisión de plugins del servidor de referencia](architecture/FRIEND_SERVER_PLUGIN_REVIEW_2026-12-14.md): comparación del inventario de la captura, cruces funcionales, compatibilidad declarada y recomendaciones; sin inspección de binarios/log real.
+- [Stack esencial 26.3](architecture/ESSENTIAL_PLUGIN_STACK_2026-12-14.md): conjunto mínimo propuesto, candidatura preferida de RPGSkills, solapamientos y bloqueos de compatibilidad/licencia.
 
 ## Seguridad y privacidad
 - [Modelo de amenazas](security/THREAT_MODEL.md): riesgos cualitativos y controles propuestos, no implantados.

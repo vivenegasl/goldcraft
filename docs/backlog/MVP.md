@@ -64,7 +64,7 @@ Feature: Primera sesión
 **Prioridad:** Must. **Actor:** jugador recurrente.
 **Resultado:** desarrollar una base en el mundo persistente con límites de protección comprensibles.
 **Criterios:** cambios permitidos persisten al reconectar; una persona no autorizada no altera una parcela protegida.
-**Dependencias:** mundo persistente, definición de parcelas y permisos; GriefPrevention candidato.
+**Dependencias:** mundo persistente, definición de parcelas y permisos; GriefPrevention3D 19.3.0 candidato para claims en 26.3, sujeto a pruebas de permisos/persistencia y revisión del fork; ver [stack esencial](../architecture/ESSENTIAL_PLUGIN_STACK_2026-12-14.md).
 **Riesgos:** pérdida de construcciones, falsos permisos y conflictos entre reglas de plugins.
 
 ```gherkin
@@ -108,7 +108,7 @@ Feature: Primera zona
 **Prioridad:** Must. **Actor:** jugador Survival.
 **Resultado:** mejorar habilidades mediante actividades y ver el progreso obtenido.
 **Criterios:** actividad elegible actualiza progreso conforme a reglas visibles; el jugador puede consultar sus habilidades; el pago no es requisito de progreso.
-**Dependencias:** decisión de reglas de progresión; AuraSkills candidato. RPGCore solo coordinará integraciones y no implementará desbloqueos propios.
+**Dependencias:** decisión de reglas de progresión; RPGSkills 1.0.24 candidato preferido para evaluar como alternativa agrupada a AuraSkills + MythicMobs. No ejecutar ambos sistemas a la vez sin carencia probada. RPGCore solo coordinará integraciones y no implementará desbloqueos propios.
 **Riesgos:** recompensa duplicada, exploit de eventos repetidos y diferencias de control Java/Bedrock.
 
 ```gherkin
@@ -132,7 +132,7 @@ Feature: Progresión de habilidades
 **Prioridad:** Must. **Actor:** jugador Survival.
 **Resultado:** recibir objetivos narrativos y recompensas entendibles.
 **Criterios:** el jugador puede aceptar, consultar y completar al menos una misión inicial; una misión completada no vuelve a pagar su recompensa si se repite la entrega.
-**Dependencias:** diseño de misión; BetonQuest 3.2.0 candidato para misiones y Citizens 2.0.42 para NPC en la línea base 26.1.2; reglas de recompensa compartidas con progresión/economía.
+**Dependencias:** diseño de misión; demostrar primero si RPGSkills permite autorar misiones Goldcraft. Si no, Citizens + BetonQuest son candidatos; BetonQuest estable todavía no declara 26.3. Definir recompensa compartida con economía/progresión y seguir la puerta de fase 4 en el [stack esencial](../architecture/ESSENTIAL_PLUGIN_STACK_2026-12-14.md).
 **Riesgos:** duplicación de recompensas y softlocks de estado.
 
 ```gherkin
@@ -154,7 +154,7 @@ Feature: Misiones iniciales
 **Prioridad:** Must. **Actor:** jugador que compra o vende.
 **Resultado:** intercambiar moneda y bienes con reglas visibles.
 **Criterios:** compra válida actualiza pago y bienes como una sola operación lógica; fondos insuficientes o conflicto no deja débito/recompensa parcial.
-**Dependencias:** definición de moneda, propiedad del balance, registro/auditoría; EssentialsX 2.22.0 candidato como proveedor de economía/utilidades, VaultUnlocked como API y QuickShop-Hikari como tienda.
+**Dependencias:** definición de moneda, propiedad del balance, registro/auditoría; EssentialsX Core como proveedor único candidato y sus trade signs para comercio básico; VaultUnlocked solo como API si misiones necesita Vault. QuickShop-Hikari se difiere salvo que el recorrido de compra/venta necesite una interfaz de cofres avanzada.
 **Riesgos:** duplicación, carrera de stock, inflación y límites de consistencia de componentes externos.
 
 ```gherkin
@@ -177,7 +177,7 @@ Feature: Intercambio económico
 **Prioridad:** Must. **Actor:** grupo de 1–4 jugadores.
 **Resultado:** explorar Ruinas Antiguas, resolver encuentros y derrotar al jefe.
 **Criterios:** el recorrido contempla las tres zonas, cuatro tipos de enemigos, dos encuentros especiales, dos acertijos y un jefe de tres fases descritos en el brief; las recompensas respetan reglas individuales acordadas.
-**Dependencias:** contenido, gestión de grupo, estado de encuentro y reglas de caída/reintento y recompensa; MythicMobs, MythicDungeons y componentes de NPC/objetos son candidatos documentales.
+**Dependencias:** contenido, gestión de grupo, estado de encuentro y reglas de caída/reintento y recompensa; validar primero las raids/parties de RPGSkills. MythicMobs o MythicDungeons solo como alternativas para carencias concretas; el primer diseño es una mazmorra pública/controlada, sin exigir instancias.
 **Riesgos:** exploits de botín, bloqueo del encuentro por desconexión y UX táctil en combate/acertijos.
 
 ```gherkin

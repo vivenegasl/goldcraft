@@ -1,7 +1,7 @@
 # Dominio y alcance de lanzamiento — fase 1
 
 **Estado:** aprobado como modelo de producto y planificación el 2026-12-13. No es especificación técnica ni aprobación de compatibilidad de plugins.
-**Fuentes:** brief maestro v0.4 y Metamarco. El brief canónico permanece en `docs/PRODUCT_BRIEF.md`.
+**Fuentes:** brief maestro v0.5 y Metamarco. El brief canónico permanece en `docs/PRODUCT_BRIEF.md`.
 
 ## Problema y resultado buscado
 
@@ -44,13 +44,13 @@ Estos límites son hipótesis para descubrimiento; no equivalen a módulos de so
 
 | Contexto candidato | Responsabilidad que debe poseer | Integraciones candidatas / límite por resolver |
 |---|---|---|
-| Identidad y acceso | Identificar sesión, permisos y relación con progreso | Paper 26.1.2, Geyser/Floodgate, ViaVersion y LuckPerms candidatos. Geyser emula Java 26.3 y requiere ViaVersion en este backend; no se ha probado la ruta. No vincular cuentas por nombre visible. Política de cuenta canónica pendiente. |
-| Mundo y protección | Construcción, interacción, supervivencia y protección de terrenos | Paper y GriefPrevention candidatos. Definir autoridad sobre estado de mundo y límites de protección. |
-| Personaje y progresión | Habilidades, desbloqueos y estado de personaje | AuraSkills candidato para habilidades. RPGCore solo puede integrar flujos existentes; no poseerá ni implementará progresión propia. |
-| Narrativa y misiones | NPC, objetivos, estados y recompensas de misión | BetonQuest 3.2.0 (misiones) y Citizens 2.0.42 (NPC) son candidatos con soporte declarado para la familia objetivo; confirmar el parche y probar el contrato de recompensa con progresión/economía. |
-| Mazmorras y encuentros | Entrada, objetivos cooperativos, jefes y recompensa | MythicMobs candidato para criaturas y jefes; evaluar MythicDungeons como plugin dedicado para objetivos e instancias. La elección se mantiene pendiente de validación. |
-| Economía e intercambio | Moneda, compra/venta y consistencia de transacciones | EssentialsX 2.22.0 es candidato para economía/utilidades en 26.1.2; VaultUnlocked y QuickShop-Hikari son candidatos de integración/tienda. Definir dueño de balance, idempotencia y auditoría. |
-| Experiencia crossplay y recursos | Acceso Bedrock y presentación equivalente de UI/objetos | Geyser/Floodgate y ViaVersion son candidatos para el backend 26.1.2; la ruta no está validada. Nexo es candidato para objetos. Scaffolding/Extension se evaluará solo si no tiene costo; primero se buscarán opciones gratuitas como Rainbow y el mapeo manual. Desarrollo propio será último recurso. |
+| Identidad y acceso | Identificar sesión, permisos y relación con progreso | Paper 26.3, Geyser/Floodgate y LuckPerms candidatos; no se ha probado el recorrido. ViaVersion solo si se decide aceptar clientes Java de otras versiones. No vincular cuentas por nombre visible. Política de cuenta canónica pendiente. |
+| Mundo y protección | Construcción, interacción, supervivencia y protección de terrenos | Paper y GriefPrevention3D 19.3.0 candidato para claims personales/administrativas; declara rango que incluye 26.3 y licencia GPL. Es un fork comunitario; configuración y migración requieren revisión. |
+| Personaje y progresión | Habilidades, desbloqueos y estado de personaje | RPGSkills es el candidato preferido para evaluación como sistema agrupado de habilidades, equipo, criaturas y raids. Es alternativa a AuraSkills + MythicMobs, no se sumará a ellos automáticamente. |
+| Narrativa y misiones | NPC, objetivos, estados y recompensas de misión | RPGSkills anuncia misiones ligadas a NPC tras loot de estructuras, sin evidencia suficiente de autoría de cadenas Goldcraft. Citizens + BetonQuest son la alternativa candidata; el release de BetonQuest compatible con 26.3 sigue pendiente de resolver y probar. |
+| Mazmorras y encuentros | Entrada, objetivos cooperativos, jefes y recompensa | Probar primero si raids/parties de RPGSkills cubren el primer contenido público. MythicDungeons se difiere mientras no se necesiten instancias; MythicMobs queda como alternativa si RPGSkills no cubre encuentros. |
+| Economía e intercambio | Moneda, compra/venta y consistencia de transacciones | EssentialsX Core es único proveedor candidato del saldo; VaultUnlocked solo como API para recompensas de misiones si se requiere. QuickShop se difiere. Definir propiedad, idempotencia y auditoría. |
+| Experiencia crossplay y recursos | Acceso Bedrock y presentación equivalente de UI/objetos | Geyser/Floodgate en Paper 26.3, sin ViaVersion por defecto. Comenzar con objetos vanilla; cualquier pack beta del candidato RPGSkills se prueba en Java/Bedrock. Alternativas gratuitas primero y desarrollo propio como último recurso. |
 | Comunidad y eventos | Actividad social, eventos y convivencia | Parkour/actividad básica inicial; sistemas avanzados de grupos/gremios fuera del primer lanzamiento. |
 | Operación y moderación | Permisos, respuesta a abuso, backups y salud del servicio | LuckPerms/spark/OCI son candidatos; controles, SLOs y responsabilidades por definir. |
 
@@ -75,6 +75,7 @@ Estos límites son hipótesis para descubrimiento; no equivalen a módulos de so
 - **Aceptado por el propietario:** usar los umbrales métricos propuestos como baseline inicial para evaluar la beta, sujeto a definición de muestra, clientes, privacidad y ventana operativa.
 - **Aceptado por el propietario:** RPGCore solo coordina e integra plugins existentes; no se desarrollarán funciones de juego propias en él.
 - **Aceptado por el propietario:** Scaffolding/Extension solo se considerarán sin costo; alternativas gratuitas primero y desarrollo propio como último recurso.
-- **Aceptado por el propietario:** objetivo Minecraft Java/Paper 26.1.2 para priorizar soporte estable declarado de EssentialsX y BetonQuest; verificar cada artefacto y la combinación integrada.
+- **Aceptado por el propietario:** objetivo documental Paper 26.3/Java 25, conforme a [ADR-004](../adr/ADR-004-baseline-y-stack-esencial-26-3.md), sustituyendo la decisión histórica ADR-002. No implica compatibilidad integrada.
+- **Preferencia del propietario:** evaluar RPGSkills como posible forma más entretenida y consolidada de agrupar varias funciones; no equivale aún a selección de producción.
 - **Pendiente de definición:** identidad canónica y vinculación Java/Bedrock; qué progreso es compartido a nivel de cuenta/personaje; propiedad de moneda y recompensas; método de party; reglas de muerte/reintento/abandono de mazmorra; reglas de protección y permisos; alcance exacto de la actividad social.
-- **Pendiente técnico:** versión exacta de cada plugin, licencias, compatibilidad integrada, capacidad y pipeline de recursos; los hallazgos documentales están en la [matriz](../architecture/PLUGIN_COMPATIBILITY_2026-12-13.md). No se han instalado ni probado plugins.
+- **Pendiente técnico:** versión exacta, licencias y compatibilidad de los candidatos del [stack esencial](../architecture/ESSENTIAL_PLUGIN_STACK_2026-12-14.md); capacidad y pipeline de recursos. No se han instalado ni probado plugins.

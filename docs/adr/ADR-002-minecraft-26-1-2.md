@@ -1,6 +1,6 @@
 # ADR-002: Objetivo Minecraft Java/Paper 26.1.2
 
-**Estado:** Aceptada como objetivo de planificación por el propietario — 2026-12-13
+**Estado:** Supersedida por [ADR-004](ADR-004-baseline-y-stack-esencial-26-3.md) el 2026-12-14. Se conserva como registro histórico de la decisión anterior.
 
 ## Contexto
 

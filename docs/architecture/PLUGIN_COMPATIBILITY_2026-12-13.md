@@ -1,5 +1,7 @@
 # Investigación documental de plugins — Minecraft Java/Paper 26.1.2
 
+> **Matriz histórica:** esta consulta describe la decisión vigente el 2026-12-13. ADR-004 cambió después la línea base a Paper 26.3/Java 25. Para recomendaciones actuales y evaluación de RPGSkills, consultar [stack esencial 26.3](ESSENTIAL_PLUGIN_STACK_2026-12-14.md). No actualizar esta matriz como si fuera una consulta nueva.
+
 **Consulta:** 2026-12-13. **Alcance:** documentación, metadatos de versiones, licencias/precios y límites declarados. **Entorno:** ninguno; no se descargó ni instaló ningún plugin.
 
 ## Cómo leer esta matriz

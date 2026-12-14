@@ -1,6 +1,6 @@
 # Modelo de amenazas inicial
 
-**Estado:** análisis documental cualitativo; controles propuestos, no implantados. **Fecha:** 2026-12-13. **Alcance:** diseño de Survival RPG sobre Paper 26.1.2, Java 25 como línea base documental, clientes Java/Bedrock mediante Geyser/Floodgate/ViaVersion, plugins candidatos, una instancia OCI y sus respaldos. No se han probado versiones ni configuración. Sitio, pagos y Discord quedan fuera hasta definir integraciones.
+**Estado:** análisis documental cualitativo; controles propuestos, no implantados. **Fecha:** 2026-12-14. **Alcance:** diseño de Survival RPG sobre Paper 26.3, Java 25 como línea base documental, clientes Java/Bedrock mediante Geyser/Floodgate, plugins candidatos del [stack esencial](../architecture/ESSENTIAL_PLUGIN_STACK_2026-12-14.md), una instancia OCI y sus respaldos. ViaVersion sería condicional a soporte para otras versiones Java. No se han probado versiones ni configuración. Sitio, pagos y Discord quedan fuera hasta definir integraciones.
 
 Este modelo sirve para priorizar controles antes de staging. No es auditoría ni certificación de seguridad. Se reutilizarán capacidades existentes; no se propone criptografía, economía paralela ni infraestructura propia sin una brecha demostrada.
 
@@ -31,7 +31,7 @@ Las prioridades son juicio inicial, no puntuaciones de riesgo. Deben revisarse a
 ## Verificaciones de seguridad para fase 4
 
 1. Comprobar que Java autenticado y Bedrock mediante Floodgate pueden entrar sin un paso de registro/contraseña de Goldcraft. Si se habilita el vínculo nativo, probar cuenta controlada, código inválido/repetido, revocación, uso simultáneo y recuperación del progreso esperado.
-2. Probar cuentas Java/Bedrock en el recorrido Geyser/Floodgate/ViaVersion/Paper, incluyendo conexión directa donde deba rechazarse.
+2. Probar cuentas Java/Bedrock en el recorrido Geyser/Floodgate/Paper 26.3, incluyendo conexión directa donde deba rechazarse. No exigir AuthMe ni contraseña propia para el ingreso ordinario.
 3. Revisar que moderador y soporte no puedan ejecutar operaciones administrativas fuera de su rol; registrar concesión y revocación.
 4. Forzar reintento/desconexión y compras/recompensas concurrentes; verificar que cada entrega se aplica una vez y que saldo/objeto se reconcilian.
 5. Verificar puertos, acceso a SSH/RCON/almacenamiento, permisos de secretos y ausencia de secretos o PII real en logs de prueba.

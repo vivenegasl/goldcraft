@@ -4,9 +4,9 @@
 
 ## Diseño mínimo propuesto
 
-- Una máquina aislada, un proceso Paper 26.1.2 sobre Java 25 como línea base documental; sin Velocity ni separación de servicios.
+- Una máquina aislada, un proceso Paper 26.3 sobre Java 25 como línea base documental; sin Velocity ni separación de servicios.
 - Un compartimento de staging, red y reglas independientes, cuentas sintéticas y mundos/progreso ficticios.
-- Instalar solo artefactos aprobados y fijados para comprobar la ruta Java/Bedrock Geyser/Floodgate/ViaVersion/Paper. Esto corresponde a fase 4, no a esta fase documental.
+- Instalar solo artefactos aprobados y fijados del [stack esencial](../architecture/ESSENTIAL_PLUGIN_STACK_2026-12-14.md) para comprobar Java/Bedrock mediante Geyser/Floodgate/Paper 26.3. ViaVersion solo se añade si se aprueba soporte para otros clientes Java. Esto corresponde a fase 4, no a la fase documental.
 - No conectar pagos, Discord, correo, APIs públicas, cuentas reales ni producción. Evitar RCON público y bases de datos accesibles desde Internet.
 
 ## Región, cuotas y límites Always Free
@@ -47,7 +47,7 @@ Excluir deliberadamente almacenamiento, copias, transferencia/IP, servicios extr
 
 - Aislamiento de red: endpoints esperados responden; RCON/SSH/BD quedan inaccesibles desde origen no autorizado.
 - Pruebas de link válido, inválido, vencido, replay, revocación y autenticación Java/Bedrock.
-- Recorrido Java y Bedrock con la combinación exacta de Geyser/Floodgate/ViaVersion/Paper y limitaciones registradas.
+- Recorrido Java 26.3 y Bedrock con la combinación exacta de Geyser/Floodgate/Paper; incluir ViaVersion solo si se decide admitir otras versiones Java. Registrar limitaciones.
 - Recompensa y compra duplicadas, reintentos/desconexión y estado concurrente; comprobar consistencia de saldo/ítem.
 - Backup/restauración sintéticos con integridad, revisión de secretos en logs y medición observada de RPO/RTO.
 - Medición de TPS/MSPT, memoria, latencia, reinicios y concurrencia con 25 jugadores simulados o metodología acordada, declarando límites de la simulación.

@@ -1,7 +1,7 @@
 # PROYECTO MINECRAFT NETWORK LATAM
 ## Brief maestro de producto y negocio
 
-**Versión:** 0.4
+**Versión:** 0.5
 **Estado:** Planificación estratégica  
 **Mercado inicial:** Chile  
 **Expansión:** México y posteriormente Latinoamérica  
@@ -11,7 +11,7 @@
 **Infraestructura inicial:** Oracle Cloud Infrastructure  
 **Modelo comercial:** Network de Minecraft con monetización cosmética y comunidad.
 
-**Revisión 0.4 (2026-12-13):** fija Minecraft Java/Paper 26.1.2 como objetivo documental para usar versiones estables declaradas de EssentialsX 2.22.0 y BetonQuest 3.2.0. El crossplay Bedrock queda sujeto a Geyser más ViaVersion en Paper, sin combinación integrada validada. Conserva las decisiones previas de RPGCore como capa de orquestación y de priorizar alternativas gratuitas a Scaffolding/Extension, con desarrollo propio como último recurso.
+**Revisión 0.5 (2026-12-14):** actualiza la línea base documental a Paper 26.3/Java 25 y reduce el stack inicial a las capacidades indispensables. RPGSkills queda como candidato preferido para validar como posible sustituto de AuraSkills + MythicMobs; se mantienen por separado NPC/misiones narrativas y protección de parcelas mientras su cobertura y compatibilidad no se demuestren. El detalle, solapamientos y riesgos están en el [stack esencial](architecture/ESSENTIAL_PLUGIN_STACK_2026-12-14.md). No se instalaron ni probaron plugins.
 
 ---
 
@@ -311,7 +311,7 @@ La monetización no debe interrumpir la experiencia inicial ni obligar a comprar
 
 ## 6.2. Progresión
 
-AuraSkills será el sistema principal de habilidades.
+RPGSkills es el candidato preferido para validar como sistema agrupado de habilidades, equipo y criaturas. Si no satisface el diseño o el recorrido crossplay, usar AuraSkills para progresión y MythicMobs para encuentros, sin sumar ambos diseños automáticamente.
 
 Categorías:
 
@@ -329,7 +329,7 @@ Las clases tradicionales todavía requieren diseño.
 
 ## 6.3. Objetos
 
-Nexo será el proveedor principal.
+Para el primer lanzamiento se priorizarán objetos vanilla y contenido que no dependa de un pipeline pagado. RPGSkills es candidato para aportar equipo del plugin si supera la validación de pack Java/Bedrock. Nexo queda fuera del stack esencial hasta que exista una necesidad aprobada que justifique su costo y conversión.
 
 - Armas.
 - Armaduras.
@@ -342,7 +342,7 @@ Nexo será el proveedor principal.
 
 ## 6.4. Enemigos y jefes
 
-MythicMobs gestionará:
+RPGSkills es el candidato preferido para validar criaturas y raids junto a la progresión. MythicMobs será alternativa si el candidato no permite producir los encuentros requeridos; no se sumarán por defecto.
 
 - Criaturas.
 - Habilidades.
@@ -353,9 +353,7 @@ MythicMobs gestionará:
 
 ## 6.5. Misiones
 
-BetonQuest gestionará misiones y narrativa.
-
-Citizens gestionará NPC.
+Se requiere un sistema existente que permita configurar misiones narrativas propias y NPC. RPGSkills incluye misiones ligadas a NPC tras encontrar botín de estructuras, pero no se ha confirmado que permita autorar la cadena narrativa de Goldcraft. Citizens + BetonQuest son la ruta candidata de respaldo; la compatibilidad de un build estable de BetonQuest con 26.3 requiere resolver antes de beta.
 
 Se incluirán misiones principales, secundarias, diarias, semanales y de exploración.
 
@@ -368,7 +366,7 @@ Se incluirán misiones principales, secundarias, diarias, semanales y de explora
 - Recompensas.
 - Mercado de objetos.
 
-EssentialsX y QuickShop-Hikari serán los componentes iniciales.
+EssentialsX Core será el proveedor candidato único del saldo y comandos comunes. Sus trade signs permiten comercio básico con existencias definidas. VaultUnlocked se añadirá solo si el plugin de misiones necesita la API Vault para recompensas. QuickShop-Hikari se difiere mientras el comercio básico cubra el recorrido inicial; una interfaz avanzada requerirá una necesidad concreta.
 
 ## 6.7. Social
 
@@ -435,22 +433,7 @@ Se admitirán clientes Java y Bedrock, incluyendo Windows, Android e iOS.
 
 ## Pipeline de recursos
 
-Nexo será el proveedor principal de objetos personalizados.
-
-Scaffolding y ScaffoldingExtension solo se considerarán si existe una opción sin costo. Se priorizarán alternativas gratuitas; el desarrollo propio será el último recurso y requerirá justificar que las alternativas no cubren el alcance.
-
-Geyser Rainbow formará parte del pipeline complementario de conversión.
-
-Flujo:
-
-1. Creación de recursos Java.
-2. Preparación de paquetes.
-3. Conversión.
-4. Generación de mappings.
-5. Validación.
-6. Distribución mediante Geyser.
-
-No se generarán mappings duplicados.
+Los recursos vanilla serán la base inicial. No se incorporarán Nexo, Scaffolding/ScaffoldingExtension ni un conversor como dependencias de lanzamiento. Si RPGSkills requiere su pack beta, se medirá su entrega y legibilidad en Java y Bedrock antes de decidir. Para futuras necesidades de recursos se priorizará una alternativa gratuita y desarrollo propio seguirá siendo el último recurso.
 
 ## Reglas de diseño
 
@@ -521,32 +504,24 @@ La economía y progresión entre modalidades se diseñarán cuidadosamente para 
 - Paper.
 - Geyser.
 - Floodgate.
-- PostgreSQL.
-- spark.
+- Persistencia proporcionada por los plugins seleccionados; no añadir PostgreSQL separado sin una necesidad técnica.
+- spark incluido con Paper.
 - Backups externos.
 
 ## Plugins principales
 
 | Componente | Responsabilidad |
 |---|---|
-| Paper | Motor |
-| Geyser | Crossplay |
-| Floodgate | Autenticación Bedrock |
-| LuckPerms | Permisos |
-| EssentialsX | Herramientas y economía |
-| VaultUnlocked | Integración |
-| GriefPrevention | Protección |
-| spark | Rendimiento |
-| AuraSkills | Habilidades |
-| MythicMobs | Enemigos y jefes |
-| Citizens | NPC |
-| BetonQuest | Misiones |
-| Nexo | Objetos |
-| Scaffolding | Integración Bedrock, solo si hay una alternativa sin costo |
-| QuickShop-Hikari | Tiendas |
-| RPGCore | Coordinación e integración entre plugins existentes, sin funciones de juego propias |
+| Paper 26.3 / Java 25 | Motor; build exacto a fijar en fase 4 |
+| Geyser + Floodgate | Crossplay Bedrock; sin ViaVersion con backend 26.3 |
+| LuckPerms | Permisos globales |
+| EssentialsX Core | Comandos, economía, signos de comercio básico y único proveedor candidato del saldo |
+| RPGSkills (candidato preferido) | Evaluar como sustituto de AuraSkills + MythicMobs; no duplicar capacidades |
+| Citizens + BetonQuest (condicionales) | NPC y misiones narrativas si RPGSkills no permite configurar las del MVP |
+| GriefPrevention3D (candidato condicionado) | Claims personales/administrativas; revisar fork, permisos y migración en 26.3 |
+| VaultUnlocked (condicional) | Puente API si el plugin de misiones necesita Vault para recompensas |
 
-Geyser Rainbow se utilizará en el proceso de conversión de recursos.
+El resto de herramientas del stack, reemplazos y puertas de validación están en el [stack esencial](architecture/ESSENTIAL_PLUGIN_STACK_2026-12-14.md). Paper ya incluye spark. No se desarrollará RPGCore hasta que una integración concreta lo necesite; en tal caso solo coordinará plugins existentes.
 
 ## RPGCore
 
@@ -778,45 +753,38 @@ Los cambios se probarán primero en staging.
 
 ## Fase 0 — Fundación
 
-- Oracle.
-- Paper.
-- Geyser.
-- Floodgate.
-- LuckPerms.
-- spark.
-- Backups.
-- Git.
+- Documentar línea base y stack esencial.
+- Mantener Git y preparar posteriormente backups restaurables.
+- No instalar ni desplegar hasta fase 4.
 
 ## Fase 1 — Crossplay
 
-- Nexo.
-- Scaffolding.
-- Rainbow.
-- Objetos personalizados.
+- Geyser + Floodgate en Paper 26.3.
+- Validar recorridos Java/Bedrock.
+- Usar contenido vanilla inicialmente; pack RPGSkills solo si se elige y se valida.
 - Pruebas Java/Bedrock.
 
 ## Fase 2 — Survival RPG
 
-- AuraSkills.
-- MythicMobs.
-- RPGCore.
+- Evaluar RPGSkills como opción agrupada para habilidades, equipo, criaturas y raids.
+- Alternativa: AuraSkills + MythicMobs, sin apilarlos automáticamente con RPGSkills.
 - Primera zona.
 - Equipamiento.
 - Progresión.
 
 ## Fase 3 — Narrativa y economía
 
-- Citizens.
-- BetonQuest.
-- EssentialsX.
-- QuickShop-Hikari.
-- Protección.
+- Citizens + BetonQuest solo si RPGSkills no cubre misiones configurables; resolver soporte de BetonQuest para 26.3.
+- EssentialsX Core como único proveedor candidato de economía.
+- VaultUnlocked solo si una integración requiere Vault.
+- Validar un solo sistema de claims/grupos para proteger parcelas.
 - Tutorial.
 
 ## Fase 4 — Mazmorras
 
 - Ruinas Antiguas.
-- Enemigos.
+- Validar raids/encuentros del candidato seleccionado.
+- Añadir MythicDungeons solo si se requieren instancias o party que el sistema elegido no cubra.
 - Jefe.
 - Recompensas.
 - Expediciones.

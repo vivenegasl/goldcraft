@@ -1,19 +1,18 @@
 # Revisión del inventario de plugins de referencia
 
-**Fecha:** 2026-12-14. **Fuente del inventario:** captura de una carpeta de plugins compartida por el propietario. **Alcance:** contraste con las páginas/versiones públicas de cada proyecto y con la línea base de Goldcraft (Paper 26.1.2, Java 25). No se recibió `latest.log`, comando `/version`, sistema operativo, configuración ni hashes de los JAR. Por eso esta es una revisión de compatibilidad declarada y diseño; no certifica que los archivos estén cargados, que arranquen juntos o que sean los binarios oficiales.
+**Fecha:** 2026-12-14. **Fuente del inventario:** captura de una carpeta de plugins compartida por el propietario. **Alcance:** contraste con páginas/versiones públicas. La columna Goldcraft 26.1.2 más abajo conserva el análisis histórico previo; ADR-004 cambió después el objetivo documental de Goldcraft a Paper 26.3/Java 25. La recomendación vigente está en el [stack esencial](ESSENTIAL_PLUGIN_STACK_2026-12-14.md). No se recibió `latest.log`, comando `/version`, sistema operativo, configuración ni hashes de los JAR. Esta es una revisión de compatibilidad declarada y diseño; no certifica que los archivos estén cargados, que arranquen juntos o que sean los binarios oficiales.
 
 ## Resumen ejecutivo
 
 - La captura contiene **30 archivos y 29 nombres lógicos**: aparecen dos JAR `EssentialsX-2.22.0` del mismo módulo. Dejar dos copias del plugin principal en `plugins/` es un error de despliegue; conservar una sola copia oficial y revisar el log de arranque.
 - Varios artefactos apuntan a **Paper 26.3 / Java 25** (`CombatLOG 2.1.0`, `WorldGuard 7.0.21` y `SimpleGroupsAndClaims 2.0`). Eso hace probable que el servidor del amigo use 26.3, pero la imagen no confirma versión, motor ni qué plugins están habilitados.
 - No conviene copiar el conjunto completo a Goldcraft. Hay plugins solo para 1.21.x, componentes declarados exclusivamente para 26.3, dos plugins de cofres-evento y funciones de minijuegos fuera del MVP.
-- Para Goldcraft 26.1.2, EssentialsX 2.22.0, LuckPerms, MythicMobs y la combinación versionada de Geyser/Floodgate más el traductor necesario sí son candidatos documentados. WorldGuard 7.0.21, `CombatLOG 2.1.0+mc26.3` y `SimpleGroupsAndClaims 2.0` no corresponden a la línea base 26.1.2. [EssentialsX](https://github.com/EssentialsX/Essentials/releases), [WorldGuard 7.0.21](https://dev.bukkit.org/projects/worldguard/files/9420358), [SimpleGroupsAndClaims 2.0](https://hangar.papermc.io/Simbiosis/SimpleGroupsAndClaims/versions/2.0/), [CombatLOG 2.1.0](https://modrinth.com/plugin/carrageis-combatlog/version/2.1.0%2Bmc26.3).
-- El stack no cubre por sí solo el dominio completo de Goldcraft: no se ve un sistema de NPC/misiones como BetonQuest, ni un sistema de habilidades/progresión RPG. MythicMobs aporta entidades/habilidades de mobs, no una solución completa de misiones y progreso de jugador.
+- La recomendación vigente de Goldcraft 26.3 evalúa RPGSkills como sustituto potencial de AuraSkills + MythicMobs y GriefPrevention3D para claims. SimpleGroupsAndClaims 2.0 ofrece más funciones agrupadas, pero queda fuera hasta aclarar su licencia; el inventario del amigo tampoco incluye un sistema confirmado para autorar cadenas narrativas Goldcraft.
 - La preferencia de acceso de Goldcraft queda aplicada así: entrar normalmente no debe requerir registro/contraseña extra. El enlace de cuentas Java/Bedrock sería optativo y usaría el flujo de Floodgate existente (`/linkaccount` y su código; `/unlinkaccount`), en vez de crear autenticación o criptografía propias. No hace falta vincularse para jugar. [Floodgate: vinculación](https://geysermc.org/wiki/floodgate/linking/).
 
 ## Comparación plugin por plugin
 
-“26.3” significa compatibilidad declarada para el probable servidor de referencia, suponiendo Paper 26.3. “Goldcraft” compara con Paper 26.1.2. “Declarada” no equivale a haber instalado y probado el artefacto.
+"26.3" significa compatibilidad declarada para el probable servidor de referencia, suponiendo Paper 26.3. La columna "Goldcraft 26.1.2" compara con la baseline que estaba vigente cuando se escribió la primera revisión; quedó obsoleta al aceptar ADR-004. “Declarada” no equivale a haber instalado y probado el artefacto.
 
 | Archivo de la captura | Función / cruces relevantes | Paper 26.3 | Goldcraft 26.1.2 | Evaluación y uso recomendado |
 |---|---|---|---|---|
@@ -75,16 +74,16 @@ Si se decide compartir progreso entre una cuenta Java y una Bedrock de la misma 
 
 ## Selección recomendada para Goldcraft
 
-**Candidatos base, no aprobación automática:** una copia de EssentialsX 2.22.0; EssentialsXChat solo si se usarán sus canales/formato; LuckPerms; Geyser + Floodgate con builds actuales; ViaVersion para la diferencia entre Geyser Java 26.3 y Paper 26.1.2; MythicMobs si se usa para jefes/encuentros; un único puente Vault-compatible si un plugin lo requiere; WorldEdit + WorldGuard de versiones que sí cubran Paper 26.1.2. Las versiones exactas, licencias, hashes y comportamiento se validan en staging de fase 4, no con esta captura.
+La selección vigente es la del [stack esencial 26.3](ESSENTIAL_PLUGIN_STACK_2026-12-14.md): una copia de EssentialsX Core, LuckPerms, Geyser + Floodgate, RPGSkills para evaluar primero y GriefPrevention3D para claims. RPGSkills se comparará con AuraSkills + MythicMobs como alternativa, no se añadirá sobre ellos por defecto. SimpleGroupsAndClaims 2.0 se mantiene fuera de la selección hasta aclarar licencia. Citizens + BetonQuest quedan como alternativa para misiones narrativas configurables, sujeta a resolver la versión BetonQuest para 26.3. ViaVersion no es necesario para Geyser cuando Paper también corre 26.3. No se aprobó instalar ningún plugin.
 
-**Aplazar o descartar por ahora:** duplicado de EssentialsX; AuthMe salvo que se apruebe autenticación Java offline; ClearLag sin identificar; RandomChestSpawner (solo declara 1.21.x); TreeChopper 1.4 (solo 1.21–1.21.10); `CombatLOG 2.1.0` y `SimpleGroupsAndClaims 2.0` (26.3+); WorldGuard 7.0.21/WorldEdit 7.4.6 (pareja 26.3); Backgalu hasta justificar mochilas y revisar compatibilidad Bedrock; solo uno entre plugins de cofres; Duels y SkyWars fuera del MVP. No cambiar la baseline de Goldcraft a 26.3 solo para reutilizar este inventario.
+**Aplazar o descartar por ahora:** duplicado de EssentialsX; AuthMe salvo que se apruebe autenticación Java offline; ClearLag sin identificar; RandomChestSpawner (solo declara 1.21.x); TreeChopper 1.4 (solo 1.21–1.21.10); QuickShop/Multiverse y módulos Via* sin requisito; Nexo/Scaffolding hasta que el contenido personalizado justifique el pipeline; Backgalu hasta justificar mochilas y validar recursos; escoger una sola solución para cofres; Duels y SkyWars fuera del MVP.
 
 ## Comprobaciones necesarias para un dictamen del servidor del amigo
 
 1. Pedir `/version`, `java -version`, salida de `/plugins` y el `latest.log` completo del último arranque. Confirmar qué JAR cargaron y cuáles quedaron deshabilitados.
-2. Ejecutar comandos de versión de Geyser, Floodgate, ViaVersion, Vault, Paper y MythicMobs; revisar advertencias de versiones y dependencias.
+2. Ejecutar comandos de versión de Geyser, Floodgate, permisos/economía, Paper y RPGSkills; revisar advertencias de versiones y dependencias. ViaVersion se comprueba solo si el servidor ofrece otras versiones Java.
 3. Calcular SHA-256 de los 30 JAR y comparar contra descargas del autor. Para `ClearLag.jar`, `Vault.jar`, Geyser y Floodgate el nombre no permite fijar el build.
 4. Inspeccionar `plugin.yml`/`paper-plugin.yml` (nombre, `api-version`, dependencias), sin publicar la clave Floodgate, configuraciones con secretos, IP pública o datos de usuarios.
-5. Probar en copia aislada: cuentas Java/Bedrock; muerte en combate con AxGraves; duelo con inventario y recompensa; claim/WorldGuard; cofre-evento y limpieza; pérdida de conexión durante transacción; inventario al cambiar de mundo.
+5. Probar en copia aislada: cuentas Java/Bedrock; claims/zonas seguras y combat-log de GroupsAndClaims; progresión, raids y pack de RPGSkills; misión y recompensa; economía/reconexión; evitar probar juntas funciones que dupliquen los sistemas elegidos.
 
 Hasta tener esas evidencias, llamar a los resultados “compatibilidad declarada/candidato”, no “funciona en producción”.

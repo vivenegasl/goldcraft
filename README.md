@@ -4,7 +4,7 @@ Fundación de ingeniería para una network comercial de Minecraft dirigida inici
 
 ## Estado
 
-Planificación documental. Fases 0–2 cerradas en su alcance aprobado; fase 3 completada en diseño documental, con decisiones propuestas aún pendientes. La línea base elegida es Minecraft Java/Paper 26.1.2 para priorizar versiones estables de EssentialsX y BetonQuest. No hay servidor, infraestructura, controles implantados ni compatibilidades integradas verificadas en este repositorio.
+Planificación documental. Fases 0–2 cerradas en su alcance aprobado; fase 3 completada en diseño documental, con decisiones propuestas aún pendientes. La línea base documental es Minecraft Java/Paper 26.3 y Java 25; el stack mínimo y sus riesgos están en [stack esencial](docs/architecture/ESSENTIAL_PLUGIN_STACK_2026-12-14.md). No hay servidor, infraestructura, controles implantados ni compatibilidades integradas verificadas en este repositorio.
 
 ## Estado de fase
 
