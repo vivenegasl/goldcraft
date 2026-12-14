@@ -16,7 +16,7 @@ Este modelo sirve para priorizar controles antes de staging. No es auditoría ni
 
 | Escenario | Activo / efecto | Prioridad inicial | Control propuesto para diseñar o verificar | Estado |
 |---|---|---:|---|---|
-| Un atacante vincula una cuenta que no controla, repite un código o suplanta una identidad Bedrock | UUID/XUID, progreso, objetos y compras quedan asociados a la persona incorrecta | Alta | Vínculo optativo con prueba de control de ambas cuentas, código de un solo uso con caducidad, revocación y auditoría; sin asociación por nombre visible | Pendiente de mecanismo y aprobación |
+| Un atacante vincula una cuenta que no controla, repite un código o suplanta una identidad Bedrock | UUID/XUID, progreso, objetos y compras quedan asociados a la persona incorrecta | Alta | Mantener el ingreso normal simple. No exigir `/register` ni una contraseña adicional cuando la autenticación Java oficial y Floodgate sean suficientes. Si compartir progreso se aprueba, preferir el vínculo optativo de Floodgate (`/linkaccount` + código; `/unlinkaccount`), explicado antes de confirmar; nunca asociar por nombre visible ni construir un flujo propio sin necesidad demostrada | Preferencia de UX aceptada; vínculo y protocolo aún pendientes de decisión y prueba |
 | Una configuración confía identidad/proxy/encabezados fuera de la frontera esperada | Suplantación, evasión de autenticación o privilegios | Alta | Verificar modo de autenticación, Floodgate y configuración de forwarding desde documentación de cada versión; rechazar conexión directa no autorizada | Pendiente de staging |
 | Permisos amplios o cuenta staff comprometida | Comandos destructivos, robo de datos, cambios de mundo/economía | Alta | Separar operador, administrador, moderador y soporte; mínimo privilegio, cuentas individuales y revisión de permisos | Pendiente de configuración |
 | Misión, tienda o desconexión se explota para repetir una recompensa o pago | Duplicación, inflación o pérdida de saldo/objeto | Alta | Una sola fuente de balance candidata; operación idempotente, comprobación de estado y trazabilidad; probar concurrencia, errores y reintentos | Diseño pendiente; no hay ledger propio |
@@ -30,7 +30,7 @@ Las prioridades son juicio inicial, no puntuaciones de riesgo. Deben revisarse a
 
 ## Verificaciones de seguridad para fase 4
 
-1. Intentar vínculo válido, código vencido, repetición, cuenta no controlada, revocación y uso simultáneo; comprobar que no se vincula por nombre.
+1. Comprobar que Java autenticado y Bedrock mediante Floodgate pueden entrar sin un paso de registro/contraseña de Goldcraft. Si se habilita el vínculo nativo, probar cuenta controlada, código inválido/repetido, revocación, uso simultáneo y recuperación del progreso esperado.
 2. Probar cuentas Java/Bedrock en el recorrido Geyser/Floodgate/ViaVersion/Paper, incluyendo conexión directa donde deba rechazarse.
 3. Revisar que moderador y soporte no puedan ejecutar operaciones administrativas fuera de su rol; registrar concesión y revocación.
 4. Forzar reintento/desconexión y compras/recompensas concurrentes; verificar que cada entrega se aplica una vez y que saldo/objeto se reconcilian.
@@ -41,3 +41,5 @@ Las prioridades son juicio inicial, no puntuaciones de riesgo. Deben revisarse a
 ## Referencias
 
 - [SAD](../architecture/SAD.md), [riesgos y supuestos](RISKS_AND_ASSUMPTIONS.md), [preparación operativa](../ops/OPERATIONS_READINESS.md) y [plan de staging OCI](../ops/OCI_STAGING_PLAN.md).
+- [Revisión del inventario de plugins de referencia](../architecture/FRIEND_SERVER_PLUGIN_REVIEW_2026-12-14.md).
+- [Floodgate: comandos y enlace de cuentas](https://geysermc.org/wiki/floodgate/linking/).

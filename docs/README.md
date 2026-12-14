@@ -15,6 +15,7 @@
 ## Arquitectura
 - [SAD inicial](architecture/SAD.md): límites y C4 propuestos, todavía sin contratos técnicos validados.
 - [Matriz documental de compatibilidad](architecture/PLUGIN_COMPATIBILITY_2026-12-13.md): versiones, soporte declarado, licencias, costos y límites consultados; ninguna combinación instalada ni probada.
+- [Revisión de plugins del servidor de referencia](architecture/FRIEND_SERVER_PLUGIN_REVIEW_2026-12-14.md): comparación del inventario de la captura, cruces funcionales, compatibilidad declarada y recomendaciones; sin inspección de binarios/log real.
 
 ## Seguridad y privacidad
 - [Modelo de amenazas](security/THREAT_MODEL.md): riesgos cualitativos y controles propuestos, no implantados.

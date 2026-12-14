@@ -53,6 +53,7 @@
 
 ## Próximas acciones
 
+- La [revisión del servidor de referencia](FRIEND_SERVER_PLUGIN_REVIEW_2026-12-14.md) identifica duplicados y candidatos, pero no modifica las decisiones de versión de Goldcraft ni demuestra compatibilidad integrada.
 - Fase 3 dejó diseños documentales de amenazas, privacidad, operación y staging. Antes de fase 4 siguen pendientes dueño de datos/economía, identidad, política de menores, licencias, tope de gasto, cuotas/recursos de la tenancy y aprobación/validación de recuperación. Consultar [roadmap](../backlog/ROADMAP.md) y [registro de decisiones](../adr/DECISIONS.md).
 - Antes de fase 4, volver a consultar proveedores y fijar binarios/hashes exactos de Paper 26.1.2, Java, ViaVersion y los plugins aprobados.
 - Fase 4 en staging OCI: probar acceso Java/Bedrock, Geyser/Floodgate/ViaVersion, recursos, misiones, transacciones, mazmorra, rendimiento y recuperación; registrar los resultados con entorno y evidencia.

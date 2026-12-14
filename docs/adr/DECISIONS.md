@@ -17,6 +17,7 @@ El brief v0.4 mantiene la visión de producto. Las decisiones de planificación 
 | Versión de juego | Objetivo Minecraft Java/Paper 26.1.2; Paper API Build 74 estable consultada el 2026-12-13. Se priorizan EssentialsX y BetonQuest estables para este objetivo | [ADR-002](ADR-002-minecraft-26-1-2.md); artefacto de servidor y combinación sin probar |
 | Scaffolding | Usarlo solo si hay alternativa sin costo; priorizar opciones gratuitas y reservar desarrollo propio como último recurso | [ADR-003](ADR-003-pipeline-recursos-sin-costo.md) |
 | Fase 2 | Investigación documental únicamente; instalar plugins y probar clientes en fase 4, en staging OCI | Aprobado por el propietario; documentación cerrada |
+| Flujo de acceso | Mantener el ingreso normal fluido, sin registro/contraseña propia si no existe una necesidad aprobada; el enlace Java/Bedrock sería optativo y simple, mediante comandos conocidos | Preferencia del propietario; 2026-12-14. La elección de autenticación y vínculo sigue pendiente |
 
 ## Completadas
 
@@ -43,7 +44,7 @@ El brief v0.4 mantiene la visión de producto. Las decisiones de planificación 
 
 | Tema | Propuesta para revisión | Estado / referencia |
 |---|---|---|
-| Vínculo Java/Bedrock | Optativo; probar control de ambas cuentas con código temporal de un uso, revocable y auditable. Cuentas sin vínculo mantienen identidades/progreso separados; no asociar por nombre visible | Pendiente de mecanismo, decisión de producto y validación en fase 4; [modelo de amenazas](../security/THREAT_MODEL.md) |
+| Vínculo Java/Bedrock | Preferir el vínculo opcional de Floodgate (`/linkaccount` y código; `/unlinkaccount`) si compartir progreso se aprueba; el acceso normal no depende del vínculo y no se exige una contraseña propia | Pendiente de consentimiento, efecto sobre datos de jugador y validación en fase 4; [modelo de amenazas](../security/THREAT_MODEL.md), [revisión de plugins](../architecture/FRIEND_SERVER_PLUGIN_REVIEW_2026-12-14.md) |
 | Balance y recompensas | EssentialsX como único dueño candidato del balance; VaultUnlocked como puente API; BetonQuest emite recompensas usando la misma economía; RPGCore no crea economía ni ledger paralelo | Pendiente de aprobación y pruebas de atomicidad/idempotencia; no es ADR aceptado |
 | Privacidad y menores | Minimizar datos, no pedir fecha de nacimiento por defecto, usar datos sintéticos en staging y revisar legalmente antes de beta pública; asumir que podrían participar menores hasta aprobar política | Pendiente de política, inventario real y revisión legal; [datos y privacidad](../security/DATA_AND_PRIVACY.md) |
 | Presupuesto OCI | Preferir Always Free si la cuenta califica/capacidad existe; USD 40/mes como tope provisional propuesto para staging incluyendo servicios adicionales | No aprobado; no crear recursos pagados antes de aprobación; [plan de staging](../ops/OCI_STAGING_PLAN.md) |
