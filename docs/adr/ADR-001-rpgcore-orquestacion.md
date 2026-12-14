@@ -8,7 +8,7 @@ El brief original asignaba a RPGCore módulos de personaje, progresión, grupos,
 
 ## Decisión
 
-RPGCore será una capa delgada de adaptadores e integración que orquesta flujos ya ofrecidos por plugins seleccionados. No poseerá estado de juego ni implementará habilidades, economía, misiones, personajes, grupos, mazmorras, eventos, interfaz Bedrock o analítica. Una capacidad que falte se cubrirá primero con un plugin existente; el desarrollo propio requerirá una decisión de producto y arquitectura separada, con alternativas documentadas.
+RPGCore será una capa delgada de adaptadores e integración que orquesta flujos ya ofrecidos por plugins seleccionados. No poseerá estado de juego ni implementará habilidades, economía, misiones, personajes, grupos, mazmorras, eventos, interfaz Bedrock o analítica. Si una capacidad necesaria no está cubierta, se pausa la implementación para evaluar un plugin existente o ajustar el alcance. Cualquier desarrollo propio fuera de RPGCore requeriría aprobación separada y evidencia de que las alternativas existentes no cubren la necesidad.
 
 ## Consecuencias
 

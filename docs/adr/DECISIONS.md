@@ -15,8 +15,8 @@ El brief v0.3 mantiene la visión de producto. Las decisiones de planificación 
 | Métricas MVP | Aprobar los umbrales propuestos como baseline de evaluación beta, sin tratarlos como benchmarks ni capacidad prometida | [Métricas](../product/MVP_SUCCESS_METRICS.md); aprobado el 2026-12-13 |
 | RPGCore | Capa de orquestación e integración entre plugins; no añade funciones de juego ni duplica capacidades | [ADR-001](ADR-001-rpgcore-orquestacion.md) |
 | Versión de juego | Objetivo Minecraft Java/Paper 26.3; candidato de servidor Paper 26.3 Build #277 consultado el 2026-12-13 | [ADR-002](ADR-002-minecraft-26-3.md); combinación sin probar |
-| Scaffolding | Usarlo solo si hay alternativa sin costo; priorizar opciones gratuitas y reservar desarrollo propio como último recurso | Decisión de producto; el análisis técnico se documenta en fase 2 |
-| Fase 2 | Investigación documental únicamente; instalar plugins y probar clientes en fase 4, en staging OCI | Roadmap; aprobado por el propietario |
+| Scaffolding | Usarlo solo si hay alternativa sin costo; priorizar opciones gratuitas y reservar desarrollo propio como último recurso | [ADR-003](ADR-003-pipeline-recursos-sin-costo.md) |
+| Fase 2 | Investigación documental únicamente; instalar plugins y probar clientes en fase 4, en staging OCI | Aprobado por el propietario; documentación cerrada |
 
 ## Completadas
 
@@ -33,7 +33,7 @@ El brief v0.3 mantiene la visión de producto. Las decisiones de planificación 
 
 ## Pendiente de resolución técnica
 
-- Artefactos estables para misiones y economía que declaren soporte para 26.3; fase 2 registrará candidatos y vacíos.
+- Artefactos estables para misiones y economía que declaren soporte para 26.3; candidatos y vacíos en [matriz documental](../architecture/PLUGIN_COMPATIBILITY_2026-12-13.md).
 - Compatibilidad integrada Paper/plugins/Geyser, licencia y costo finales, dependencias y política de actualizaciones.
 - Alternativa gratuita de conversión Bedrock; contrato y límite de datos/API para integraciones de RPGCore.
 - Costos, cuotas y capacidad de OCI; recuperación, monitoreo y pruebas de restauración.
@@ -43,3 +43,4 @@ El brief v0.3 mantiene la visión de producto. Las decisiones de planificación 
 
 - [ADR-001 — RPGCore como orquestador](ADR-001-rpgcore-orquestacion.md)
 - [ADR-002 — Minecraft Java/Paper 26.3](ADR-002-minecraft-26-3.md)
+- [ADR-003 — Pipeline Bedrock sin costo para Scaffolding/Extension](ADR-003-pipeline-recursos-sin-costo.md)

@@ -4,11 +4,11 @@ Fundación de ingeniería para una network comercial de Minecraft dirigida inici
 
 ## Estado
 
-Planificación documental. Fases 0 y 1 completadas; fase 2 se limita a investigación documental. No hay servidor, infraestructura ni compatibilidades integradas verificadas en este repositorio. El brief describe objetivos y decisiones; la evidencia técnica se etiqueta por separado.
+Planificación documental. Fases 0 y 1 completadas; fase 2 cerrada en alcance documental. No hay servidor, infraestructura ni compatibilidades integradas verificadas en este repositorio. El brief describe objetivos y decisiones; la evidencia técnica se etiqueta por separado.
 
 ## Estado de fase
 
-Fase 0 (fundación documental) y fase 1 (dominio y alcance MVP) están completadas. El backlog MoSCoW y los umbrales iniciales de beta fueron aprobados para planificación. Ver [dominio y alcance](docs/product/DOMAIN_AND_MVP.md), [backlog](docs/backlog/MVP.md) y [métricas](docs/product/MVP_SUCCESS_METRICS.md).
+Fases 0 y 1 están completadas; fase 2 cerró la investigación documental. El backlog MoSCoW y los umbrales iniciales de beta fueron aprobados para planificación. Ver [dominio y alcance](docs/product/DOMAIN_AND_MVP.md), [backlog](docs/backlog/MVP.md), [métricas](docs/product/MVP_SUCCESS_METRICS.md) y [matriz de compatibilidad documental](docs/architecture/PLUGIN_COMPATIBILITY_2026-12-13.md). La fase 3 prepara seguridad y operación; las pruebas de instalación y clientes pasan a fase 4 en staging OCI.
 
 ## Empezar por aquí
 

@@ -63,7 +63,7 @@ Estos límites son hipótesis para descubrimiento; no equivalen a módulos de so
 5. Participa en una actividad social y puede organizar una expedición a Ruinas Antiguas.
 6. Conserva el progreso al salir y volver; las recompensas y transacciones no se duplican.
 
-## Alcance propuesto
+## Alcance aprobado
 
 **En alcance del primer lanzamiento:** lobby/entrada, Survival RPG persistente, primera zona, habilidades, economía, NPC y misiones, primera mazmorra Ruinas Antiguas, actividad social básica, soporte Java/Bedrock y recuperación probada antes de beta/producción. Historias y prioridades están en [backlog MVP](../backlog/MVP.md).
 
@@ -77,4 +77,4 @@ Estos límites son hipótesis para descubrimiento; no equivalen a módulos de so
 - **Aceptado por el propietario:** Scaffolding/Extension solo se considerarán sin costo; alternativas gratuitas primero y desarrollo propio como último recurso.
 - **Aceptado por el propietario:** objetivo Minecraft Java/Paper 26.3, pendiente de verificar cada artefacto y la combinación integrada.
 - **Pendiente de definición:** identidad canónica y vinculación Java/Bedrock; qué progreso es compartido a nivel de cuenta/personaje; propiedad de moneda y recompensas; método de party; reglas de muerte/reintento/abandono de mazmorra; reglas de protección y permisos; alcance exacto de la actividad social.
-- **Pendiente técnico:** versión exacta de cada plugin, licencias, compatibilidad integrada, capacidad y pipeline de recursos; se documentan en fase 2. No se han instalado ni probado plugins.
+- **Pendiente técnico:** versión exacta de cada plugin, licencias, compatibilidad integrada, capacidad y pipeline de recursos; los hallazgos documentales están en la [matriz](../architecture/PLUGIN_COMPATIBILITY_2026-12-13.md). No se han instalado ni probado plugins.

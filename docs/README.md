@@ -2,18 +2,19 @@
 
 ## Estado de la fundación
 - [Auditoría de cierre de fase 0](FOUNDATION_AUDIT.md): inventario, Git, vacíos y riesgos iniciales.
-- Fases 0 y 1 están completadas. El backlog MoSCoW y el baseline de métricas para beta fueron aprobados el 2026-12-13. La fase 2 se limita a investigación documental; no hay pruebas de instalación ni compatibilidad integrada.
+- Fases 0 y 1 están completadas y fase 2 cerró la investigación documental. El backlog MoSCoW y el baseline de métricas para beta fueron aprobados el 2026-12-13. No hay pruebas de instalación ni compatibilidad integrada; la siguiente es fase 3.
 
 ## Fuentes
 - [Brief maestro](PRODUCT_BRIEF.md): visión y requisitos de producto. Planificación estratégica, versión 0.3.
 - Metamarco normativo: `../../docs/METAMARCO_TRABAJO_PROJECT_LEADER.md`, fuera del repositorio y de solo lectura.
 
 ## Producto y descubrimiento
-- [Dominio y alcance del MVP](product/DOMAIN_AND_MVP.md): actores, glosario, contextos y límites propuestos.
+- [Dominio y alcance del MVP](product/DOMAIN_AND_MVP.md): actores, glosario, alcance aprobado y contextos candidatos.
 - [Métricas de éxito](product/MVP_SUCCESS_METRICS.md): definiciones y umbrales aprobados para evaluación beta; no son benchmarks ni garantías de capacidad.
 
 ## Arquitectura
 - [SAD inicial](architecture/SAD.md): límites y C4 propuestos, todavía sin contratos técnicos validados.
+- [Matriz documental de compatibilidad](architecture/PLUGIN_COMPATIBILITY_2026-12-13.md): versiones, soporte declarado, licencias, costos y límites consultados; ninguna combinación instalada ni probada.
 
 ## Gobernanza y backlog
 - [Registro de decisiones y pendientes](adr/DECISIONS.md).

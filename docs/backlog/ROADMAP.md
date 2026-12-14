@@ -1,6 +1,6 @@
 # Roadmap de ingeniería
 
-**Estado:** fases 0 y 1 completadas; fase 2 planificada como investigación documental. Sin fechas ni despliegues autorizados en esta etapa. La revisión de compatibilidad de ejecución, instalación de plugins y pruebas de clientes queda para fase 4 en staging OCI.
+**Estado:** fases 0 y 1 completadas; fase 2 cerrada en su alcance documental. La siguiente es fase 3, seguridad y preparación operativa. Sin despliegues en esta etapa; instalación de plugins y pruebas de clientes quedan para fase 4 en staging OCI.
 
 ## Fase 0 — Fundación documental (completada)
 
@@ -14,16 +14,16 @@ Fuentes canónicas, límites del repositorio, SAD inicial, registro de decisione
 - DoR/DoD y asuntos de dominio pendientes registrados. No se afirma compatibilidad técnica.
 - Decisiones de fase 1: [ADR-001](../adr/ADR-001-rpgcore-orquestacion.md) y [ADR-002](../adr/ADR-002-minecraft-26-3.md).
 
-## Fase 2 — Investigación tecnológica y arquitectura documental (planificada)
+## Fase 2 — Investigación tecnológica y arquitectura documental (completada en alcance documental)
 
 **Restricción aprobada:** esta fase consulta documentación y registra decisiones. No instala plugins, ejecuta Paper, prueba clientes ni despliega OCI. Instalación y pruebas Java/Bedrock se trasladan a fase 4 en un staging OCI.
 
-- Consultar documentación oficial de Paper, Java, Geyser/Floodgate, RPG y economía, NPC/misiones, protección, mazmorras y pipeline de recursos.
-- Registrar en una matriz de compatibilidad las versiones candidatas, versión Minecraft declarada, licencias/precio, dependencias, límites y vacíos; distinguir soporte declarado de pruebas propias.
-- Investigar alternativas gratuitas de Scaffolding/Extension. No desarrollar código propio hasta documentar por qué las alternativas gratuitas no cubren el flujo.
-- Aclarar límites de RPGCore y contratos tentativos; actualizar SAD, ADRs y riesgos sin diseñar funciones propias.
-- Identificar brechas sin candidato estable para 26.3, especialmente economía y misiones, y conservarlas como decisiones pendientes.
-- **Salida documental:** fuentes primarias enlazadas, decisiones y riesgos actualizados, sin afirmar compatibilidad integrada. La aceptación técnica final requiere fase 4.
+- Se consultaron fuentes de Paper/Java, Geyser/Floodgate, permisos, progresión, NPC/misiones, protección, mazmorras, economía y recursos.
+- Se registraron candidatos, soporte declarado, licencias/precio, dependencias, límites y huecos en la [matriz documental](../architecture/PLUGIN_COMPATIBILITY_2026-12-13.md).
+- Se identificaron alternativas gratuitas de Scaffolding/Extension y se aceptó no desarrollar un conversor propio antes de evaluar cobertura en staging.
+- Se actualizaron SAD, ADRs y riesgos; RPGCore queda restringido a adaptadores/orquestación.
+- Se identificaron huecos de versión estable declarada para misiones y proveedor de economía; siguen pendientes.
+- **Salida documental completada:** fuentes primarias y decisiones enlazadas, sin afirmar compatibilidad integrada. Esta fase no hace instalación, pruebas Paper, pruebas de clientes ni despliegue.
 
 ## Fase 3 — Seguridad y preparación operativa (siguiente)
 
