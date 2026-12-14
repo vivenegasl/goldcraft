@@ -26,6 +26,6 @@ RPGCore será una capa delgada de adaptadores e integración que orquesta flujos
 
 ## Referencias
 
-- [Brief maestro](../PRODUCT_BRIEF.md), actualizado a v0.3.
+- [Brief maestro](../PRODUCT_BRIEF.md), actualizado a v0.4.
 - [Dominio y alcance](../product/DOMAIN_AND_MVP.md).
 - Decisión del propietario, recibida el 2026-12-13.

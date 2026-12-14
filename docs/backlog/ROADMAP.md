@@ -12,7 +12,7 @@ Fuentes canónicas, límites del repositorio, SAD inicial, registro de decisione
 - Alcance completo del brief convertido en 12 historias; cada una incluye actor, resultado, aceptación, dependencias, riesgos y dos escenarios Gherkin (camino feliz y excepción/borde) en [backlog MVP](MVP.md).
 - Clasificación MoSCoW y umbrales de activación, retención D1/D7/D30, actividad, concurrencia, rendimiento, disponibilidad, crossplay e integridad aprobados como baseline de evaluación beta en [métricas](../product/MVP_SUCCESS_METRICS.md).
 - DoR/DoD y asuntos de dominio pendientes registrados. No se afirma compatibilidad técnica.
-- Decisiones de fase 1: [ADR-001](../adr/ADR-001-rpgcore-orquestacion.md) y [ADR-002](../adr/ADR-002-minecraft-26-3.md).
+- Decisiones de fase 1: [ADR-001](../adr/ADR-001-rpgcore-orquestacion.md) y [ADR-002](../adr/ADR-002-minecraft-26-1-2.md), actualizado con la línea base 26.1.2.
 
 ## Fase 2 — Investigación tecnológica y arquitectura documental (completada en alcance documental)
 
@@ -22,7 +22,8 @@ Fuentes canónicas, límites del repositorio, SAD inicial, registro de decisione
 - Se registraron candidatos, soporte declarado, licencias/precio, dependencias, límites y huecos en la [matriz documental](../architecture/PLUGIN_COMPATIBILITY_2026-12-13.md).
 - Se identificaron alternativas gratuitas de Scaffolding/Extension y se aceptó no desarrollar un conversor propio antes de evaluar cobertura en staging.
 - Se actualizaron SAD, ADRs y riesgos; RPGCore queda restringido a adaptadores/orquestación.
-- Se identificaron huecos de versión estable declarada para misiones y proveedor de economía; siguen pendientes.
+- Se cambió la línea base a 26.1.2 para usar EssentialsX 2.22.0 y BetonQuest 3.2.0 estables; su integración y la propiedad del balance aún requieren decisión y pruebas.
+- Para mantener Bedrock en este backend, Geyser requiere ViaVersion porque emula Java 26.3; la ruta Geyser/Floodgate/ViaVersion/Paper queda pendiente de staging.
 - **Salida documental completada:** fuentes primarias y decisiones enlazadas, sin afirmar compatibilidad integrada. Esta fase no hace instalación, pruebas Paper, pruebas de clientes ni despliegue.
 
 ## Fase 3 — Seguridad y preparación operativa (siguiente)
@@ -36,8 +37,8 @@ Fuentes canónicas, límites del repositorio, SAD inicial, registro de decisione
 
 ## Fase 4 — Prototipo y verificación en staging OCI
 
-- Instalar el conjunto mínimo de plugins aprobados en un entorno staging aislado sobre Paper 26.3.
-- Probar combinaciones exactas con clientes Java y Bedrock, incluidos los recorridos MVP y los dispositivos acordados; verificar pipeline y mappings de recursos.
+- Instalar el conjunto mínimo de plugins aprobados en un entorno staging aislado sobre Paper 26.1.2.
+- Probar combinaciones exactas con clientes Java 26.1.2 y Bedrock mediante Geyser/ViaVersion, incluidos los recorridos MVP y los dispositivos acordados; verificar pipeline y mappings de recursos.
 - Medir rendimiento, concurrencia, estabilidad, latencia y compatibilidad con condiciones registradas. Capturar versiones, configuraciones y logs de prueba.
 - Ensayar recuperación de copias en el entorno no productivo; integrar CI para código/configuración propia y análisis de dependencias/secretos si ya hay artefactos propios.
 - **Salida:** evidencias reproducibles que confirmen o cambien decisiones y criterios de aceptación. No habilita por sí sola lanzamiento público.
@@ -64,4 +65,4 @@ Criterios aceptados satisfechos; pruebas pertinentes ejecutadas y resultados reg
 
 ## Decisiones pendientes antes de fase 4
 
-Resolver identidad y vinculación Java/Bedrock; propietario de balance/recompensas; opción estable de misiones para 26.3; plugins y licencias aprobados; alternativa gratuita del pipeline; party, muerte/reintentos/abandono de mazmorra; alcance de eventos; presupuesto y cuotas OCI; dispositivos y muestra de pruebas. Mantenerlas en el [registro de decisiones](../adr/DECISIONS.md).
+Resolver identidad y vinculación Java/Bedrock; propietario de balance/recompensas; compatibilidad de la ruta Geyser/Floodgate/ViaVersion con Paper 26.1.2; plugins y licencias aprobados; alternativa gratuita del pipeline; party, muerte/reintentos/abandono de mazmorra; alcance de eventos; presupuesto y cuotas OCI; dispositivos y muestra de pruebas. Mantenerlas en el [registro de decisiones](../adr/DECISIONS.md).

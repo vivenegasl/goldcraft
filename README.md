@@ -4,7 +4,7 @@ Fundación de ingeniería para una network comercial de Minecraft dirigida inici
 
 ## Estado
 
-Planificación documental. Fases 0 y 1 completadas; fase 2 cerrada en alcance documental. No hay servidor, infraestructura ni compatibilidades integradas verificadas en este repositorio. El brief describe objetivos y decisiones; la evidencia técnica se etiqueta por separado.
+Planificación documental. Fases 0 y 1 completadas; fase 2 cerrada en alcance documental. La línea base elegida es Minecraft Java/Paper 26.1.2 para priorizar versiones estables de EssentialsX y BetonQuest. No hay servidor, infraestructura ni compatibilidades integradas verificadas en este repositorio.
 
 ## Estado de fase
 

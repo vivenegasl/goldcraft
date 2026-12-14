@@ -1,7 +1,7 @@
 # PROYECTO MINECRAFT NETWORK LATAM
 ## Brief maestro de producto y negocio
 
-**Versión:** 0.3
+**Versión:** 0.4
 **Estado:** Planificación estratégica  
 **Mercado inicial:** Chile  
 **Expansión:** México y posteriormente Latinoamérica  
@@ -11,7 +11,7 @@
 **Infraestructura inicial:** Oracle Cloud Infrastructure  
 **Modelo comercial:** Network de Minecraft con monetización cosmética y comunidad.
 
-**Revisión 0.3 (2026-12-13):** incorpora la decisión del propietario de limitar RPGCore a coordinación e integración entre plugins existentes, y la política de usar únicamente alternativas gratuitas para Scaffolding/ScaffoldingExtension, con desarrollo propio como último recurso. El objetivo Java/Paper es Minecraft 26.3, pendiente de validar la combinación completa.
+**Revisión 0.4 (2026-12-13):** fija Minecraft Java/Paper 26.1.2 como objetivo documental para usar versiones estables declaradas de EssentialsX 2.22.0 y BetonQuest 3.2.0. El crossplay Bedrock queda sujeto a Geyser más ViaVersion en Paper, sin combinación integrada validada. Conserva las decisiones previas de RPGCore como capa de orquestación y de priorizar alternativas gratuitas a Scaffolding/Extension, con desarrollo propio como último recurso.
 
 ---
 

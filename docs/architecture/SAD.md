@@ -1,10 +1,10 @@
 # SAD — arquitectura inicial
 
-**Estado:** borrador documental. Refleja el dominio aprobado y elecciones tecnológicas candidatas; no es diseño de implementación ni prueba de compatibilidad. **Base:** brief maestro v0.3 y [investigación documental](PLUGIN_COMPATIBILITY_2026-12-13.md). **Fecha:** 2026-12-13.
+**Estado:** borrador documental. Refleja el dominio aprobado y elecciones tecnológicas candidatas; no es diseño de implementación ni prueba de compatibilidad. **Base:** brief maestro v0.4 y [investigación documental](PLUGIN_COMPATIBILITY_2026-12-13.md). **Fecha:** 2026-12-13.
 
 ## Propósito y alcance
 
-Describir límites y dependencias candidatos para una experiencia Survival RPG compartida por Java y Bedrock. La línea base aprobada para investigar es Minecraft Java/Paper 26.3; el candidato publicado consultado era Paper Build #277, con Java 25. No se instaló servidor ni se probó ningún artefacto.
+Describir límites y dependencias candidatos para una experiencia Survival RPG compartida por Java y Bedrock. La línea base aprobada es Minecraft Java/Paper 26.1.2; la documentación oficial de Paper identifica API Build 74 estable y requiere Java 25. El artefacto no se fijó ni se instaló y ningún plugin se probó.
 
 ## Contexto de dominio
 
@@ -32,9 +32,11 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-  J[Cliente Java] --> P[Paper 26.3 candidato]
-  B[Cliente Bedrock] --> G[Geyser + Floodgate, por validar]
-  G --> P
+  J[Cliente Java 26.1.2] --> P[Paper 26.1.2 candidato]
+  Jnew[Cliente Java 26.3] --> V[ViaVersion candidato]
+  B[Cliente Bedrock] --> G[Geyser + Floodgate; emula Java 26.3]
+  G --> V
+  V --> P
   P --> X[Plugins existentes, candidatos]
   P --> R[RPGCore, adaptadores futuros]
   R -. APIs/eventos .-> X
@@ -44,14 +46,14 @@ flowchart LR
   Packs -. despliegue futuro .-> G
 ```
 
-Las flechas son relaciones candidatas, no contratos implementados. Rainbow es una herramienta de autoría cliente y el diagrama no implica instalarla ahora. Scaffolding de pago queda fuera del flujo conforme a [ADR-003](../adr/ADR-003-pipeline-recursos-sin-costo.md).
+Las flechas son relaciones candidatas, no contratos implementados. Geyser exige ViaVersion cuando el backend no es 26.3; esa ruta de protocolo no está probada. Rainbow es una herramienta de autoría cliente y el diagrama no implica instalarla ahora. Scaffolding de pago queda fuera del flujo conforme a [ADR-003](../adr/ADR-003-pipeline-recursos-sin-costo.md).
 
 ## Límites de responsabilidad
 
 | Elemento | Responsabilidad candidata | Límite actual |
 |---|---|---|
-| Paper | Mundo y API Bukkit/Paper | Build exacto sujeto a reconsulta y prueba en fase 4 |
-| Geyser/Floodgate | Traducción de protocolo y acceso Bedrock según configuración | Identidad, autenticación y conexión real no probadas |
+| Paper | Mundo y API Bukkit/Paper 26.1.2 | API Build 74 estable observada; artefacto, hash y configuración sujetos a fijación en fase 4 |
+| Geyser/Floodgate/ViaVersion | Traducción de protocolo para Bedrock y clientes Java más nuevos en el backend 26.1.2 | Geyser emula Java 26.3; versión exacta, identidad, autenticación y conexión real no probadas |
 | Plugins seleccionados | Funciones de permisos, habilidades, NPC, misiones, economía, protección y mazmorra | Matriz documental no valida combinaciones ni integridad de transacciones |
 | RPGCore | Adaptadores y coordinación de APIs/eventos ya existentes | Sin sistemas, estado de personaje, lógica de dominio o mecánicas propias |
 | Recursos Bedrock | Generar/ajustar packs y mappings para contenido aprobado | Rainbow es experimental; la equivalencia se debe comprobar en clientes reales |
@@ -68,11 +70,12 @@ Las flechas son relaciones candidatas, no contratos implementados. Rainbow es un
 
 ## Decisiones de partida y hallazgos
 
-- Java/Paper 26.3 y Java 25 son la línea base documental aprobada; no una combinación probada.
+- Java/Paper 26.1.2 y Java 25 son la línea base documental aprobada; no una combinación probada.
 - Paper incluye spark desde 1.21, así que el perfilador independiente no se añade al baseline salvo necesidad.
-- Se encontró candidato estable para AuraSkills, MythicMobs, MythicDungeons, VaultUnlocked y varios componentes más; BetonQuest y EssentialsX solo declaran 26.3 en build de desarrollo.
-- GriefPrevention upstream no declara 26.3; existe un fork con rango que lo incluye, pero añade riesgo de continuidad/migración.
-- El flujo de recursos sin costo tiene Rainbow y tareas manuales; no es cobertura equivalente comprobada para Scaffolding.
+- EssentialsX 2.22.0 y BetonQuest 3.2.0 declaran soporte estable para 26.1.2. MythicMobs 5.12.1 también declara el parche; otros candidatos solo declaran la familia 26.1 o rangos más amplios.
+- Geyser emula Java 26.3, por lo que la ruta a Paper 26.1.2 necesita ViaVersion. Esta capa añade una dependencia y riesgo que debe verificarse en fase 4.
+- GriefPrevention upstream no declara 26.1.2; existe un fork con rango que lo incluye, pero añade riesgo de continuidad/migración.
+- El flujo de recursos sin costo tiene Rainbow y tareas manuales; no es cobertura equivalente comprobada para Scaffolding y Rainbow no declara 26.1.2 explícitamente.
 - El resultado línea por línea está en la [matriz documental](PLUGIN_COMPATIBILITY_2026-12-13.md).
 
 ## Validación pendiente

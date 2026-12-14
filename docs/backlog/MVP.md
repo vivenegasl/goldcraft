@@ -132,7 +132,7 @@ Feature: Progresión de habilidades
 **Prioridad:** Must. **Actor:** jugador Survival.
 **Resultado:** recibir objetivos narrativos y recompensas entendibles.
 **Criterios:** el jugador puede aceptar, consultar y completar al menos una misión inicial; una misión completada no vuelve a pagar su recompensa si se repite la entrega.
-**Dependencias:** diseño de misión; Citizens y BetonQuest candidatos; reglas de recompensa compartidas con progresión/economía.
+**Dependencias:** diseño de misión; BetonQuest 3.2.0 candidato para misiones y Citizens 2.0.42 para NPC en la línea base 26.1.2; reglas de recompensa compartidas con progresión/economía.
 **Riesgos:** duplicación de recompensas y softlocks de estado.
 
 ```gherkin
@@ -154,7 +154,7 @@ Feature: Misiones iniciales
 **Prioridad:** Must. **Actor:** jugador que compra o vende.
 **Resultado:** intercambiar moneda y bienes con reglas visibles.
 **Criterios:** compra válida actualiza pago y bienes como una sola operación lógica; fondos insuficientes o conflicto no deja débito/recompensa parcial.
-**Dependencias:** definición de moneda, propiedad del balance, registro/auditoría; EssentialsX, VaultUnlocked y QuickShop-Hikari candidatos.
+**Dependencias:** definición de moneda, propiedad del balance, registro/auditoría; EssentialsX 2.22.0 candidato como proveedor de economía/utilidades, VaultUnlocked como API y QuickShop-Hikari como tienda.
 **Riesgos:** duplicación, carrera de stock, inflación y límites de consistencia de componentes externos.
 
 ```gherkin
