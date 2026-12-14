@@ -1,6 +1,6 @@
 # Roadmap de ingeniería
 
-**Estado:** fases 0 y 1 completadas; fase 2 cerrada en su alcance documental. La siguiente es fase 3, seguridad y preparación operativa. Sin despliegues en esta etapa; instalación de plugins y pruebas de clientes quedan para fase 4 en staging OCI.
+**Estado:** fases 0, 1 y 2 cerradas en su alcance aprobado; fase 3 completada en diseño documental. La siguiente es fase 4, verificación controlada en staging OCI, aún bloqueada por las decisiones y comprobaciones previas listadas abajo. No se ha desplegado infraestructura ni instalado plugins.
 
 ## Fase 0 — Fundación documental (completada)
 
@@ -26,18 +26,17 @@ Fuentes canónicas, límites del repositorio, SAD inicial, registro de decisione
 - Para mantener Bedrock en este backend, Geyser requiere ViaVersion porque emula Java 26.3; la ruta Geyser/Floodgate/ViaVersion/Paper queda pendiente de staging.
 - **Salida documental completada:** fuentes primarias y decisiones enlazadas, sin afirmar compatibilidad integrada. Esta fase no hace instalación, pruebas Paper, pruebas de clientes ni despliegue.
 
-## Fase 3 — Seguridad y preparación operativa (siguiente)
+## Fase 3 — Seguridad y preparación operativa (diseño documental completado)
 
-- Modelar amenazas: identidad Java/Bedrock, permisos, suplantación, abuso de NPC/comandos, duplicación, fraude económico, exposición de datos y denegación de servicio.
-- Definir dueño de identidad, recompensas y moneda; política de datos, auditoría, retención, roles administrativos y secretos.
-- Evaluar costos, cuotas y disponibilidad OCI en Chile Central; A1 2 OCPU/12 GB sigue como hipótesis, no como capacidad prometida.
-- Diseñar backups, alcance, retención, RPO/RTO, restauración no productiva, monitoreo, límites de confianza y rollback. No declarar restauración probada antes del ensayo.
-- Definir criterios de entrada y configuración del staging OCI para fase 4; no desplegar todavía.
-- **Salida:** riesgos tratados o aceptados, decisiones de datos y seguridad registradas, staging listo en diseño y plan de verificación aprobado.
+- Se publicó el [modelo de amenazas](../security/THREAT_MODEL.md) para identidad, permisos, suplantación, abuso, duplicación, exposición de datos, disponibilidad y recuperación. Es análisis cualitativo; controles aún no están implantados.
+- Se publicó el [inventario y análisis preliminar de datos/privacidad](../security/DATA_AND_PRIVACY.md). La evaluación legal final sigue pendiente. La Ley 21.719 se tratará como reforma futura con entrada en vigor el 2027-10-15, tras la modificación de la Ley 21.855.
+- Se documentaron roles, acceso, secretos, red, auditoría, monitoreo, backups, metas candidatas RPO/RTO e incidentes en [preparación operativa](../ops/OPERATIONS_READINESS.md).
+- Se compararon escenarios de costo y límites para staging en el [plan OCI](../ops/OCI_STAGING_PLAN.md). A1 2 OCPU/12 GB continúa siendo hipótesis; hay una discrepancia publicada entre documentación Always Free y lista de precios que debe verificarse en la tenancy.
+- **Salida documental:** diseños, riesgos y puertas de fase 4 están registrados. Vínculo de identidad, dueño del balance, política de datos/menores, retención, tope de gasto, RPO/RTO, cuotas y capacidad siguen pendientes de aprobación o validación. El diseño no significa que staging esté listo ni desplegado.
 
-## Fase 4 — Prototipo y verificación en staging OCI
+## Fase 4 — Prototipo y verificación en staging OCI (próxima; no iniciada)
 
-- Instalar el conjunto mínimo de plugins aprobados en un entorno staging aislado sobre Paper 26.1.2.
+- Tras superar las [puertas de entrada](../ops/OCI_STAGING_PLAN.md#entrada-a-fase-4), instalar el conjunto mínimo de plugins aprobados en un entorno staging aislado sobre Paper 26.1.2.
 - Probar combinaciones exactas con clientes Java 26.1.2 y Bedrock mediante Geyser/ViaVersion, incluidos los recorridos MVP y los dispositivos acordados; verificar pipeline y mappings de recursos.
 - Medir rendimiento, concurrencia, estabilidad, latencia y compatibilidad con condiciones registradas. Capturar versiones, configuraciones y logs de prueba.
 - Ensayar recuperación de copias en el entorno no productivo; integrar CI para código/configuración propia y análisis de dependencias/secretos si ya hay artefactos propios.
@@ -65,4 +64,4 @@ Criterios aceptados satisfechos; pruebas pertinentes ejecutadas y resultados reg
 
 ## Decisiones pendientes antes de fase 4
 
-Resolver identidad y vinculación Java/Bedrock; propietario de balance/recompensas; compatibilidad de la ruta Geyser/Floodgate/ViaVersion con Paper 26.1.2; plugins y licencias aprobados; alternativa gratuita del pipeline; party, muerte/reintentos/abandono de mazmorra; alcance de eventos; presupuesto y cuotas OCI; dispositivos y muestra de pruebas. Mantenerlas en el [registro de decisiones](../adr/DECISIONS.md).
+Resolver identidad/vínculo Java/Bedrock; dueño de balance/recompensas; inventario, bases y retención de datos; edad/menores y revisión legal; licencias/artefactos aprobados; compatibilidad de la ruta Geyser/Floodgate/ViaVersion con Paper 26.1.2; alternativa gratuita del pipeline; party, muerte/reintentos/abandono de mazmorra; alcance de eventos; aprobar tope de gasto y metas de backup/RPO/RTO; confirmar home region, cuotas y disponibilidad A1; acordar dispositivos y muestra de pruebas. Mantenerlas en el [registro de decisiones](../adr/DECISIONS.md). Ningún gasto ni despliegue está autorizado por este plan.

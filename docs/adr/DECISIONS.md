@@ -37,7 +37,19 @@ El brief v0.4 mantiene la visión de producto. Las decisiones de planificación 
 - Compatibilidad integrada Paper/plugins/Geyser/ViaVersion, licencia y costo finales, dependencias y política de actualizaciones.
 - Alternativa gratuita de conversión Bedrock; contrato y límite de datos/API para integraciones de RPGCore.
 - Costos, cuotas y capacidad de OCI; recuperación, monitoreo y pruebas de restauración.
-- Modelo de datos, amenazas, seguridad, privacidad, persistencia y contratos de plugin.
+- Modelo detallado de datos y contratos de plugin; el modelo de amenazas y el inventario de datos son documentales, sin validación externa o controles implantados.
+
+## Propuestas de fase 3 pendientes de aprobación
+
+| Tema | Propuesta para revisión | Estado / referencia |
+|---|---|---|
+| Vínculo Java/Bedrock | Optativo; probar control de ambas cuentas con código temporal de un uso, revocable y auditable. Cuentas sin vínculo mantienen identidades/progreso separados; no asociar por nombre visible | Pendiente de mecanismo, decisión de producto y validación en fase 4; [modelo de amenazas](../security/THREAT_MODEL.md) |
+| Balance y recompensas | EssentialsX como único dueño candidato del balance; VaultUnlocked como puente API; BetonQuest emite recompensas usando la misma economía; RPGCore no crea economía ni ledger paralelo | Pendiente de aprobación y pruebas de atomicidad/idempotencia; no es ADR aceptado |
+| Privacidad y menores | Minimizar datos, no pedir fecha de nacimiento por defecto, usar datos sintéticos en staging y revisar legalmente antes de beta pública; asumir que podrían participar menores hasta aprobar política | Pendiente de política, inventario real y revisión legal; [datos y privacidad](../security/DATA_AND_PRIVACY.md) |
+| Presupuesto OCI | Preferir Always Free si la cuenta califica/capacidad existe; USD 40/mes como tope provisional propuesto para staging incluyendo servicios adicionales | No aprobado; no crear recursos pagados antes de aprobación; [plan de staging](../ops/OCI_STAGING_PLAN.md) |
+| Continuidad | RPO ≤24 h y RTO ≤8 h como metas candidatas sujetas a costo y restauración medida | No aprobadas ni demostradas; [preparación operativa](../ops/OPERATIONS_READINESS.md) |
+
+Estas propuestas no sustituyen decisiones registradas como aceptadas. Las incertidumbres de tenancy, costos, privacidad, edad, backup y compatibilidad constituyen puertas de entrada de fase 4.
 
 ## ADRs individuales
 

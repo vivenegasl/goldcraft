@@ -53,7 +53,7 @@
 
 ## Próximas acciones
 
-- Fase 3: cerrar dueño de datos/economía, identidad, amenazas, privacidad, licencias, costos y plan de recuperación; preparar límites de versión para clientes Java/Bedrock.
+- Fase 3 dejó diseños documentales de amenazas, privacidad, operación y staging. Antes de fase 4 siguen pendientes dueño de datos/economía, identidad, política de menores, licencias, tope de gasto, cuotas/recursos de la tenancy y aprobación/validación de recuperación. Consultar [roadmap](../backlog/ROADMAP.md) y [registro de decisiones](../adr/DECISIONS.md).
 - Antes de fase 4, volver a consultar proveedores y fijar binarios/hashes exactos de Paper 26.1.2, Java, ViaVersion y los plugins aprobados.
 - Fase 4 en staging OCI: probar acceso Java/Bedrock, Geyser/Floodgate/ViaVersion, recursos, misiones, transacciones, mazmorra, rendimiento y recuperación; registrar los resultados con entorno y evidencia.
 

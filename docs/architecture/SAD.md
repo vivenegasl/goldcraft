@@ -46,7 +46,7 @@ flowchart LR
   Packs -. despliegue futuro .-> G
 ```
 
-Las flechas son relaciones candidatas, no contratos implementados. Geyser exige ViaVersion cuando el backend no es 26.3; esa ruta de protocolo no está probada. Rainbow es una herramienta de autoría cliente y el diagrama no implica instalarla ahora. Scaffolding de pago queda fuera del flujo conforme a [ADR-003](../adr/ADR-003-pipeline-recursos-sin-costo.md).
+Las flechas son relaciones candidatas, no contratos implementados. Geyser exige ViaVersion cuando el backend no es 26.3; esa ruta de protocolo no está probada. Rainbow es una herramienta de autoría cliente y el diagrama no implica instalarla ahora. Scaffolding de pago queda fuera del flujo conforme a [ADR-003](../adr/ADR-003-pipeline-recursos-sin-costo.md). Las fronteras de confianza y controles propuestos se desarrollan en el [modelo de amenazas](../security/THREAT_MODEL.md) y los [documentos de operación](../ops/OPERATIONS_READINESS.md).
 
 ## Límites de responsabilidad
 
@@ -80,8 +80,8 @@ Las flechas son relaciones candidatas, no contratos implementados. Geyser exige 
 
 ## Validación pendiente
 
-1. En fase 3: cerrar identidad, propiedad de datos, amenazas, privacidad, costos, recuperación y condiciones de staging.
-2. En fase 4, en staging OCI aislado: fijar hashes; instalar Paper y solo plugins aprobados; verificar compatibilidad mutua, APIs, clientes Java/Bedrock y recursos.
-3. Medir TPS/MSPT, estabilidad, concurrencia y latencia con la carga acordada; probar integridad de recompensas y restauración; registrar ambiente y resultados.
+1. Fase 3 dejó diseños documentales en el [modelo de amenazas](../security/THREAT_MODEL.md), [inventario de privacidad](../security/DATA_AND_PRIVACY.md), [preparación operativa](../ops/OPERATIONS_READINESS.md) y [plan OCI](../ops/OCI_STAGING_PLAN.md). Identidad, dueño de balance, privacidad/edad, costos, cuotas, retención y RPO/RTO aún requieren aprobación o validación.
+2. En fase 4, únicamente después de superar sus puertas: preparar staging OCI aislado, fijar hashes; instalar Paper y solo plugins aprobados; verificar compatibilidad mutua, APIs, clientes Java/Bedrock y recursos.
+3. Medir TPS/MSPT, estabilidad, concurrencia y latencia con la carga acordada; probar integridad de recompensas y restauración; registrar ambiente y resultados. No se han ejecutado estas pruebas.
 
 La estrategia de migración y límites de capacidad siguen sin validar. Esta propuesta no garantiza disponibilidad ni capacidad OCI.

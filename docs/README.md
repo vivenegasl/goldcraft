@@ -2,7 +2,7 @@
 
 ## Estado de la fundación
 - [Auditoría de cierre de fase 0](FOUNDATION_AUDIT.md): inventario, Git, vacíos y riesgos iniciales.
-- Fases 0 y 1 están completadas y fase 2 cerró la investigación documental. El backlog MoSCoW y el baseline de métricas para beta fueron aprobados el 2026-12-13. No hay pruebas de instalación ni compatibilidad integrada; la siguiente es fase 3.
+- Fases 0–2 están cerradas en alcance aprobado. El diseño documental de fase 3 quedó preparado el 2026-12-13; sus propuestas y puertas pendientes están en el [roadmap](backlog/ROADMAP.md). Fase 4 aún no inicia: no hay infraestructura, instalación, prueba Java/Bedrock ni restauración ensayada.
 
 ## Fuentes
 - [Brief maestro](PRODUCT_BRIEF.md): visión y requisitos de producto. Planificación estratégica, versión 0.4; línea base Java/Paper 26.1.2.
@@ -16,10 +16,19 @@
 - [SAD inicial](architecture/SAD.md): límites y C4 propuestos, todavía sin contratos técnicos validados.
 - [Matriz documental de compatibilidad](architecture/PLUGIN_COMPATIBILITY_2026-12-13.md): versiones, soporte declarado, licencias, costos y límites consultados; ninguna combinación instalada ni probada.
 
+## Seguridad y privacidad
+- [Modelo de amenazas](security/THREAT_MODEL.md): riesgos cualitativos y controles propuestos, no implantados.
+- [Datos y privacidad](security/DATA_AND_PRIVACY.md): inventario preliminar, retención pendiente y revisión de marco legal chileno.
+- [Riesgos y supuestos](security/RISKS_AND_ASSUMPTIONS.md): registro vivo de incertidumbres y tratamiento.
+
+## Operación
+- [Preparación operativa](ops/OPERATIONS_READINESS.md): roles, acceso, red, secretos, monitoreo, backups e incidentes propuestos.
+- [Plan de staging OCI](ops/OCI_STAGING_PLAN.md): escenarios de costos, límites y puertas de fase 4; no autoriza gasto ni despliegue.
+
 ## Gobernanza y backlog
 - [Registro de decisiones y pendientes](adr/DECISIONS.md).
 - [Backlog MVP](backlog/MVP.md): historias Gherkin y prioridades MoSCoW aprobadas para planificación.
 - [Roadmap de ingeniería](backlog/ROADMAP.md).
 - [Riesgos y supuestos](security/RISKS_AND_ASSUMPTIONS.md).
 
-Los directorios de operaciones, ADR individuales y especificaciones técnicas se crearán cuando haya decisiones sustentadas que documentar, sin carpetas vacías.
+Los ADR individuales registran decisiones sustentadas; las propuestas pendientes se mantienen identificadas como tales en el registro, sin convertirlas en decisiones aceptadas.

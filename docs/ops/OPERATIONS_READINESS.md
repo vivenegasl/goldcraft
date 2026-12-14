@@ -1,0 +1,56 @@
+# Preparación operativa y seguridad
+
+**Estado:** diseño para discusión y staging; no hay controles configurados ni despliegue. **Fecha:** 2026-12-13. Las propuestas requieren aprobación del propietario antes de usarse en fase 4.
+
+## Roles y acceso
+
+| Rol propuesto | Alcance | Límites |
+|---|---|---|
+| Propietario | Aprueba gasto, decisiones de producto, accesos y aceptación de riesgo | Cuenta individual protegida; no operar a diario con privilegios raíz |
+| Operador | Servicio, actualizaciones, copias, restauración y respuesta técnica | Acceso nominativo, temporal cuando sea posible, registrar cambios |
+| Moderador | Casos de convivencia y herramientas de juego expresamente delegadas | Sin SSH, OCI IAM, consola, economía administrativa ni acceso general a datos |
+| Soporte | Casos que requieren consulta limitada de datos de juego | Sin comandos destructivos ni acceso directo a credenciales |
+| Cuenta de servicio/plugin | Solo API, archivos o permisos que la función necesite | No reutilizar credenciales humanas; no conceder OP por conveniencia |
+
+OCI IAM (cuenta cloud), acceso de sistema operativo y permisos del juego (LuckPerms candidato) son capas separadas. Usar identidades individuales, mínimo privilegio, MFA en cuentas cloud y revisión/revocación al cambiar roles. Mantener RCON deshabilitado o privado y autenticado; nunca abrirlo a Internet. SSH mediante lista permitida, red privada o OCI Bastion si se valida la tenancy.
+
+## Red y secretos
+
+- Exponer únicamente los endpoints requeridos: Java **TCP 25565** y Bedrock **UDP 19132** son valores candidatos que se confirmarán con Geyser, configuración final y pruebas.
+- Mantener base de datos y APIs administrativas fuera de subred pública; limitar conexiones entre componentes y validar firewall de host/VCN.
+- No guardar claves, tokens, contraseñas o secretos en Git, imágenes, logs o canales de soporte. Rotación y respuesta ante exposición deben documentarse.
+- OCI Vault es una opción nativa para secretos/llaves si la tenancy, límites y costos lo permiten; Always Free publica hasta 150 secretos y llaves de software sin costo. Verificar cuota/eligibilidad en consola antes de decidir. No construir un gestor propio.
+- Preferir cifrado TLS en conexiones compatibles y cifrado de volúmenes/copias provisto por plataforma. Registrar cualquier salto que no soporte TLS y limitarlo a una red privada; no diseñar criptografía propia.
+
+## Auditoría y monitoreo mínimo
+
+Reutilizar logs nativos de Paper/plugins y auditoría OCI. Revisar eventos de acceso administrativo, cambios de permisos, balance/recompensas, errores de login, reinicios y restauración. No añadir una pila de observabilidad propia sin necesidad demostrada. Propuesta inicial: métricas de CPU, memoria, disco, TPS/MSPT, reinicios, errores, disponibilidad TCP/UDP, éxito de backup y anomalías de transacciones; usar OCI Monitoring y spark incluido en Paper si la versión candidata lo confirma.
+
+Las métricas deben minimizar datos personales y contar con retención, acceso y motivo definidos. La disponibilidad beta de 99% en las métricas aprobadas es un umbral de evaluación, no SLA, guardia 24/7 ni garantía operativa. Definir persona de contacto, severidades, contención, comunicación, rollback y revisión posterior antes de beta.
+
+## Copias, recuperación y actualización
+
+Alcance a confirmar: mundo, configuración, plugins y datos persistentes que se seleccionen; excluir artefactos regenerables cuando proceda. Favorecer copia coherente con el servidor detenido/guardado y base de datos con método nativo compatible. Cifrar copias y limitar quién puede borrarlas. No asumir que snapshot de volumen equivale a copia consistente de aplicación.
+
+Propuesta para discusión: copia diaria y antes de cambios, retener 7 diarias y 4 semanales **solo si** costo, tamaño y cuota real lo permiten. Always Free documenta 200 GB combinados de boot/block y cinco backups de volumen en la región de inicio; eso no basta por sí solo para la retención propuesta. Un destino de objetos u otra región puede tener costos y requisitos de privacidad adicionales.
+
+| Objetivo propuesto | Valor candidato | Condición |
+|---|---:|---|
+| RPO (pérdida máxima de datos) | ≤24 horas | Backup diario completo/consistente y comprobación de éxito |
+| RTO (tiempo de recuperación) | ≤8 horas | Restauración manual documentada, recursos disponibles y ensayo exitoso |
+
+Son metas candidatas para el MVP, no objetivos aprobados ni garantías. Medir primero el tamaño, costo y duración de backup/restauración. Más frecuencia requerirá más copias/costo y evaluación de complejidad. Probar restauración aislada en fase 4, registrar tiempo, integridad y brechas, y obtener aprobación antes de usar estos valores como compromiso.
+
+Las actualizaciones de Paper/plugins requieren versiones y hashes fijados, copia previa, ensayo en staging, ventana de cambio, procedimiento de reversión y responsable. No actualizar automáticamente plugins de producción.
+
+## Incidentes y continuidad
+
+Flujo propuesto: detectar y registrar → limitar impacto (bloquear acceso/credencial o detener plugin/servicio) → preservar evidencia mínima → recuperar desde copia verificada o rollback → informar a propietario y afectados según política aplicable → analizar causa y actualizar controles. Definir contactos, suplencia, canales y criterios de comunicación antes de beta. Santiago tiene un solo availability domain; para MVP se debe aceptar explícitamente esa falla común o no lanzar con ese nivel de dependencia. Copia cifrada fuera de región puede ayudar a recuperación, pero no crea alta disponibilidad y requiere decisión de costo/privacidad.
+
+## Puertas antes de lanzamiento
+
+- Propietario aprueba identidad, economía, política de datos/menores, retención, roles, tope de gasto y metas RPO/RTO.
+- Responsable y suplencia para operaciones, incidentes y solicitudes de titulares.
+- Revisión legal pertinente antes de beta pública; no equivale a dictamen legal este documento.
+- Staging aislado sin datos reales, red revisada, artefactos fijados y pruebas de acceso, crossplay, idempotencia y restauración completadas.
+- Evidencia de capacidad/costo y riesgos residuales aceptados, con procedimientos de reversión y recuperación.

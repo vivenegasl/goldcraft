@@ -4,11 +4,11 @@ Fundación de ingeniería para una network comercial de Minecraft dirigida inici
 
 ## Estado
 
-Planificación documental. Fases 0 y 1 completadas; fase 2 cerrada en alcance documental. La línea base elegida es Minecraft Java/Paper 26.1.2 para priorizar versiones estables de EssentialsX y BetonQuest. No hay servidor, infraestructura ni compatibilidades integradas verificadas en este repositorio.
+Planificación documental. Fases 0–2 cerradas en su alcance aprobado; fase 3 completada en diseño documental, con decisiones propuestas aún pendientes. La línea base elegida es Minecraft Java/Paper 26.1.2 para priorizar versiones estables de EssentialsX y BetonQuest. No hay servidor, infraestructura, controles implantados ni compatibilidades integradas verificadas en este repositorio.
 
 ## Estado de fase
 
-Fases 0 y 1 están completadas; fase 2 cerró la investigación documental. El backlog MoSCoW y los umbrales iniciales de beta fueron aprobados para planificación. Ver [dominio y alcance](docs/product/DOMAIN_AND_MVP.md), [backlog](docs/backlog/MVP.md), [métricas](docs/product/MVP_SUCCESS_METRICS.md) y [matriz de compatibilidad documental](docs/architecture/PLUGIN_COMPATIBILITY_2026-12-13.md). La fase 3 prepara seguridad y operación; las pruebas de instalación y clientes pasan a fase 4 en staging OCI.
+Fases 0–2 están cerradas en sus alcances aprobados; fase 3 dejó preparado el diseño documental de seguridad y operación. Ver [roadmap](docs/backlog/ROADMAP.md), [modelo de amenazas](docs/security/THREAT_MODEL.md), [datos y privacidad](docs/security/DATA_AND_PRIVACY.md), [preparación operativa](docs/ops/OPERATIONS_READINESS.md) y [plan de staging OCI](docs/ops/OCI_STAGING_PLAN.md). La siguiente es fase 4 en staging aislado, bloqueada hasta resolver aprobaciones de identidad/economía/privacidad/edad/backups/presupuesto y validar las cuotas de la tenancy. No se ha creado infraestructura ni ejecutado pruebas de clientes.
 
 ## Empezar por aquí
 
@@ -19,6 +19,8 @@ Fases 0 y 1 están completadas; fase 2 cerró la investigación documental. El b
 5. [Registro de decisiones](docs/adr/DECISIONS.md)
 6. [Roadmap de ingeniería](docs/backlog/ROADMAP.md)
 7. [Riesgos y supuestos](docs/security/RISKS_AND_ASSUMPTIONS.md)
+8. [Modelo de amenazas](docs/security/THREAT_MODEL.md)
+9. [Preparación operativa](docs/ops/OPERATIONS_READINESS.md)
 
 El Metamarco normativo se encuentra fuera de este repositorio, en `../docs/METAMARCO_TRABAJO_PROJECT_LEADER.md`; es de solo lectura para este proyecto.
 
