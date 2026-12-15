@@ -1,0 +1,60 @@
+name: goldcraft-staging
+
+x-minecraft-common: &minecraft-common
+  image: itzg/minecraft-server:java25@sha256:718d0640fe134bd412a8accbe3fc6dfa5e296655e7fda2694d635d7f7a51c5df
+  user: "1000:1000"
+  init: true
+  restart: unless-stopped
+  stop_grace_period: 1m
+  stdin_open: true
+  tty: true
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+  mem_limit: ${MC_MEMORY_LIMIT:-9g}
+  cpus: 1.8
+  environment: &minecraft-environment
+    EULA: "TRUE"
+    TYPE: CUSTOM
+    CUSTOM_SERVER: /server/paper-26.1.2-74.jar
+    USES_PLUGINS: "true"
+    VERSION: "26.1.2"
+    MEMORY: ${MC_MEMORY:-7G}
+    ONLINE_MODE: "false"
+    ENABLE_RCON: "false"
+    ENABLE_QUERY: "false"
+    MAX_PLAYERS: "25"
+    MOTD: "Goldcraft — staging privado"
+    TZ: America/Santiago
+services:
+  minecraft:
+    <<: *minecraft-common
+    container_name: goldcraft-staging-rpgskills
+    ports:
+      - "25565:25565/tcp"
+      - "19132:19132/tcp"
+      - "19132:19132/udp"
+    volumes:
+      - ./server/paper-26.1.2-74.jar:/server/paper-26.1.2-74.jar:ro
+      - ./plugins/rpgskills:/plugins:ro
+      - rpgskills_data:/data
+
+  minecraft-betonquest-eval:
+    <<: *minecraft-common
+    container_name: goldcraft-staging-betonquest-eval
+    profiles: [betonquest-eval]
+    ports:
+      - "25565:25565/tcp"
+      - "19132:19132/tcp"
+      - "19132:19132/udp"
+    volumes:
+      - ./server/paper-26.1.2-74.jar:/server/paper-26.1.2-74.jar:ro
+      - ./plugins/betonquest-eval:/plugins:ro
+      - betonquest_eval_data:/data
+
+volumes:
+  rpgskills_data:
+    name: goldcraft_staging_rpgskills_26_1_2_data
+  betonquest_eval_data:
+    name: goldcraft_staging_betonquest_eval_26_1_2_data

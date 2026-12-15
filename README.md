@@ -4,9 +4,9 @@
 
 Goldcraft es el proyecto de una comunidad de Minecraft con un mundo **Survival RPG**: sobrevives, exploras, mejoras a tu personaje y compartes aventuras con otras personas. La idea es que puedan jugar juntas personas que usan Minecraft **Java** en computador y **Bedrock** en computador o móvil.
 
-> **Estado actual:** estamos diseñando y comprobando el proyecto. Todavía no hay un servidor Goldcraft abierto para jugar.
+> **Estado actual:** Paper 26.1.2 ya arrancó en pruebas locales con Docker. RPGSkills presentó errores y no se considera compatible; Citizens + BetonQuest sí cargaron en una prueba limpia, pero sus misiones aún no se probaron. OCI no tiene una VM de Goldcraft y el escaneo de seguridad de la imagen bloquea invitar testers.
 
-**Ir a:** [La aventura](#la-aventura) · [Tu experiencia](#tu-experiencia) · [Apoyo y comunidad](#apoyo-y-comunidad) · [Acceso y registro](#acceso-y-registro) · [Plugins](#plugins) · [Estado](#estado-del-proyecto) · [Documentos](#documentos)
+**Ir a:** [La aventura](#la-aventura) · [Tu experiencia](#tu-experiencia) · [Apoyo y comunidad](#apoyo-y-comunidad) · [Acceso y registro](#acceso-y-registro) · [Plugins](#plugins) · [Estado](#estado-del-proyecto) · [Trabajar con Codex](#trabajar-con-codex) · [Documentos](#documentos)
 
 ## La aventura
 
@@ -54,48 +54,49 @@ Un **rango de comunidad** es distinto de un rol de trabajo como moderación o ad
 
 - **Una sola experiencia compartida:** Java y Bedrock deberían encontrarse en el mismo mundo y compartir el progreso previsto.
 - **Inicio simple:** una persona con Bedrock comprado no necesita comprar Java para entrar: Geyser + Floodgate es la ruta prevista. El vínculo de progreso entre ediciones, si hace falta, debería ser opcional y fácil de usar.
-- **Progresión entretenida:** RPGSkills es el candidato que queremos probar primero para habilidades, equipo y criaturas; sus misiones aún deben evaluarse para ver si permiten crear las historias de Goldcraft.
+- **Progresión entretenida:** nos interesa RPGSkills, pero la versión 1.0.20 falló en el arranque local y está bloqueada. Primero probaremos la alternativa Citizens + BetonQuest para ver si permite crear las misiones de Goldcraft.
 - **Pocos complementos, bien elegidos:** usaremos herramientas existentes antes de crear sistemas propios. El desarrollo a medida será el último recurso y solo para conectar piezas cuando sea necesario.
 - **Sin ventajas por pagar:** rangos, pase y cosméticos no deberían vender poder, progreso acelerado ni ventaja sobre otros jugadores. Detalles comerciales y legales aún requieren revisión.
 
 ## Acceso y registro
 
-**Sí, AuthMeReloaded puede configurar los comandos usuales `/register` y `/login`.** También ofrece recordar la sesión, así que no siempre hay que escribir la contraseña al volver.
+**Sí: el staging está preparado para probar AuthMe con los comandos usuales `/register` y `/login` y sesiones.** Paper y AuthMe cargaron localmente; todavía no probamos el recorrido de una persona con cliente Java o Bedrock, la duración de sesión ni la seguridad de cuentas. No confundiremos la contraseña del servidor con una cuenta oficial de Minecraft.
 
 Pero hay dos casos distintos:
 
-- **Tiene Bedrock comprado, pero no Java:** Geyser + Floodgate permite entrar sin tener una licencia Java. No hace falta poner una contraseña de Goldcraft para autenticar una cuenta Java.
-- **No tiene ninguna copia oficial de Minecraft:** AuthMe puede proteger un servidor que haya desactivado la verificación oficial de cuentas Java. Eso abre riesgos de suplantación y la guía oficial de Minecraft dice que solo se debe dar acceso a usuarios con una copia genuina pagada. Por eso esta opción no está aprobada para Goldcraft.
+- **Tiene Bedrock comprado, pero no Java:** Geyser + Floodgate es la ruta de acceso Bedrock prevista.
+- **No tiene ninguna copia oficial:** por decisión del propietario, se probará en un staging privado con `online-mode=false` y AuthMe. Facilita `/register` y `/login`, pero alguien puede reclamar un nombre de otra persona y la contraseña no demuestra que compró Minecraft.
 
-Además, la versión de AuthMe 6.0.1 del servidor de referencia aparece publicada hasta Minecraft 26.2, no 26.3. No podemos dar por confirmada su compatibilidad con nuestra versión. Lee el análisis de [acceso y autenticación](docs/security/PLAYER_AUTHENTICATION_OPTIONS.md) antes de elegir una ruta.
+La guía oficial de Minecraft limita el acceso a servidores a personas con una copia genuina pagada. El staging es una prueba privada solicitada por el propietario; esto no resuelve el conflicto con esas reglas ni aprueba esa política para beta pública. El archivo exacto de AuthMe se descarga y verifica desde el [manifiesto](deploy/oci/staging/plugins.manifest.json). Aún no se probó junto a Floodgate.
 
 ## Plugins
 
-Estamos comparando herramientas ya existentes para cubrir distintas tareas. **No se ha instalado ni validado ninguna combinación en Goldcraft.** Que una página diga que un plugin es compatible no demuestra por sí solo que funcione junto con los demás.
+Estamos comparando herramientas ya existentes para cubrir distintas tareas. **Solo comprobamos arranque local; no hay validación de juego ni de compatibilidad completa.** Que una página diga que un plugin es compatible no demuestra por sí solo que funcione junto con los demás.
 
-| Necesidad | Candidato sencillo | Qué falta comprobar |
+| Necesidad | Candidato para la prueba | Qué falta comprobar |
 |---|---|---|
-| Servidor y mundo | Paper 26.3 con Java 25 | Arranque y funcionamiento del conjunto real. |
-| Entrada desde Bedrock | Geyser y Floodgate | Conexión, cuentas y experiencia en móvil. |
+| Servidor y mundo | Paper 26.1.2 con Java 25 | Arrancó localmente; Paper informa que 26.3 es cuatro releases más reciente. Build 74 es de julio de 2026 y se debe reevaluar antes de beta. |
+| Entrada desde Bedrock | Geyser, Floodgate y ViaVersion | Geyser emula Java 26.3 y ViaVersion lo conecta con Paper 26.1.2; falta probarlo en móvil. |
 | Grupos y permisos | LuckPerms | Mantener rangos de comunidad separados de permisos de staff. No procesa compras. |
 | Comandos y economía básica | EssentialsX | Que sea el único dueño del saldo y no duplique recompensas. |
-| Habilidades, equipo y criaturas | RPGSkills | Que cubra lo que queremos, sus misiones, el pack de recursos y el juego en Bedrock. |
+| Habilidades, equipo y criaturas | RPGSkills | El arranque local produjo errores y excepciones; queda bloqueado hasta que el proveedor lo corrija. Su cobertura, misiones, pack de recursos y juego en Bedrock siguen sin probarse. |
 | Terrenos protegidos | GriefPrevention3D | Seguridad, permisos y persistencia. |
-| Misiones narrativas propias | Citizens y BetonQuest, si hicieran falta | Encontrar una opción adecuada para Paper 26.3; hay diferencias entre versiones estables y de desarrollo. |
-| Registro con contraseña | AuthMeReloaded, solo si se aprueba la ruta | Su necesidad, conflicto con la política de Minecraft y compatibilidad con 26.3. No está instalado ni elegido. |
+| Misiones narrativas propias | Citizens y BetonQuest | Ambos plugins cargaron localmente, pero falta crear y jugar una misión Goldcraft. Citizens es un snapshot fijado por hash. |
+| Registro con contraseña | AuthMe 6.0.1 | `/register`, `/login`, sesiones, contraseñas y convivencia con Floodgate. Solo staging privado. |
 
-La comparación completa, los plugins que se solapan y las razones para dejar otros para después están en la [propuesta de stack esencial](docs/architecture/ESSENTIAL_PLUGIN_STACK_2026-12-14.md). La [revisión de la lista de plugins del servidor de referencia](docs/architecture/FRIEND_SERVER_PLUGIN_REVIEW_2026-12-14.md) también explica cuáles podrían servir y cuáles repiten funciones.
+RPGSkills 1.0.20 declara 26.1.2, pero falló durante la prueba local. Citizens + BetonQuest 3.2.0 cargaron en un perfil y volumen separados; eso todavía no demuestra que las misiones de Goldcraft puedan configurarse ni jugarse. Geyser emula Java 26.3 y necesita ViaVersion para este backend. Paper 26.1.2 build 74 es el último estable de esa rama que encontramos (6 de julio de 2026); Paper informa que 26.3 es cuatro versiones estables posterior. Antes de beta revisaremos si esta versión antigua sigue siendo adecuada. Consulta el [stack vigente](docs/architecture/ESSENTIAL_PLUGIN_STACK_2026-12-15.md), el [informe de pruebas locales](docs/ops/LOCAL_STAGING_VALIDATION_2026-12-15.md) y el [manifiesto](deploy/oci/staging/plugins.manifest.json).
 
 ## Estado del proyecto
 
 | Estado | Qué significa |
 |---|---|
 | ✅ Fundación y alcance definidos | La visión, las reglas principales y lo que queremos incluir en el primer lanzamiento están documentados. |
-| ✅ Seguridad y operación diseñadas en documentos | Se identificaron riesgos y medidas necesarias; todavía no están implementadas. |
-| 🟡 Pruebas técnicas pendientes | Aún hay que preparar un entorno aislado y probar plugins, conexiones Java/Bedrock, progreso y copias de seguridad. |
+| ✅ Base para el staging en Docker | Compose, versiones, hashes, datos persistentes y perfiles de evaluación están preparados en el repositorio. |
+| 🟡 Oracle aún sin configurar | La VM solo se crea tras verificar en la cuenta del propietario región de inicio, cuota A1 disponible, capacidad y costo USD 0. Este entorno no puede consultar la tenancy. |
+| 🟡 Pruebas técnicas pendientes | Paper arrancó en Docker local. Faltan Oracle, clientes Java/Bedrock, login real, misiones, progresión, rendimiento, backups y restauración. RPGSkills está bloqueado y el escaneo Trivy de la imagen encontró vulnerabilidades críticas y altas. |
 | ⏳ Desarrollo y beta futuros | El servidor de juego y sus sistemas todavía no están construidos. |
 
-La siguiente etapa es una prueba controlada, después de resolver decisiones sobre cuentas, economía, privacidad, presupuesto y copias de seguridad. **No se ha creado infraestructura ni se ha desplegado un servidor.** Las versiones, licencias, costos y compatibilidad real también deben comprobarse antes de decidir qué usar.
+La configuración está preparada, pero **no se ha creado infraestructura OCI ni hay un servidor abierto para jugar**. Además de comprobar que todos los recursos sean Always Free y cuesten USD 0, primero hay que resolver las vulnerabilidades críticas de la imagen y revisar las altas. Si falta capacidad, cuota o evidencia, no se crea la VM.
 
 ### Metas para la futura beta
 
@@ -120,7 +121,17 @@ Los resultados se revisarán por separado para Java y Bedrock cuando la cantidad
 4. [Las etapas y lo que falta para avanzar](docs/backlog/ROADMAP.md)
 5. [Rangos, cosméticos, pases y colaboraciones](docs/product/MONETIZATION_AND_CREATOR_PROGRAM.md)
 6. [Opciones de acceso y registro](docs/security/PLAYER_AUTHENTICATION_OPTIONS.md)
-7. [Los plugins considerados y sus límites](docs/architecture/ESSENTIAL_PLUGIN_STACK_2026-12-14.md)
+7. [Los plugins considerados y sus límites](docs/architecture/ESSENTIAL_PLUGIN_STACK_2026-12-15.md)
 8. [Índice de toda la documentación](docs/README.md)
 
 El [registro de decisiones](docs/adr/DECISIONS.md), los [riesgos](docs/security/RISKS_AND_ASSUMPTIONS.md), la [privacidad](docs/security/DATA_AND_PRIVACY.md) y los [planes de operación y pruebas](docs/ops/OCI_STAGING_PLAN.md) contienen detalles para cuando quieras profundizar.
+
+## Trabajar con Codex
+
+Este repositorio está preparado para que otra persona pueda continuar el proyecto con Codex:
+
+1. Abre o clona este repositorio de GitHub en Codex.
+2. Pídele que empiece por `AGENTS.md` y la [guía de trabajo para Codex](docs/governance/WORKFLOW_FOR_CODEX.md). Ahí encontrará el [Metamarco completo](docs/governance/METAMARCO_CANONICO.md), las reglas y el orden de lectura.
+3. Antes de pedir una tarea, cuéntale qué resultado esperas. Codex debe explicar qué documentos o archivos cambió, qué comprobó y qué quedó pendiente.
+
+El [roadmap](docs/backlog/ROADMAP.md) muestra la etapa actual; el [plan de staging](docs/ops/OCI_STAGING_PLAN.md) explica el siguiente paso y cuándo detenerse para no generar costos.

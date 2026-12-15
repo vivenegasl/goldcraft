@@ -10,3 +10,11 @@
 *.keystore
 *.log
 hs_err_pid*
+
+# Server binaries and generated staging state (never commit worlds or JARs)
+deploy/oci/staging/plugins/**/*.jar
+deploy/oci/staging/server/*.jar
+deploy/oci/staging/artifacts/
+deploy/oci/staging/.env
+deploy/oci/staging/backups/
+deploy/oci/staging/trivy-report.json

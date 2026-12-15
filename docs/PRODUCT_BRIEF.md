@@ -1,7 +1,7 @@
 # PROYECTO MINECRAFT NETWORK LATAM
 ## Brief maestro de producto y negocio
 
-**Versión:** 0.6
+**Versión:** 0.7
 **Estado:** Planificación estratégica  
 **Mercado inicial:** Chile  
 **Expansión:** México y posteriormente Latinoamérica  
@@ -10,6 +10,8 @@
 **Modalidad principal:** Survival RPG con elementos MMORPG  
 **Infraestructura inicial:** Oracle Cloud Infrastructure  
 **Modelo comercial:** Network de Minecraft con monetización cosmética y comunidad.
+
+**Revisión 0.7 (2026-12-15):** actualiza la línea base técnica a Paper 26.1.2/Java 25 por compatibilidad declarada de las versiones fijadas de RPGSkills, EssentialsX y BetonQuest. Añade ViaVersion para conectar Bedrock por Geyser. Esta revisión no certifica compatibilidad integrada; ver [ADR-006](adr/ADR-006-paper-26-1-2-plugin-compatibility.md) y [stack fijado](architecture/ESSENTIAL_PLUGIN_STACK_2026-12-15.md).
 
 **Revisión 0.6 (2026-12-14):** amplía la propuesta de rangos, cosméticos, pase de temporada y colaboraciones con creadores; registra el conflicto entre permitir Java sin licencia oficial y las Usage Guidelines de Minecraft. AuthMe puede ofrecer `/register` y `/login`, pero no se selecciona ni se instala: faltan resolver política de acceso y compatibilidad exacta con Paper 26.3. Ver [monetización y colaboraciones](product/MONETIZATION_AND_CREATOR_PROGRAM.md) y [opciones de acceso](security/PLAYER_AUTHENTICATION_OPTIONS.md).
 

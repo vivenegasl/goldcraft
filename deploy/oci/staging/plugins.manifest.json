@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "minecraft": "26.1.2",
+  "paper": {
+    "version": "26.1.2 build 74 (stable; 2026-07-06)",
+    "java": "25",
+    "url": "https://fill-data.papermc.io/v1/objects/1d70b1dab9cf4a6de615209a536f3a45a2186240253c428213ce2188ab95e5f7/paper-26.1.2-74.jar",
+    "sha256": "1d70b1dab9cf4a6de615209a536f3a45a2186240253c428213ce2188ab95e5f7",
+    "destination": "server/paper-26.1.2-74.jar",
+    "license": "Paper project license; review upstream terms before redistribution",
+    "compatibility": "Último build estable publicado para 26.1.2 en la API consultada el 2026-12-15; Java 25 requerido. Publicado el 2026-07-06; revisar la antigüedad de la rama antes de beta"
+  },
+  "container_image": {
+    "reference": "itzg/minecraft-server:java25@sha256:718d0640fe134bd412a8accbe3fc6dfa5e296655e7fda2694d635d7f7a51c5df",
+    "digest_kind": "multi-platform OCI index",
+    "platforms": [
+      "linux/amd64",
+      "linux/arm64"
+    ],
+    "default_process_uid": 1000,
+    "source": "https://github.com/itzg/docker-minecraft-server"
+  },
+  "plugins": [
+    {
+      "name": "AuthMe Reloaded",
+      "file": "AuthMe-6.0.1-Paper.jar",
+      "version": "6.0.1",
+      "url": "https://cdn.modrinth.com/data/9js4IEHC/versions/fPuH4uYs/AuthMe-6.0.1-Paper.jar",
+      "hash_algorithm": "sha512",
+      "hash": "832eb1570f1887493dc09bd183360c6c890aafe24fbc635d36f7c3162c339f064e3a0e082519defe7e67569c1d78072f582cb49c14a24d125d4ece463b765271",
+      "license": "GPL-3.0",
+      "compatibility": "Modrinth declara Paper 26.1.2",
+      "profiles": [
+        "rpgskills",
+        "betonquest-eval"
+      ],
+      "role": "Comandos simples /register y /login para cuentas Java offline; sesiones por configurar y probar",
+      "source": "https://modrinth.com/plugin/authme"
+    },
+    {
+      "name": "Geyser-Spigot",
+      "file": "geyser-2.12.2-build1337.jar",
+      "version": "2.12.2 build 1337",
+      "url": "https://download.geysermc.org/v2/projects/geyser/versions/2.12.2/builds/1337/downloads/spigot",
+      "hash_algorithm": "sha256",
+      "hash": "94e89f469b0cf59948bbe421ae7f4a87a6a50a13da398ca73bba60fc6d67d856",
+      "license": "MIT",
+      "compatibility": "Build publicado por GeyserMC; conexión real Bedrock pendiente",
+      "profiles": [
+        "rpgskills",
+        "betonquest-eval"
+      ],
+      "role": "Puente de protocolo Bedrock",
+      "source": "https://geysermc.org/download"
+    },
+    {
+      "name": "Floodgate",
+      "file": "floodgate-2.2.5-build141.jar",
+      "version": "2.2.5 build 141",
+      "url": "https://download.geysermc.org/v2/projects/floodgate/versions/2.2.5/builds/141/downloads/spigot",
+      "hash_algorithm": "sha256",
+      "hash": "21570aff9ce17d6983928e8552777760e1ede5050026b04c686b0ae112e6fd7e",
+      "license": "MIT",
+      "compatibility": "Build publicado por GeyserMC; identidad/auth con AuthMe pendiente de prueba",
+      "profiles": [
+        "rpgskills",
+        "betonquest-eval"
+      ],
+      "role": "Identidad de jugadores Bedrock a través de Geyser",
+      "source": "https://geysermc.org/download"
+    },
+    {
+      "name": "LuckPerms Bukkit",
+      "file": "LuckPerms-Bukkit-5.5.95.jar",
+      "version": "5.5.95",
+      "url": "https://cdn.modrinth.com/data/Vebnzrzj/versions/kDV5uNjT/LuckPerms-Bukkit-5.5.95.jar",
+      "hash_algorithm": "sha512",
+      "hash": "4d9fab157dafa710fb3277b2b5ade1d01590e14cef17e0210acc36360aa3d5a0987d5878424c8c4f643ea1922870c63e2026180092a49cf33d6eaa0db111648f",
+      "license": "MIT",
+      "compatibility": "Modrinth declara Paper 26.1.2",
+      "profiles": [
+        "rpgskills",
+        "betonquest-eval"
+      ],
+      "role": "Permisos y grupos",
+      "source": "https://modrinth.com/plugin/luckperms"
+    },
+    {
+      "name": "EssentialsX",
+      "file": "EssentialsX-2.22.0.jar",
+      "version": "2.22.0",
+      "url": "https://cdn.modrinth.com/data/hXiIvTyT/versions/nY6VN1XH/EssentialsX-2.22.0.jar",
+      "hash_algorithm": "sha512",
+      "hash": "472ecf71924801723643ca6e1f9931297de5aa0874a544f8a719e2e2f7c81af81ef7bcbd38b6e43f0260a9dae6abe42c97907e70e2430e326ff8cff12ebd61cf",
+      "license": "GPL-3.0",
+      "compatibility": "Modrinth declara Paper 26.1.2",
+      "profiles": [
+        "rpgskills",
+        "betonquest-eval"
+      ],
+      "role": "Comandos y economía candidata; propietario único del saldo en evaluación",
+      "source": "https://modrinth.com/plugin/essentialsx"
+    },
+    {
+      "name": "RPGSkills",
+      "file": "RPGskills-26.1.2.jar",
+      "version": "1.0.20",
+      "url": "https://cdn.modrinth.com/data/of7bMkaB/versions/KxbMtvUq/RPGskills-26.1.2.jar",
+      "hash_algorithm": "sha512",
+      "hash": "89f8a5b7c8813b781382a06c7ef25ed59712fe2d044370c66d880475d6b8dec08b16c405f1848655be678ee697d3cb08534a8d32593128d7ddc0ffa018905d02",
+      "license": "All Rights Reserved; private evaluation only, no redistribution",
+      "compatibility": "Modrinth declara Paper/Bukkit 26.1.2, pero el arranque local reportó recetas duplicadas y excepciones de tareas. Bloqueado hasta corrección del proveedor; no confundir soporte declarado con compatibilidad observada",
+      "profiles": [
+        "rpgskills"
+      ],
+      "role": "Evaluación principal de habilidades, progresión y misiones incorporadas",
+      "source": "https://modrinth.com/plugin/rpgskills"
+    },
+    {
+      "name": "GriefPrevention3D",
+      "file": "GriefPrevention3D-19.3.2.jar",
+      "version": "19.3.2",
+      "url": "https://hangarcdn.papermc.io/plugins/castledking/GriefPrevention3D/versions/19.3.2/PAPER/GriefPrevention3D.jar",
+      "hash_algorithm": "sha256",
+      "hash": "265d2dcf6ade98b133b5ec2a284458e234ccd193cf29a2309777a7a1baab89ae",
+      "license": "GPL",
+      "compatibility": "Hangar declara Paper 1.8.8–26.4",
+      "profiles": [
+        "rpgskills",
+        "betonquest-eval"
+      ],
+      "role": "Claims/protección de terreno",
+      "source": "https://hangar.papermc.io/castledking/GriefPrevention3D/versions/19.3.2"
+    },
+    {
+      "name": "Citizens",
+      "file": "Citizens-2.0.44-b4275.jar",
+      "version": "2.0.44 build 4275 (includes 26.1.x module)",
+      "url": "https://ci.citizensnpcs.co/view/All/job/Citizens2/4275/artifact/dist/target/Citizens-2.0.44-b4275.jar",
+      "hash_algorithm": "sha256",
+      "hash": "763edde072f4138b040f625544f1de4b62467b1f7e94e922076cb5e30368082f",
+      "license": "GPL-3.0",
+      "compatibility": "Snapshot de distribución Citizens; contiene plugin.yml y compilación del módulo v26_1_R1. Fijado por SHA-256; validar en servidor",
+      "profiles": [
+        "betonquest-eval"
+      ],
+      "role": "NPC para la evaluación separada de BetonQuest",
+      "source": "https://ci.citizensnpcs.co/view/All/job/Citizens2/4275/"
+    },
+    {
+      "name": "BetonQuest",
+      "file": "BetonQuest-3.2.0.jar",
+      "version": "3.2.0",
+      "url": "https://hangarcdn.papermc.io/plugins/BetonQuest/BetonQuest/versions/3.2.0/PAPER/BetonQuest-3.2.0.jar",
+      "hash_algorithm": "sha256",
+      "hash": "70a43c05a4a6d627fd0bc9908e07a6551a26a36671360416410f1d96bdd363b0",
+      "license": "GPL",
+      "compatibility": "Release estable; Hangar declara Paper 1.18–26.1.2",
+      "profiles": [
+        "betonquest-eval"
+      ],
+      "role": "Comparación de misiones; nunca habilitar sus recompensas junto con misiones RPGSkills",
+      "source": "https://hangar.papermc.io/BetonQuest/BetonQuest/versions/3.2.0"
+    },
+    {
+      "name": "VaultUnlocked",
+      "file": "VaultUnlocked-2.21.0.jar",
+      "version": "2.21.0",
+      "url": "https://cdn.modrinth.com/data/ayRaM8J7/versions/m3BBeOb5/VaultUnlocked-2.21.0.jar",
+      "hash_algorithm": "sha512",
+      "hash": "d8ddfaf782f07b1d77e27a0b7e3292f4e92c840915743e245eb7b44e850d6934f0cf0a4ceb2b3d372c65d5988c15cd2b60077677fc0ef1043d28b8804b1275df",
+      "license": "GPL-3.0",
+      "compatibility": "Modrinth declara Paper 26.1.2",
+      "profiles": [
+        "rpgskills",
+        "betonquest-eval"
+      ],
+      "role": "Puente de economía para integraciones que lo requieran",
+      "source": "https://modrinth.com/plugin/vaultunlocked"
+    },
+    {
+      "name": "ViaVersion",
+      "file": "ViaVersion-5.13.0.jar",
+      "version": "5.13.0",
+      "url": "https://cdn.modrinth.com/data/P1OZGk5p/versions/pUWEudRB/ViaVersion-5.13.0.jar",
+      "hash_algorithm": "sha512",
+      "hash": "9d43d3664a01412a8013b227f5e2df8b0d52c13028ed527fc246ab2805a53b37afa51257dd9df92ae6a4905c6330c27cc4526bc526457f5378bb5ddbd311e636",
+      "license": "MIT",
+      "compatibility": "Modrinth declara Paper 26.1.2 y el cliente Java 26.3 que emula Geyser; el crossplay debe probarse",
+      "profiles": [
+        "rpgskills",
+        "betonquest-eval"
+      ],
+      "role": "Traducción de protocolo necesaria para Geyser sobre backend 26.1.2",
+      "source": "https://modrinth.com/plugin/viaversion/version/pUWEudRB"
+    }
+  ]
+}

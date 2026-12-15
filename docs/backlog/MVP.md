@@ -64,7 +64,7 @@ Feature: Primera sesión
 **Prioridad:** Must. **Actor:** jugador recurrente.
 **Resultado:** desarrollar una base en el mundo persistente con límites de protección comprensibles.
 **Criterios:** cambios permitidos persisten al reconectar; una persona no autorizada no altera una parcela protegida.
-**Dependencias:** mundo persistente, definición de parcelas y permisos; GriefPrevention3D 19.3.0 candidato para claims en 26.3, sujeto a pruebas de permisos/persistencia y revisión del fork; ver [stack esencial](../architecture/ESSENTIAL_PLUGIN_STACK_2026-12-14.md).
+**Dependencias:** mundo persistente, definición de parcelas y permisos; GriefPrevention3D 19.3.2 candidato para claims en 26.1.2, sujeto a pruebas de permisos/persistencia y revisión del fork; ver [stack esencial](../architecture/ESSENTIAL_PLUGIN_STACK_2026-12-15.md).
 **Riesgos:** pérdida de construcciones, falsos permisos y conflictos entre reglas de plugins.
 
 ```gherkin
@@ -108,7 +108,7 @@ Feature: Primera zona
 **Prioridad:** Must. **Actor:** jugador Survival.
 **Resultado:** mejorar habilidades mediante actividades y ver el progreso obtenido.
 **Criterios:** actividad elegible actualiza progreso conforme a reglas visibles; el jugador puede consultar sus habilidades; el pago no es requisito de progreso.
-**Dependencias:** decisión de reglas de progresión; RPGSkills 1.0.24 candidato preferido para evaluar como alternativa agrupada a AuraSkills + MythicMobs. No ejecutar ambos sistemas a la vez sin carencia probada. RPGCore solo coordinará integraciones y no implementará desbloqueos propios.
+**Dependencias:** decisión de reglas de progresión; RPGSkills 1.0.20 es la preferencia de producto, pero su arranque local falló y queda bloqueado hasta corrección del proveedor. Si no se resuelve, reabrir comparación con AuraSkills + MythicMobs con alcance mínimo. No ejecutar sistemas duplicados a la vez. RPGCore solo coordinará integraciones y no implementará desbloqueos propios.
 **Riesgos:** recompensa duplicada, exploit de eventos repetidos y diferencias de control Java/Bedrock.
 
 ```gherkin
@@ -132,7 +132,7 @@ Feature: Progresión de habilidades
 **Prioridad:** Must. **Actor:** jugador Survival.
 **Resultado:** recibir objetivos narrativos y recompensas entendibles.
 **Criterios:** el jugador puede aceptar, consultar y completar al menos una misión inicial; una misión completada no vuelve a pagar su recompensa si se repite la entrega.
-**Dependencias:** diseño de misión; demostrar primero si RPGSkills permite autorar misiones Goldcraft. Si no, Citizens + BetonQuest son candidatos; BetonQuest estable todavía no declara 26.3. Definir recompensa compartida con economía/progresión y seguir la puerta de fase 4 en el [stack esencial](../architecture/ESSENTIAL_PLUGIN_STACK_2026-12-14.md).
+**Dependencias:** diseño de misión; RPGSkills está bloqueado por errores de arranque. Citizens + BetonQuest cargaron en perfil separado; falta autorar y probar la primera misión Goldcraft, incluidos estados, desconexión y recompensa compartida con economía/progresión. Seguir la puerta de fase 4 en el [stack esencial](../architecture/ESSENTIAL_PLUGIN_STACK_2026-12-15.md).
 **Riesgos:** duplicación de recompensas y softlocks de estado.
 
 ```gherkin

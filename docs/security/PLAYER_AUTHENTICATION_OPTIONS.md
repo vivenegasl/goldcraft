@@ -1,57 +1,44 @@
-# Opciones de acceso y autenticación de jugadores
+# Acceso y autenticación de jugadores
 
-**Estado:** investigación documental inicial; no se ha configurado ni probado en Goldcraft. Este documento separa el acceso Bedrock sin cuenta Java del acceso Java sin autenticación oficial.
+**Decisión para la evaluación:** staging privado con `online-mode=false` y AuthMe 6.0.1 para probar el registro habitual. Se mantiene un inicio simple con `/register`, `/login` y sesiones; no se agregan pantallas ni pasos propios. JAR, fuente y hash están en el [manifiesto](../../deploy/oci/staging/plugins.manifest.json). Todavía no se ha desplegado ni probado.
 
-## Respuesta corta
+## Recorrido previsto
 
-Sí. **AuthMeReloaded** incluye los comandos habituales `/register <contraseña> <confirmación>` y `/login <contraseña>`. También tiene inicio de sesión por sesión para no pedir contraseña en cada conexión. Es una función distinta de la autenticación de Minecraft: por sí sola no comprueba que una persona haya comprado el juego.
+| Jugador | Recorrido de staging | Qué valida |
+|---|---|---|
+| Java sin acceso autenticado oficial | Primera conexión: `/register <contraseña> <confirmación>`; luego `/login <contraseña>` si la sesión venció | AuthMe, su almacenamiento, rate limits y protección de identidad |
+| Bedrock con Floodgate | Conexión Bedrock por Geyser/Floodgate; sin cuenta Java | Compatibilidad de Floodgate con AuthMe, prefijos de identidad, comandos y sesión |
+| Java autenticado oficialmente | En staging también atraviesa `online-mode=false`; no se toma la autenticación oficial como prueba de identidad | El servidor no verifica oficialmente la identidad Java en esta configuración |
 
-## Tres situaciones diferentes
+La contraseña de AuthMe no es una cuenta Microsoft/Mojang y nunca se debe solicitar una contraseña de Xbox o Microsoft. La sesión permite que el flujo usual no pida contraseña en cada entrada, según expiración configurada. Revisar hash de contraseñas, límites de intentos, bloqueo/recuperación y datos sintéticos antes de invitar testers.
 
-| Quién quiere entrar | Camino posible | ¿Necesita una cuenta Java? |
-|---|---|---:|
-| Jugador Java con Minecraft oficial | Paper con `online-mode=true`; la autenticación oficial de Minecraft comprueba la cuenta. | Sí, Minecraft Java. |
-| Jugador Bedrock con Minecraft oficial | Geyser + Floodgate; Floodgate permite entrar al servidor Java sin comprar Java Edition. | No; necesita su acceso Bedrock/Xbox válido y una copia de Bedrock. |
-| Cliente Java sin una cuenta/licencia oficial de Minecraft | Técnicamente requeriría `online-mode=false` más un registro como AuthMe; el servidor dejaría de verificar las cuentas Java con el servicio oficial. | No, pero presenta el conflicto descrito abajo. |
+## Límite de esta decisión
 
-El segundo caso suele ser lo que una familia quiere decir cuando “no tiene Minecraft Java”: si compró Minecraft Bedrock, puede usar Bedrock con Geyser/Floodgate sin adquirir una segunda edición Java. Esto **no** significa que Floodgate proporcione una copia gratuita del juego ni que permita entrar con un cliente Bedrock no autenticado.
+El propietario pidió permitir el acceso de clientes Java sin copia oficial y probar AuthMe en esta fase. Eso define el alcance del staging privado, no resuelve sus implicaciones ni autoriza describir el proyecto como conforme a las reglas de Minecraft. Las [Minecraft Usage Guidelines](https://www.minecraft.net/en-us/usage-guidelines), en “Servers and hosting”, indican que el acceso a servidores se limite a personas con una copia genuina pagada. El conflicto se mantiene como riesgo explícito que debe revisarse antes de beta pública o monetización.
 
-## Qué cambia si Java usa `/register`
+`online-mode=false` permite suplantar un nombre no protegido; un atacante puede intentar tomar el nombre o los datos de otro jugador. AuthMe protege las cuentas registradas con contraseña, pero no acredita quién compró el juego. Por ello:
 
-Paper documenta que `online-mode=true` consulta el sistema de cuentas de Minecraft y no permite conectar clientes Java sin cuenta oficial. El modo `online-mode=false` desactiva esa comprobación. AuthMe puede entonces proteger nombres con una contraseña propia:
+- staging solo con testers invitados y origen restringido por reglas de red durante ventanas de prueba;
+- datos de prueba sintéticos; sin compras, pagos, balances o cuentas reales;
+- privilegios administrativos mínimos, contraseñas únicas y credenciales fuera de Git;
+- no conectar este staging a una red proxy que confíe identidades sin configuración verificada;
+- no migrar sus identidades/UUID automáticamente a una eventual ruta autenticada oficial.
 
-1. Primera entrada: `/register <contraseña> <confirmación>`.
-2. Próximas entradas: `/login <contraseña>` si la sesión guardada expiró.
-3. AuthMe también documenta una opción que verifica una cuenta legítima de Minecraft y evita la contraseña para esa cuenta. En conexión directa requiere PacketEvents; añade otra pieza al stack.
+Geyser + Floodgate permite probar jugadores Bedrock autenticados por su cuenta Bedrock sin exigir una compra de Java. No significa que Floodgate proporcione el juego ni que pruebe por sí solo la combinación AuthMe/Geyser.
 
-Esto puede hacer el ingreso conocido y relativamente fluido, pero cambia la seguridad de identidad de todo el acceso Java. Un nombre escrito por el cliente deja de ser prueba de identidad; AuthMe ayuda a proteger cuentas ya registradas, pero no convierte una cuenta sin licencia en una cuenta verificada por Minecraft. Las contraseñas, recuperación, intentos repetidos, registros y asociación de progreso tendrían que diseñarse y probarse. Evitar que dos ediciones o dos personas usen nombres iguales también requiere configuración y pruebas específicas con Floodgate.
+## Verificaciones de fase 4
 
-## Compatibilidad que todavía no está confirmada
+1. Primer registro, contraseña incorrecta/correcta, desconexión, sesión vigente y sesión expirada usando `/register` y `/login`.
+2. Intentos repetidos, nombres con diferencias de mayúsculas, cuenta no registrada y nombre ya registrado; comprobar controles nativos de AuthMe.
+3. Recorrido Bedrock con Floodgate: confirmar si requiere contraseña, cómo se excluye o integra sin debilitar identidad y si los nombres/prefijos chocan. No ajustar por intuición; consultar documentación del build exacto.
+4. Revisar almacenamiento de contraseñas y permisos/retención de AuthMe antes de usar datos distintos de cuentas sintéticas.
+5. Confirmar aislamiento de red, ausencia de SSH/RCON público y lista de testers temporal.
 
-- El JAR de AuthMe 6.0.1 mostrado en el servidor de referencia (`AuthMe-6.0.1-Spigot-1.21.jar`) corresponde a un artefacto cuya publicación consultada lista versiones hasta **26.2**, no 26.3. No se debe asumir que funcionará en Goldcraft 26.3 sin obtener un build que declare esa versión y probarlo.
-- Floodgate y AuthMe deben probarse juntos en el modo elegido. El soporte opcional de inicio automático para Floodgate no se toma como disponible ni seguro hasta verificar una publicación estable y el recorrido de identidad.
-- FastLogin anuncia una integración de Floodgate experimental y advierte de posibles accesos no autorizados por conflictos de nombres. No se recomienda añadirlo por defecto.
-- Ninguno de estos plugins está instalado en Goldcraft. La compatibilidad del artefacto exacto y del conjunto queda para la fase 4 en staging, si el modelo de acceso sigue siendo viable.
+No se agregan FastLogin, PacketEvents ni login automático al conjunto base. Solo se reconsideran si una prueba demuestra una necesidad y se revisan dependencias y seguridad.
 
-## Restricción para un servidor público
+## Fuentes
 
-Las [Minecraft Usage Guidelines oficiales](https://www.minecraft.net/en-us/usage-guidelines), sección “Servers and hosting”, indican que el acceso al servidor debe darse solo a usuarios con una copia genuina pagada de Minecraft. Por ello, habilitar clientes Java sin licencia oficial entra en conflicto con esa regla del proveedor y además con la naturaleza comercial prevista para Goldcraft. Este documento no convierte el deseo de admitirlos en una decisión aprobada.
-
-**Camino recomendado para el producto:** conservar `online-mode=true` para Java y usar Geyser + Floodgate para Bedrock con cuenta Bedrock válida. Si se quiere admitir a personas que no tienen Java pero sí Bedrock, eso satisface ese caso sin añadir AuthMe ni una contraseña de Goldcraft. No activar acceso Java sin licencia oficial sin resolver antes el conflicto con las reglas de Minecraft.
-
-## Puertas antes de cualquier implementación de login
-
-1. Confirmar exactamente qué significa “no tiene Minecraft original”: no tener **Java** pero sí Bedrock comprado, o no tener una copia pagada de Minecraft.
-2. Fijar una política de acceso compatible con las Usage Guidelines y revisar condiciones comerciales aplicables.
-3. Mantener una decisión explícita de autenticación, identidad Java/Bedrock, recuperación de cuenta y migración de progreso antes de beta.
-4. Solo si el acceso con contraseña continúa siendo necesario y compatible con la política aprobada: revisar build, dependencias, licencia y seguridad de AuthMe; probar registro, login, sesión, recuperación, Floodgate, nombres en conflicto, permisos, restricciones pre-login y persistencia en staging.
-5. No guardar contraseñas en texto plano ni pedir contraseñas de Microsoft/Mojang/Xbox. Para cualquier eventual base de contraseña propia, revisar algoritmo de hash, acceso y backup de la base, recuperación y tratamiento de datos.
-
-## Fuentes consultadas
-
-- [Comandos oficiales de AuthMeReloaded](https://github.com/AuthMe/AuthMeReloaded/blob/master/docs/commands.md) y [funciones y sesiones](https://github.com/AuthMe/AuthMeReloaded/blob/master/README.md).
-- [Publicación de AuthMe 6.0.1 y versiones declaradas](https://dev.curseforge.com/projects/authme-reloaded/files/8803550).
-- [Premium bypass de AuthMe y requisitos](https://github.com/AuthMe/AuthMeReloaded/blob/master/docs/premium.md).
-- [Propiedad `online-mode` de Paper](https://docs.papermc.io/paper/reference/server-properties/#online-mode).
-- [Autenticación Geyser](https://github.com/GeyserMC/GeyserWiki/blob/master/_docs/geyser/understanding-the-config.md) y [FAQ de Geyser/Floodgate](https://geysermc.org/wiki/geyser/faq/).
+- [AuthMe: comandos](https://github.com/AuthMe/AuthMeReloaded/blob/master/docs/commands.md), [sesiones y funciones](https://github.com/AuthMe/AuthMeReloaded/blob/master/README.md) y [publicación 6.0.1](https://modrinth.com/plugin/authme/version/fPuH4uYs).
+- [Paper: `online-mode`](https://docs.papermc.io/paper/reference/server-properties/#online-mode).
+- [Geyser/Floodgate: autenticación y FAQ](https://geysermc.org/wiki/geyser/faq/) y [vínculo de cuentas](https://geysermc.org/wiki/floodgate/linking/).
 - [Minecraft Usage Guidelines](https://www.minecraft.net/en-us/usage-guidelines).

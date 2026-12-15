@@ -1,3 +1,5 @@
+**Instantánea histórica:** investigación de fase 2 cerrada el 2026-12-13. La selección y los binarios vigentes se actualizaron después; usar el [stack actual](ESSENTIAL_PLUGIN_STACK_2026-12-15.md) y el [manifiesto con hashes](../../deploy/oci/staging/plugins.manifest.json).
+
 # Investigación documental de plugins — Minecraft Java/Paper 26.1.2
 
 > **Matriz histórica:** esta consulta describe la decisión vigente el 2026-12-13. ADR-004 cambió después la línea base a Paper 26.3/Java 25. Para recomendaciones actuales y evaluación de RPGSkills, consultar [stack esencial 26.3](ESSENTIAL_PLUGIN_STACK_2026-12-14.md). No actualizar esta matriz como si fuera una consulta nueva.

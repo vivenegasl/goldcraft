@@ -1,0 +1,53 @@
+name: Staging config and image security
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Compose and artifact pins
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Validate manifest schema and pinned hashes
+        run: python scripts/fetch_staging_plugins.py --check-only
+      - name: Validate Docker Compose
+        run: docker compose -f deploy/oci/staging/compose.yaml config --quiet
+
+  scan-image:
+    name: Scan pinned ARM64 staging image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Scan the ARM64 image pinned in Compose
+        run: >-
+          docker run --rm --pull=always
+          --mount type=volume,source=goldcraft-trivy-cache,target=/root/.cache/trivy
+          -v "${GITHUB_WORKSPACE}:/work"
+          -w /work
+          aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+          image --timeout 15m --scanners vuln --platform linux/arm64
+          --severity HIGH,CRITICAL --format json
+          --output /work/trivy-report.json --exit-code 0
+          itzg/minecraft-server:java25@sha256:718d0640fe134bd412a8accbe3fc6dfa5e296655e7fda2694d635d7f7a51c5df
+      - name: Block critical findings and summarize high findings
+        run: python scripts/check_trivy_report.py trivy-report.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: trivy-arm64-image-report
+          path: trivy-report.json
+          if-no-files-found: ignore
+          retention-days: 14
